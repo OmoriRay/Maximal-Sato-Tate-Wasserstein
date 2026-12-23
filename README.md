@@ -1,6 +1,7 @@
 # Maximal Sato-Tate Discrepancy in Large Boxes and Sharp Powers for Angular Wasserstein Distances
 
 [![Preprint source](https://img.shields.io/badge/source-v3.1.0-blue)](paper/main.tex)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25564669.svg)](https://doi.org/10.5281/zenodo.25564669)
 [![Submission template](https://img.shields.io/badge/submission-human%20byline-465e73)](paper/tlms-submission.tex)
 [![Verification](https://img.shields.io/badge/checks-Node%20%2B%20Tectonic-28765a)](.github/workflows/ci.yml)
 
