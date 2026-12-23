@@ -50,23 +50,31 @@ function checkPaper(file, metadata) {
   }
   assert.deepEqual(stack, [], 'unclosed groups in ' + file);
   assert.deepEqual(matches(/\\begin\{theorem\}\[[^\]]+\]\\label\{([^}]+)\}/g),
-    ['thm:A', 'thm:B', 'thm:C']);
+    ['thm:A', 'thm:B', 'thm:C', 'thm:D']);
   assert.ok(tex.includes('pdftitle={' + metadata.title + '}'));
   assert.ok(tex.includes('\\date{December 23, 2026 (v' + metadata.version + ')}'));
-  assert.match(tex, /\\maketitle[\s\S]*?Dependencies[\s\S]*?Theorem A[\s\S]*?Theorem B[\s\S]*?Theorem C[\s\S]*?\\tableofcontents/);
+  const summary = tex.match(/\\maketitle.*?Dependencies(.*?)\\tableofcontents/s);
+  assert.ok(summary, 'missing dependency summary in ' + file);
+  assert.deepEqual(summary[1].match(/Theorem [A-Z] \((?:un)?conditional\)/g), [
+    'Theorem A (unconditional)', 'Theorem B (unconditional)',
+    'Theorem C (conditional)', 'Theorem D (unconditional)',
+  ]);
   assert.doesNotMatch(tex, /\\(?:input|include|bibliography)\s*\{/);
   console.log(file, { labels: labels.length, refs: refs.length, cites: cites.length, entries: keys.length });
   return source;
 }
 
 checkTree('.');
-for (const file of ['README.md', '.github/workflows/ci.yml', '.gitignore']) read(file);
+for (const file of ['.github/workflows/ci.yml', '.gitignore']) read(file);
 const metadata = JSON.parse(read('.zenodo.json'));
 assert.match(metadata.version, /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/);
-assert.equal(metadata.version, '1.0.0');
+assert.equal(metadata.version, '2.0.0');
 assert.equal(metadata.publication_date, '2026-12-23');
 assert.deepEqual(metadata.creators.map(author => author.name), ['OpenAI', 'Gemini', 'omoriray']);
-assert.ok(read('README.md').startsWith('# ' + metadata.title + '\n'));
+const readme = read('README.md');
+assert.ok(readme.startsWith('# ' + metadata.title + '\n'));
+assert.ok(readme.includes('source-v' + metadata.version + '-'));
+assert.ok(readme.includes('Version ' + metadata.version + ', December 23, 2026'));
 const main = checkPaper('paper/main.tex', metadata);
 const submission = checkPaper('paper/tlms-submission.tex', metadata);
 const byline = '\\author{OpenAI}\n\\author{Gemini}\n\\author{omoriray}';

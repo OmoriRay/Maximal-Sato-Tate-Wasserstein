@@ -2,7 +2,7 @@
   "title": "Maximal Sato-Tate Discrepancy in Large Boxes and Sharp Powers for Angular Wasserstein Distances",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "publication_date": "2026-12-23",
   "creators": [
     {
@@ -15,13 +15,15 @@
       "name": "omoriray"
     }
   ],
-  "description": "We prove an unconditional maximal second-moment upper bound for Sato-Tate discrepancy in translated Weierstrass boxes, taking both the prime prefix and the angular interval supremum inside the square. For general probability measures satisfying linear character moment bounds, we determine the sharp angular Wasserstein powers at every order, leaving a possible logarithm at order three. For a fixed non-CM elliptic curve over the rationals, assuming standard symmetric power analytic properties and GRH for all positive symmetric powers, a layered coupling bounds the endpoint L^2 error and the good-prime count times W_1 and W_2 by O_E(x^(2/3) (log x)^(-1/3)).",
+  "description": "We bound the maximal second moment of Sato-Tate discrepancy in translated Weierstrass boxes. For probability laws with linear character moment bounds, we resolve both parts of Rahimi's Section 9, Question (3). The sharp angular power is min(2/3, 1/3+1/p), and the worst order-three distance in both angle and trace is of order eta^(2/3) log^(1/3)(1/eta), even for sufficiently large equal-weight samples. For a fixed non-CM elliptic curve over the rationals, assuming standard automorphic analytic properties and GRH for all positive symmetric powers, a cubic maximal tail gives an L^2 bound of order x^(2/3) (log x)^(-1/3), an almost-everywhere exponent at most 2/3 and a Hausdorff dimension bound vanishing at 3/4. Unconditionally, artificial integer traces obey the prime window bounds while attaining discrepancy of order x^(3/4)/sqrt(log x) at pi/2. We make no claim that one curve realizes these traces.",
   "keywords": [
     "Sato-Tate law",
     "elliptic curves",
     "maximal discrepancy",
     "large sieve",
     "angular Wasserstein distances",
+    "Hausdorff dimension",
+    "Rudin-Shapiro polynomials",
     "symmetric power L-functions"
   ]
 }
