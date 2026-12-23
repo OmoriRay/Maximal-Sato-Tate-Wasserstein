@@ -75,7 +75,7 @@ checkTree('.');
 for (const file of ['.github/workflows/ci.yml', '.gitignore']) read(file);
 const metadata = JSON.parse(read('.zenodo.json'));
 assert.match(metadata.version, /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/);
-assert.equal(metadata.version, '3.0.0');
+assert.equal(metadata.version, '3.1.0');
 assert.equal(metadata.publication_date, '2026-12-23');
 assert.deepEqual(metadata.creators.map(author => author.name), ['OpenAI', 'Gemini', 'omoriray']);
 const readme = read('README.md');

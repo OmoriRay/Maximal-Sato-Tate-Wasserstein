@@ -1,10 +1,10 @@
 # Maximal Sato-Tate Discrepancy in Large Boxes and Sharp Powers for Angular Wasserstein Distances
 
-[![Preprint source](https://img.shields.io/badge/source-v3.0.0-blue)](paper/main.tex)
+[![Preprint source](https://img.shields.io/badge/source-v3.1.0-blue)](paper/main.tex)
 [![Submission template](https://img.shields.io/badge/submission-human%20byline-465e73)](paper/tlms-submission.tex)
 [![Verification](https://img.shields.io/badge/checks-Node%20%2B%20Tectonic-28765a)](.github/workflows/ci.yml)
 
-**Version 3.0.0, December 23, 2026** | Standalone preprint | OpenAI, Gemini and omoriray
+**Version 3.1.0, December 23, 2026** | Standalone preprint | OpenAI, Gemini and omoriray
 
 ## Results and assumptions
 
@@ -30,10 +30,12 @@
   Center the endpoint error $F_y(t)$ by the actual good prime count and
   put $G_x(t)=\sup_{2\le y\le x}|F_y(t)|$. The maximal tail satisfies
   $|\{t:G_x(t)>T\}|\ll_E x^2/(T^3\log x)$ for $T>0$.
-  The endpoint norm $\|G_x\|_2$ and the transport costs $NW_1,NW_2$ at
-  cutoff $x$ are $O_E(x^{2/3}(\log x)^{-1/3})$, where $N=N_E(x)$.
-  The power of $x$ for $NW_p$ is below $3/4$ for $p<6$ and equals $3/4$
-  at six. For almost every fixed $t$ and every $\varepsilon>0$,
+  With $L=\log x$ and $N=N_E(x)$, the endpoint norm $\|G_x\|_2$ and
+  $NW_p$ for $1\le p<3$ are $O_{E,p}(x^{2/3}L^{-1/3})$.
+  At order three, $NW_3\ll_E x^{2/3}$. For $3<p\le\infty$,
+  $NW_p\ll_{E,p}x^{5/6-1/(2p)}L^{-2/3+1/p}$ with $1/\infty=0$.
+  In particular $NW_6\ll_E x^{3/4}/\sqrt L$.
+  For almost every fixed $t$ and every $\varepsilon>0$,
   $G_x(t)\ll_{E,t,\varepsilon}x^{2/3}(\log\log x)^{1/3+\varepsilon}$
   for all large real $x$. With
   $\beta(t)=\limsup_{x\to\infty}\log(1+|F_x(t)|)/\log x$,
@@ -65,12 +67,11 @@ and sign-preserving rounding. All three sequences have integer traces
 $0<|a_q|<2\sqrt q$ and satisfy the same square sums for every $m\ge1$.
 Smooth windows allow mixed lengths and bounded overlap at retained
 primes. Disjoint interval indicators also allow mixed lengths.
-These examples establish sharpness within this class. We make no
-claim that a single elliptic curve realizes any of them or that they
-satisfy Hypothesis H.
-
-No theorem uses Synthetic Intersection Theory (SIT) or assumes RH for the
-Riemann zeta function.
+These examples establish sharpness within this class. By
+[Elkies's theorem](https://doi.org/10.1007/BF01388985), every elliptic
+curve over the rationals has infinitely many zero traces at good primes.
+The three sequences therefore cannot come from a fixed curve. Inserting
+sparse zeros preserves the window estimates and discrepancy conclusions.
 
 ## Editions
 

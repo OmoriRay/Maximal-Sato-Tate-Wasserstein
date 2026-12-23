@@ -36,7 +36,7 @@ and Sharp Powers for Angular Wasserstein Distances}
 \author{[Human Author(s)]}
 % \address{[Institution and postal address]}
 % \email{[Corresponding author's email]}
-\date{December 23, 2026 (v3.0.0)}
+\date{December 23, 2026 (v3.1.0)}
 \subjclass[2020]{Primary 11G05; Secondary 11M41, 11F72, 60B10}
 \keywords{Sato--Tate law, elliptic curves, maximal discrepancy, large sieve,
 Wasserstein distances, symmetric powers, Hausdorff dimension}
@@ -62,43 +62,18 @@ error \(O_t(\sqrt x/\log x)\) at every fixed endpoint, yet its
 uniform error has order \(x^{3/4}/\sqrt{\log x}\) at every large
 cutoff. Another realizes the entire Hausdorff spectrum and the
 sharp logarithms for the maximal \(L^2\) and almost-everywhere
-bounds. We make no claim that a single curve realizes these traces.
+bounds.
 \end{abstract}
 \maketitle
 
 \noindent\textbf{Dependencies.}
-Theorems A, B, D and E are unconditional. Only Theorem C uses
-Hypothesis \(\HH\). None uses Synthetic Intersection Theory (SIT).
-
-\smallskip
-\noindent\textbf{Theorem A (unconditional).}
-The box estimate uses a finite field trace formula and two large sieves.
-It requires no GRH. With both sides at least \(x^2\), the root mean
-square of the double maximum is \(O_\xi(x^{1/2+\xi})\).
-
-\smallskip
-\noindent\textbf{Theorem B (unconditional).}
-The character moment inequalities alone determine the sharp angular
-rates and the critical logarithm in both metrics.
-
-\smallskip
-\noindent\textbf{Theorem C (conditional).}
-For one fixed non-CM curve over \(\Q\) we assume the standard automorphic
-analytic properties and GRH for every positive symmetric power
-(Hypothesis \(\HH\)). Centering by the actual good primes avoids any
-assumption on the zeros of the Riemann zeta function.
-
-\smallskip
-\noindent\textbf{Theorem D (unconditional).}
-Two integer-trace sequences attain the uniform bound under the
-prime window estimates. One has a fixed peak and the other a
-moving peak.
-
-\smallskip
-\noindent\textbf{Theorem E (unconditional).}
-A third sequence in the same class realizes all level dimensions
-and both logarithmic obstructions. Theorems D and E use no
-elliptic curve or completed \(L\)-function.
+Theorem A (unconditional) uses the finite field trace
+formula and two large sieves. Theorem B (unconditional) assumes
+only the stated character bounds. Theorem C (conditional) uses
+Hypothesis \(\HH\) for all positive symmetric powers, counting
+good primes exactly. Theorem D (unconditional) and
+Theorem E (unconditional) construct integer traces satisfying
+the window estimates.
 
 \tableofcontents
 
@@ -122,8 +97,6 @@ cannot be reduced to \(1/3\) in this class. The exact levels and
 superlevels of the growth exponent have the same dimension at
 each height from \(2/3\) to \(3/4\). The highest level has dimension
 zero and contains a dense \(G_\delta\) in \((0,\pi)\).
-These examples describe the limits of the window estimates.
-Sharpness for an individual elliptic curve remains open here.
 
 For transport, Rahimi asks whether the logarithm at order three
 is necessary in the trace metric and which angular exponents are
@@ -225,8 +198,8 @@ Symbol & Meaning\\ \hline
 \(s(\alpha),\mathcal H^s\) & Level dimension and Hausdorff measure of order \(s\)\\
 \(\omega,\omega_j\) & Smooth prime weight and weight of the \(j\)-th layer\\
 \(L_m,\Lambda_m,N_m^{\rm cond}\) & Symmetric power, completion and finite conductor\\
-\(N_X,e_X\) & Good count in \((X,2X]\) and \(\sqrt X/N_X\) when positive\\
-\(\sigma_j,\lambda_j,M_j\) & Layer measure, its mass and inverse smoothing radius\\
+\(e,d(t)\) & Transport scale \(L/\sqrt x\) and distance to the nearer end\\
+\(\sigma_j,\tau_J\) & Prime layer and smooth majorant of the remainder\\
 \hline
 \end{tabular}
 \end{center}
@@ -547,6 +520,12 @@ Both correction terms are absorbed in \eqref{eq:box}.
 \end{proof}
 
 \section{Sharp powers for angular transport}\label{sec:transport}
+Near either end, \(\sin^2\theta\dd\theta\) gives mass of order
+\(r^3\) to an interval of length \(r\) abutting the endpoint.
+This sets the largest displacement compatible with the cubic
+tail below. At \(p=3\) the cost \(r^p\) exactly cancels the
+tail's \(r^{-3}\) on each dyadic scale, leaving a logarithm.
+
 For \(0<\eta\le1/2\) let \(\mathcal P_\eta\) consist of all
 Borel probabilities on \(\angdom\) satisfying
 \begin{equation}\label{eq:moments}
@@ -923,6 +902,12 @@ This tests the information in the moment inequalities alone.
 \section{One curve under symmetric power GRH}\label{sec:fixed}
 Fix a non-CM elliptic curve \(E/\Q\) of arbitrary conductor.
 Write \(L=\log x\), \(L_X=\log X\).
+An endpoint error of height \(T\) persists on one side for
+length comparable to \(TL/x\) at half height. Dividing the
+tail bound \(x^2/(T^3L)\) by this length gives at most
+\(O_E(x^3/(T^4L^2))\) disjoint intervals. At \(T=x^\alpha\)
+the powers in the count and the inverse length give the
+dimension ratio \((3-4\alpha)/(1-\alpha)\).
 
 \begin{hypothesis}
 For each integer \(m\ge1\), the unitary \(L_m(s)=L(s,\Sym^m E)\)
@@ -969,23 +954,26 @@ For the higher orders,
 \begin{equation}\label{eq:higher}
  NW_p\ll_{E,p}
  \begin{cases}
- x^{2/3}L^{1/3}, &2<p<3,\\
- x^{2/3}L^{2/3}, &p=3,\\
- x^{5/6-1/(2p)}L^{-1/3+2/p}, &3<p<\infty,\\
- x^{5/6}L^{-1/3}, &p=\infty .
+ x^{2/3}L^{-1/3}, &2<p<3,\\
+ x^{2/3}, &p=3,\\
+ x^{5/6-1/(2p)}L^{-2/3+1/p}, &3<p<\infty,\\
+ x^{5/6}L^{-2/3}, &p=\infty .
  \end{cases}
 \end{equation}
 The power of \(x\) for \(NW_p\) is strictly below \(3/4\) for
-\(1\le p<6\). At \(p=6\) the bound is \(O_E(x^{3/4})\).
+\(1\le p<6\). At \(p=6\) the bound is \(O_E(x^{3/4}/\sqrt L)\).
 \end{theorem}
 
 The supremum in \(G_x\) runs over exact prime prefixes before
 integration in the angular endpoint. The transport bounds concern
-the single cutoff \(x\). For \(p\le2\) we couple layers at scale
-\(L_X/\sqrt X\). For \(p>2\) we use the hard moment scale
-\(L^2/\sqrt x\). The maximal estimates use a square sum over
-windows of a common length scale. We derive all three inputs
-without a squarefree condition.
+the single cutoff \(x\). Positive layers give a common cubic
+displacement tail for all orders. The maximal estimates also
+require a square sum over windows of a common length.
+Theorem~\ref{thm:B} shows that the displacement tail alone
+cannot give better orders. Its extremal laws with
+\(\eta=L/\sqrt x\) satisfy the same tail bound. Optimality
+for a fixed curve remains open.
+
 Rouse and Thorner \cite[Conjecture 1.1, Theorem 1.2 and Proposition 3.3]{RouseThorner}
 treat non-CM forms of squarefree level under their stated hypotheses.
 Their interval theorem gives an error of order \(O_f(x^{3/4})\)
@@ -1191,129 +1179,147 @@ supremum norm and the outer support, so together they cost
 coefficients proves \eqref{eq:windows}.
 \end{proof}
 
-\subsection{Positive layers and the hard moment scale}
-We give the cutoff construction for real \(X\). Use a smooth
-partition into two nonnegative functions on \([X,2X]\), each
-supported within \(3X/4\) of its own endpoint, with derivatives
-on scale \(X\). Let \(s\) denote distance inward from that endpoint.
-Choose a smooth nonincreasing \(\psi\) equal to one on \([0,1]\)
-and zero on \([2,\infty)\). For \(H_j=2^{-j}X\) multiply each
-part by
-\[
- \psi(s/H_j)-\psi(2s/H_j),\qquad j=0,\ldots,J .
-\]
-Extend by zero outside and combine the two products at each \(j\)
-to obtain \(\omega_j\). These are nonnegative templates for
-Lemma~\ref{lem:mode}. Telescoping leaves a nonnegative remainder
-on \((X,2X]\) supported within \(H_J\) of the ends, including
-the right endpoint if prime. The excluded left endpoint has zero
-weight.
-
-First stop at the last \(H_J\ge1\). The remainder contains
-\(O(1)\) integers. Adding the \(O(L_X)\) bounds in \eqref{eq:mode}
-and summing geometrically over \(X=x/2,x/4,\ldots\), with a
-bounded initial prime range treated trivially, gives
-\[
- |S_m(x)|:=|\Delta_{E,x}(\chi_m)|
- \ll_E d_m\sqrt x\log(2+m+x).
-\]
-For \(m\le x\) the logarithm is \(O(L)\). For \(m>x\),
-\(4q-a_q^2\ge1\) by integrality and the fact that \(q\) is prime.
-Hence \(|\chi_m(\theta_q)|\le1/\sin\theta_q\le2\sqrt q\),
-and the trivial \(O(x^{3/2})\) suffices. Thus for every \(m\ge1\)
-\begin{equation}\label{eq:hard}
- |S_m(x)|\ll_E d_m\sqrt x\,L,\qquad
- |\nu_x(\chi_m)|\ll_E d_m L^2/\sqrt x,
+\subsection{Positive layers at the prime cutoff}
+Put \(e=L/\sqrt x\), so \(\sqrt x/N\asymp_E e\) by the prime
+number theorem. We shall prove for \(Z=|Q_{\nu_x}(U)-Q_\mu(U)|\)
+that
+\begin{equation}\label{eq:prefixTail}
+ \PP(Z>2r)\ll_E e^2/r^3 .
 \end{equation}
-using \(N\asymp_E x/L\) by the prime number theorem. For large
-\(x\) take \(\eta=C_E L^2/\sqrt x\le1/2\) in
-Theorem~\ref{thm:B}. Multiplication by \(N\), with
-\(\log(2/\eta)\asymp L\), gives \eqref{eq:higher}. At order two
-this route alone gives \(x^{2/3}L^{1/3}\).
+It suffices to treat \(e^{2/3}\le r\le1/4\), by monotonicity
+and the bounded diameter. Smoothing all prime layers at the same
+radius would cost a logarithm in the sum of their character bounds.
+Instead we increase the radius as the layer mass decreases.
 
-\subsection{Coupling the layers before summing their energies}
-Now keep one large \((X,2X]\) with \(N_X\asymp_E X/L_X\)
-good primes and empirical law \(\rho_X\). Set
-\(e_X=\sqrt X/N_X\asymp_E L_X/\sqrt X\) and stop instead at the
-last \(H_J\ge X^{1/4}\). Define
+Take the blocks \((X,2X]\) for \(X=x/2,x/4,\ldots\) down to
+the last \(X\ge\sqrt x\). On each block use a smooth partition
+of unity into two nonnegative parts, each supported within
+\(3X/4\) of its own endpoint, with derivatives on scale \(X\).
+Let \(s\) be distance inward from that endpoint. Choose a smooth
+nonincreasing \(\psi\) equal to one on \([0,1]\) and zero on
+\([2,\infty)\). For \(H_j=2^{-j}X\) multiply each part by
 \[
-\begin{aligned}
- \sigma_j&=\frac1{N_X}\sum_q^* \omega_j(q)\delta_{\theta_q},
- &\lambda_j&=\sigma_j(1),\\
- \sigma_*&=\rho_X-\sum_{j=0}^J\sigma_j,
- &\lambda_*&=\sigma_*(1).
-\end{aligned}
+ \psi(s/H_j)-\psi(s/H_{j+1}),\qquad 0\le j<J .
 \]
-All layers use the \emph{full block} denominator. By the
-Brun--Titchmarsh bound \cite{MontgomeryVaughan}, each supporting
-interval of length \(O(H_j)\) contains \(O(H_j/\log H_j)\)
-primes (enlarge to length comparable to \(H_j\)). Counting
-integers in the remainder gives
+Add the two products and extend by zero to obtain \(\omega_j\)
+on this block. The weights are smooth even at the ends.
+Telescoping leaves a weight between zero and one within \(2H_J\)
+of the ends, including the right endpoint if prime.
+
+Sum the angle measures with weights \(\omega_j(q)/N\) over
+all blocks to form \(\sigma_j\), adding the omitted primes
+below or at the smallest \(X\) with weight \(1/N\) to \(\sigma_0\).
+For \(J\ge1\) with \(2^J\le x^{3/8}\) we have
 \[
- \lambda_j\ll_E 2^{-j},\qquad
- \lambda_*\ll_E X^{-3/4}L_X .
+ 0\le\nu_x-\sum_{j<J}\sigma_j\le\tau_J .
 \]
-By \eqref{eq:mode}, since \(X/H_j\le X^{3/4}\),
+Here \(\tau_J\) uses the same denominator and one smooth
+majorant per block. Take the sum of two fixed nonnegative bumps
+scaled by \(H_J\) about the ends, each one on the concentric
+interval of radius \(2H_J\) and zero beyond \(3H_J\), multiplied
+by a smooth cutoff on scale \(X\) equal to one on \([X,2X]\)
+and supported in \([X/2,3X]\). The majorant may count primes
+outside the block.
+
+For \(\xi=\sigma_j\) or \(\tau_j\) at its respective scale,
 \begin{equation}\label{eq:layer}
- |\sigma_j(\chi_m)|\ll_E e_Xd_m
-     \left(1+\frac{\log(2+m)}{L_X}\right)\quad(m\ge1).
+ \xi(1)\ll_E 2^{-j},\qquad
+ |\xi(\chi_m)|\ll_E e d_m
+ \left(1+\frac{\log(2+m)}L\right).
 \end{equation}
+Indeed \(H_j\ge x^{1/8}\), so Brun--Titchmarsh
+\cite{MontgomeryVaughan} gives \(O(H_j/L)\) primes per support
+interval. Lemma~\ref{lem:mode} gives the second bound since
+\(L_X\asymp L\) and \(\sum_X\sqrt X\ll\sqrt x\).
+The extra \(O(\sqrt x)\) primes in the first layer cost at most
+\(O(e d_m)\) by the trivial character bound.
 
-For \(M_j\ge2\) form the smooth probability
-\(\widetilde\rho_X=\lambda_*\mu+\sum_j(\sigma_j)_{1/M_j}\).
-Couple each positive layer by Lemma~\ref{lem:smooth} and transport
-the remainder to equal mass of \(\mu\) at cost at most the
-diameter per unit mass. The mixture is a coupling with
-\[
- W_2(\rho_X,\widetilde\rho_X)^2
- \le\sum_j\lambda_j M_j^{-2}+\pi^2\lambda_* .
-\]
-Apply \eqref{eq:energy} once to \(\widetilde\rho_X\). The Haar
-remainder has zero positive modes. The triangle inequality in
-the weighted sequence space, \eqref{eq:mult} and \eqref{eq:layer}
-give
-\begin{equation}\label{eq:mix}
-\begin{aligned}
- W_2(\rho_X,\mu)
- &\ll_E\left(\sum_j2^{-j}M_j^{-2}+\lambda_*\right)^{1/2}\\
- &\quad+e_X\sum_j\sqrt{M_j}
-    \left(1+\frac{\log(2+M_j)}{L_X}\right).
-\end{aligned}
+\subsection{Transport near the angular endpoints}
+Write \(d(t)=\min(t,\pi-t)\), so \(w(t)\asymp d(t)^2\).
+For a layer or majorant \(\xi\) let
+\(B_{\xi,h}(t)=\xi_h([0,t])-\xi(1)\Psi(t)\).
+For \(x^{-1}\le h\le1/2\), \eqref{eq:poisson} by homogeneity,
+\eqref{eq:mult} and \eqref{eq:layer} give
+\begin{equation}\label{eq:layerEnergy}
+ \int_0^\pi \frac{|B_{\xi,h}|^2}{w}\dd t
+ \ll_E e^2\sum_{m\ge1}
+ \frac{(1+\log(2+m)/L)^2}{(1+mh)^6}
+ \ll_E e^2/h .
 \end{equation}
-Here we used \(d_m^2/(m(m+2))\ll1\) and, for \(M\ge2\),
+For the last step split at \(1/h\) and sum the dyadic tail.
+
+Set \(B(t)=F_x(t)/N\). If \(a=Q_\mu(U)\) and \(Z>2r\),
+move from \(a\) towards \(Q_{\nu_x}(U)\) by \(r\) to reach \(t\).
+Then \(d(t)\ge r\), \(w(a)\ll w(t)\), and
 \[
- \sum_{m\ge1}\frac{(1+\log(2+m)/L_X)^2}{(1+m/M)^6}
- \ll M\left(1+\frac{\log(2+M)}{L_X}\right)^2 ,
+ |B(t)|\ge|\Psi(t)-\Psi(a)|\ge b r w(t)
 \]
-by splitting at \(M\) and summing the dyadic tail. In particular
-no reciprocal layer mass enters the estimate.
+for an absolute \(b>0\). Indeed the empirical distribution at
+\(t\) is below \(U\) for a rightward move and at least \(U\)
+for a leftward move. On the half of the segment nearest \(t\)
+the density is comparable to \(w(t)\). By the two translations
+\(a\mapsto a\pm r\), it suffices to bound the \(\mu\)-mass of
+these exceptional \(t\).
 
-Choose \(M=e_X^{-2/3}\), \(M_j=M2^{-j/3}\). The smallest \(M_j\)
-is \(\gg_E X^{1/12}L_X^{-2/3}\), so every radius is admissible
-for large \(X\). The mass sum in \eqref{eq:mix} is bounded by
-\(M^{-2}\sum_j2^{-j/3}\) before the remainder. The spectral term
-is \(O_E(e_X\sqrt M\sum_j2^{-j/6})\), and
-\(\sqrt{\lambda_*}\ll_E X^{-3/8}L_X^{1/2}\ll_E e_X^{2/3}\).
-It follows that \(W_2(\rho_X,\mu)\ll_E e_X^{2/3}\).
-
-\subsection{Transport at the hard prefix}
-Mix the block couplings with weights \(N_X/N\) for the dyadic
-blocks descending from \(x\). Empty blocks have zero weight,
-and the bounded range of small primes costs \(O_E(1)\) after
-multiplying by \(N\). Thus
+To control the remaining layers we use one smooth majorant
+per block before the smoothing radius exceeds the distance to
+an angular endpoint. On each band \(D\le d(t)<2D\), \(D=2^k r\), \(k\ge0\), choose
 \[
- N W_2(\nu_x,\mu)^2
- \ll_E 1+\sum_X N_X e_X^{4/3}
- \ll_E 1+\sum_X X^{1/3}L_X^{1/3}
- \ll_E x^{1/3}L^{1/3}.
+ J=\lceil\log_2(KD/r)\rceil,\qquad
+ h_j=c r 2^{j/2}\ (j<J),\qquad h_*=D/8 .
 \]
-Multiply by \(N\ll x/L\) and take square roots to get
-\(NW_1\le NW_2\ll_E x^{2/3}L^{-1/3}\).
+Here \(K>2\) is fixed and large, then \(c>0\) is fixed and
+small. Since \(r\ge e^{2/3}\), we have \(2^J\le x^{3/8}\)
+for large \(x\), and \(h_j\le D/8\) by the choice of \(c\).
+All radii lie in the range of \eqref{eq:layerEnergy}.
 
-In particular \eqref{eq:crossing} gives
-\(\|F_x\|_2\le N\sqrt{C_w}W_2\) and
-\(NW_1=\int_0^\pi |F_x(t)|\dd t\). To place a maximum inside
-the endpoint norm we return to \eqref{eq:windows}.
+For \(h\le D/8\) put
+\(R_{\xi,h}(t)=\sum_{\pm}|B_{\xi,h}(t\pm h)|\).
+Smoothing moves points by at most \(h\), and \(w(t\pm h)\asymp
+w(t)\). Thus the absolute centered error of \(\xi\) at \(t\)
+is at most \(R_{\xi,h}(t)+O(\xi(1)h w(t))\), by bracketing
+with the two translated distribution functions.
+For the remaining positive measure use the shorter end interval,
+\([0,t]\) or \((t,\pi]\), whose reference mass is \(O(D^3)\).
+Enlarge this interval by \(h_*\) at \(t\). Its mass after
+enlargement under \((\tau_J)_{h_*}\) bounds the original mass
+of the remainder by positivity and bounded displacement.
+Consequently the absolute centered error of the remainder is
+at most \(R_{\tau_J,h_*}(t)+O_E(2^{-J}D^3)\).
+The total deterministic error is
+\[
+ \ll_E w(t)\left(\sum_{j<J}2^{-j}h_j+2^{-J}D\right)
+ \ll_E (c+K^{-1})r w(t).
+\]
+Choose the constants so this is at most \(b r w(t)/2\).
+
+Let \(R(t)\) be the sum of the \(J\) layer terms and the one
+majorant term on each band. In \(L^2(\dd t/w(t))\) on
+\(d(t)\ge r\), each translated term restricted to its bands
+has norm \(\ll_E e/\sqrt h\) by \eqref{eq:layerEnergy} and
+comparability of the translated weights. For fixed \(j\) the
+layer and translation are identical on all bands with \(J>j\),
+so we take this norm just once on their union. Hence
+\[
+ \|R\|_{L^2(\dd t/w)}
+ \ll_E \frac e{\sqrt r}
+ \left(\sum_{j\ge0}2^{-j/4}+\sum_{k\ge0}2^{-k/2}\right).
+\]
+On the exceptional set \(R(t)\ge b r w(t)/2\), so its
+\(\mu\)-mass is \(\ll r^{-2}\int R^2\dd t/w\).
+This proves \eqref{eq:prefixTail}.
+
+As in Theorem~\ref{thm:B}, a displacement exceeding \(4r\)
+forces mass \(\gg r^3\) above \(2r\), giving
+\(\|Z\|_\infty\ll_E e^{1/3}\). For finite \(p\) we obtain
+\[
+ W_p^p\ll_{E,p} e^{2p/3}
+ +e^2\int_{e^{2/3}}^{C_E e^{1/3}}t^{p-4}\dd t .
+\]
+Only \(p=3\) contributes a logarithm from integration.
+Multiplying the resulting distances by \(N\asymp_E x/L\)
+gives the transport bounds in \eqref{eq:prefix} and
+\eqref{eq:higher}.
 
 \subsection{Maximal discrepancy at one window scale}
 Take a nonempty family as in Lemma~\ref{lem:windows} with
@@ -1491,11 +1497,14 @@ moment-only deduction. Chen \cite[Section 13, p.~56]{Chen},
 immediately after the proof of Theorem 1.4, records errors
 \(O(x^{3/4}/\sqrt{\log x})\) for one curve and
 \(O(x^{3/4}\sqrt{\log x})\) for two with fixed auxiliary data.
-We cite that Hexagon version for comparison only. No critical-line
-claim from it enters our hypotheses or proofs.
 
 \section{Sharpness for integer traces}\label{sec:integer}
-We drop Hypothesis \(\HH\). Omit any prescribed finite set of
+A peak confined to a shrinking interval can escape every fixed
+endpoint if successive intervals are disjoint. Each endpoint
+then sees at most one biased block, while the supremum can
+follow the peak from block to block.
+
+Omit any prescribed finite set of
 primes and let a star refer to the retained primes \(q_1<q_2<\cdots\).
 We impose the strict Hasse bound and exclude zero traces. For
 each retained prime take an integer \(a_q\) and define its angle by
@@ -1578,11 +1587,23 @@ increasing the exponent to \(1/3+\varepsilon\) gives limit zero
 even with \(G_x(t)\) in the numerator.
 \end{theorem}
 
-These are optimality statements within the integer-trace class.
-We construct no completed \(L\)-functions and make no claim that
-any one elliptic curve realizes any of these sequences. Even the
-mixed lengths and overlap at primes in \eqref{eq:artificial} go
-beyond the common scale input used for the maximal bound.
+\noindent\textit{Arithmetic scope.}
+Theorems~\ref{thm:D} and~\ref{thm:E} test sharpness under
+\eqref{eq:artificial}. None of the three sequences can come
+from a fixed elliptic curve over \(\Q\). Elkies \cite{Elkies}
+proved that every such curve has infinitely many supersingular
+primes. At good primes \(q\ge5\) this means \(q\mid a_q\),
+hence \(a_q=0\) by Hasse's bound.
+
+Allowing infinitely many zeros still leaves the window obstruction.
+For example, replace one positive trace by zero in each sufficiently
+large dyadic prime range \((2^n,2^{n+1}]\). Such traces exist by
+the uniform bound below at \(\pi/2\) and the prime number theorem.
+Only \(O(1)\) changes meet \([X/2,3X]\), so bounded overlap and
+\(|\chi_m|\le d_m\) give a contribution \(O_B(d_m^2)\) to
+\eqref{eq:artificial} for the differences of the window sums. The prefix errors
+change by \(O(\log x)\) uniformly up to \(x\), and are unchanged
+at \(\pi/2\). Thus all the stated discrepancy conclusions persist.
 
 \subsection{Upper bounds from the windows alone}\label{sec:windowupper}
 For any such sequence the proof of \eqref{eq:onetier} uses just
@@ -1774,22 +1795,13 @@ Set \(c=\pi/2\). In both examples use \(\lambda_D=\mu\) for
 \]
 Take \(z=z_j=c\) in (i) and \(z=z_j=c+1/j\) in (ii). Use
 these centers and radii only for \(j\ge37\).
-Write \(I_j=[z_j-r_j,z_j+r_j]\). In (ii) successive closed
-intervals are strictly separated precisely when
-\[
- R_j:=j(j+1)(r_j+r_{j+1})<1 .
-\]
-For \(j=36,37,38\) write \(2^{-j/4}=2^{-9}u^{j-36}\), where
-\(0.84089<u=2^{-1/4}<0.84090\). Substitution with
-\(0.69314<\log 2<0.69315\) gives \(1.063<R_{36}<1.065\)
-and \(0.957<R_{37}<0.958\).
-The ratio of successive sums of radii is bounded by the larger
-of the two successive radius ratios. Hence
+Write \(I_j=[z_j-r_j,z_j+r_j]\). In (ii) these supports
+are pairwise disjoint for \(j\ge37\).
+Indeed \(R_j=j(j+1)(r_j+r_{j+1})\) satisfies \(R_{37}<1\) and
 \[
  \frac{R_{j+1}}{R_j}\le
- \frac{j+2}{j}\,2^{-1/4}\sqrt{1+1/j}<0.90\qquad(j\ge37).
+ \frac{j+2}{j}\,2^{-1/4}\sqrt{1+1/j}<1\qquad(j\ge37).
 \]
-Thus \(37\) is the least starting index for a disjoint tail.
 Since \(r_j<1/(j(j+1))\), all these moving intervals lie in
 \((c,3\pi/4)\), excluding their accumulation point.
 
@@ -2120,41 +2132,21 @@ bounds the whole superlevel set by dimension zero. This proves
 the last case of \eqref{eq:spectrum}.
 \end{proof}
 
-\section*{Methodology and AI Assistance Disclosure}
-The box argument separates the complete-residue mean from the
-fluctuations of individual models. The transport argument uses
-compactly supported smoothing and a common quantile coupling.
-The fixed-curve argument uses the explicit formula for linear
-combinations of smooth prime windows and couples positive layers.
-For integer traces we sample block quantiles by binary digit
-reversal and round with a prescribed sign. Reflections produce the
-two peaks. Signed grids, deterministic phase selection and mass
-transference give the spectrum and the logarithmic lower bounds.
-The proofs use no numerical extrapolation.
-
-\smallskip
-\noindent\textbf{Project roles.}
+\section*{AI Assistance Disclosure}
 omoriray directed the project and selected the research questions.
-The project records identify OpenAI's \texttt{gpt-6.3-astra} and
-Google Gemini (Gemini Neon via Antigravity) as AI assistants in
-research, drafting and coordination. The source arguments underwent
-an isolated adversarial refereeing exercise within the project.
-OpenAI Codex adapted the arguments for this standalone manuscript
-and checked the sources and edition synchronization. The project
-records independent internal checks of the multiscale lower bound,
-the maximal endpoint estimates and the fixed-center example.
-For version 3.0.0 Codex integrated the project's independently
-checked proofs of the moving peak and the simultaneous spectrum
-and logarithmic bounds into both editions. These internal checks
-provide neither journal peer review nor formal proof verification.
+Project records identify OpenAI's \texttt{gpt-6.3-astra} and
+Google Gemini (Gemini Neon via Antigravity) as assistants in
+research, drafting and coordination. OpenAI Codex prepared the
+standalone manuscript, revised the transport proof for version
+3.1.0 and synchronized the editions. The project reports internal
+adversarial review and independent checks of the multiscale lower
+bound, maximal endpoint estimates and integer-trace constructions.
+These checks do not constitute peer review or formal verification.
 
-\smallskip
-\noindent\textbf{Journal authorship notice.}
-The public byline records project credits. Only eligible human
-authors may appear on a journal submission. They must verify the
-proofs, citations, attribution and model identifiers, supply their
-own details, comply with the journal's disclosure policy and take
-full responsibility for the work.
+The public byline records project credits. Human authors must
+verify the mathematics, references and attribution, supply their
+own details and take responsibility for the submission under
+the journal's authorship and disclosure policies.
 
 \begin{thebibliography}{99}
 
@@ -2201,6 +2193,13 @@ over \(\Q\) and the strong Tate conjecture},
 P. Deligne, \emph{The Weil conjecture I} (title translated from French),
 \href{https://www.numdam.org/item/PMIHES_1974__43__273_0/}{Publ. Math. IHES
 \textbf{43} (1974), 273--307}.
+
+\bibitem{Elkies}
+N. D. Elkies,
+\emph{The existence of infinitely many supersingular primes for
+every elliptic curve over \(\Q\)},
+\href{https://doi.org/10.1007/BF01388985}{Invent. Math.
+\textbf{89} (1987), no.~3, 561--567}.
 
 \bibitem{KaplanPetrow}
 N. Kaplan and I. Petrow,
