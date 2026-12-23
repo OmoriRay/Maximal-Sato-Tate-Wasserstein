@@ -1,0 +1,27 @@
+{
+  "title": "Maximal Sato-Tate Discrepancy in Large Boxes and Sharp Powers for Angular Wasserstein Distances",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-23",
+  "creators": [
+    {
+      "name": "OpenAI"
+    },
+    {
+      "name": "Gemini"
+    },
+    {
+      "name": "omoriray"
+    }
+  ],
+  "description": "We prove an unconditional maximal second-moment upper bound for Sato-Tate discrepancy in translated Weierstrass boxes, taking both the prime prefix and the angular interval supremum inside the square. For general probability measures satisfying linear character moment bounds, we determine the sharp angular Wasserstein powers at every order, leaving a possible logarithm at order three. For a fixed non-CM elliptic curve over the rationals, assuming standard symmetric power analytic properties and GRH for all positive symmetric powers, a layered coupling bounds the endpoint L^2 error and the good-prime count times W_1 and W_2 by O_E(x^(2/3) (log x)^(-1/3)).",
+  "keywords": [
+    "Sato-Tate law",
+    "elliptic curves",
+    "maximal discrepancy",
+    "large sieve",
+    "angular Wasserstein distances",
+    "symmetric power L-functions"
+  ]
+}

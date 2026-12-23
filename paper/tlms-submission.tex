@@ -1,0 +1,1144 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Maximal Sato-Tate Discrepancy in Large Boxes and Sharp Powers for Angular Wasserstein Distances},
+  pdfauthor={[Human Author(s)]}}
+\setlength{\emergencystretch}{2em}
+\setlength{\textwidth}{5.65in}
+\setlength{\textheight}{8.5in}
+\calclayout
+\setcounter{tocdepth}{1}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem*{hypothesis}{Hypothesis \(\mathcal H\)}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,d}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bx}{\mathcal B}
+\newcommand{\angdom}{[0,\pi]}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\SU}{SU}
+\title[Maximal discrepancy and angular transport]{Maximal Sato--Tate Discrepancy in Large Boxes
+and Sharp Powers for Angular Wasserstein Distances}
+\author{[Human Author(s)]}
+% \address{[Institution and postal address]}
+% \email{[Corresponding author's email]}
+\date{December 23, 2026 (v1.0.0)}
+\subjclass[2020]{Primary 11G05; Secondary 11M41, 11F72, 60B10}
+\keywords{Sato--Tate law, elliptic curves, maximal discrepancy, large sieve,
+Wasserstein distances, symmetric powers}
+\begin{document}
+\begin{abstract}
+We bound the second moment of Sato--Tate discrepancy over translated
+boxes of integral Weierstrass equations, allowing each model to choose
+both its prime cutoff and its angle interval. For general angle laws
+with character moments bounded by \(\eta(m+1)\), we prove a weak
+cubic tail for quantile displacement. This determines the sharp power
+of \(\eta\) at every Wasserstein order, with a possible logarithmic
+loss at order three. For one non-CM elliptic curve, under symmetric
+power GRH, smoothing different prime layers at different angular
+scales gives an endpoint mean square estimate for a hard prime cutoff.
+\end{abstract}
+\maketitle
+
+\noindent\textbf{Dependencies.}
+All three arguments are independent of Synthetic Intersection Theory
+(SIT). We use the following three levels of input.
+
+\smallskip
+\noindent\textbf{Theorem A (unconditional).}
+The box estimate uses a finite field trace formula and two large sieves.
+It requires no GRH. With both sides at least \(x^2\), the root mean
+square of the double maximum is \(O_\xi(x^{1/2+\xi})\).
+
+\smallskip
+\noindent\textbf{Theorem B (unconditional).}
+This is a measure theorem on \(\angdom\). It requires only the stated
+moment inequalities and no GRH. Sharpness refers to this class of laws.
+
+\smallskip
+\noindent\textbf{Theorem C (conditional).}
+For one fixed non-CM curve over \(\Q\) we assume the standard automorphic
+analytic properties and GRH for every positive symmetric power
+(Hypothesis \(\HH\)). Centering by the actual good primes avoids any
+assumption on the zeros of the Riemann zeta function.
+
+\tableofcontents
+
+\section{Angles, counts and distances}\label{sec:notation}
+For a prime \(q\) of good reduction of \(E/\Q\), define
+\[
+ a_q=q+1-\#E(\FF_q)=2\sqrt q\cos\theta_q,\qquad
+ 0\le\theta_q\le\pi.
+\]
+We use \(q\) for primes and \(p\) for transport orders. The reference
+law and its orthonormal characters are
+\[
+ d\mu=w(\theta)\dd\theta,\quad w(\theta)=\tfrac2\pi\sin^2\theta,\qquad
+ \chi_m(\theta)=\frac{\sin(d_m\theta)}{\sin\theta},\quad d_m=m+1.
+\]
+Here \(m\ge0\) and endpoints have the continuous values \(d_m\) and
+\((-1)^m d_m\). Multiplication by \(\sin\theta\) reduces completeness
+and orthogonality to the sine basis. For non-CM curves the qualitative
+Sato--Tate law is known unconditionally, see \cite{BarnetLambEtAl}.
+Our questions concern the errors in three ways of testing this law.
+
+A star restricts a prime sum to actual good reduction. Put
+\[
+ N_E(y)=\sum_{q\le y}^{*}1,\qquad
+ \Delta_{E,y}=\sum_{q\le y}^{*}\delta_{\theta_q}-N_E(y)\mu.
+\]
+Our interval discrepancy is
+\[
+ D_E(y)=\sup_I|\Delta_{E,y}(I)|.
+\]
+Intervals \(I\subseteq\angdom\) allow either endpoint convention,
+singletons and the empty set. For fixed \(E,x\), put \(N=N_E(x)\)
+and \(F_x(t)=\Delta_{E,x}([0,t])\). Only if \(N>0\) do we form
+\(\nu_x=N^{-1}\sum_{q\le x}^{*}\delta_{\theta_q}\). For \(N=0\)
+all count errors vanish.
+
+For angle probabilities \(\lambda,\rho\), let \(W_p\) be the infimum
+of the \(L^p\) norm of \(|a-b|\) over couplings with those marginals.
+Write \(Q_\lambda(u)=\inf\{t:\lambda([0,t])\ge u\}\) for \(0<u<1\).
+We use one uniform \(U\) on \((0,1)\) throughout a quantile coupling.
+Then
+\begin{equation}\label{eq:quantile}
+ W_p(\lambda,\rho)=\|Q_\lambda(U)-Q_\rho(U)\|_p,\quad 1\le p\le\infty.
+\end{equation}
+Indeed for finite \(p\) sorting equal-weight samples minimizes the
+cost by the convex two-point interchange inequality. Approximation
+by quantile step functions gives the general formula (round both
+marginals to a finite mesh and approximate any coupling matrix by
+rational matrices). Bounded convergence of the quantiles holds off
+their countably many discontinuities, and the costs converge by
+continuity on the compact square. Letting \(p\to\infty\) gives
+the essential supremum formula by comparison with every coupling.
+We never need to prescribe quantiles at \(0,1\).
+
+\subsection*{Notation table}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}p{.28\linewidth}p{.68\linewidth}@{}}
+\hline
+Symbol & Meaning\\ \hline
+\(x,y,\pi(x)\) & Outer cutoff, variable prefix and number of primes up to \(x\)\\
+\(q,\theta_q,a_q\) & Prime, Frobenius angle and integral trace\\
+\(w,\mu,\chi_m,d_m\) & Angular density, reference law, character and dimension\\
+\(\lambda(f),\delta_t\) & Integral of \(f\) against a measure and unit mass at \(t\)\\
+\(N,\nu_x,\Delta_{E,x}\) & Good prime count, empirical law and centered count measure\\
+\(D_E(y),F_x(t)\) & Interval supremum and signed error at endpoint \(t\)\\
+\(\bx,A,D,Q_x\) & Translated box, side cardinalities and sieve factor\\
+\(\EE_{\bx},\EE_q\) & Uniform averages over the box and over \(\FF_q^2\)\\
+\(G_q,\nu_q^{\rm mod}\) & Smooth model indicator and finite field subprobability\\
+\(S_k,\mathcal F_k\) & Level one cusp space and normalized Hecke basis\\
+\(p,Q_\lambda,Z\) & Transport order, quantile and absolute displacement from \(\mu\)\\
+\(\eta,r,\kappa_m(r)\) & Moment scale, smoothing radius and convolution multiplier\\
+\(L,L_X,H\) & \(\log x,\log X\) and length scale within \((X,2X]\)\\
+\(\omega,\omega_j\) & Smooth prime weight and weight of the \(j\)-th layer\\
+\(L_m,\Lambda_m,N_m^{\rm cond}\) & Unitary symmetric power, completion and finite conductor\\
+\(N_X,e_X\) & Good count in \((X,2X]\) and \(\sqrt X/N_X\) when positive\\
+\(\sigma_j,\lambda_j,M_j\) & Layer measure, its mass and inverse smoothing radius\\
+\hline
+\end{tabular}
+\end{center}
+
+\section{Maximal discrepancy in translated boxes}\label{sec:box}
+
+Let \(\bx=\mathcal U\times\mathcal V\), where the two intervals of
+consecutive integers have arbitrary starting points and cardinalities
+\(A,D\ge1\). We count models
+\[
+ E_{u,v}:\quad Y^2=T^3+uT+v,\qquad (u,v)\in\bx.
+\]
+A pair is valid if \(4u^3+27v^2\ne0\). Distinct valid pairs count
+separately even when the curves are isomorphic. CM curves are included.
+
+\begin{theorem}[Unconditional maximal second moment]\label{thm:A}
+For \(x\ge5\) set
+\[
+ Q_x=\left(1+\frac{x^2}{\min(A,D)}\right)
+     \left(1+\frac{x}{\max(A,D)}\right).
+\]
+Uniformly in the translations, for every \(\xi>0\),
+\begin{equation}\label{eq:box}
+ \frac1{AD}\sum_{(u,v)\in\bx}^{\rm valid}
+ \left(\sup_{2\le y\le x}\sup_I|\Delta_{E_{u,v},y}(I)|\right)^2
+ \ll_\xi x^{1+\xi}+Q_x\pi(x)\log^4(2x).
+\end{equation}
+Singular pairs contribute zero, including when there are no valid pairs.
+\end{theorem}
+
+\begin{corollary}[Large boxes]\label{cor:boxes}
+If \(A,D\ge x^2\), the root mean square in \eqref{eq:box} is
+\(O_\xi(x^{1/2+\xi})\). Outside a proportion \(O_\xi(x^{-\xi})\)
+of valid models one has \(D_{E_{u,v}}(y)\le x^{1/2+\xi}\) for all
+\(2\le y\le x\) simultaneously. If \(A,D\ge x^{3/2+\zeta}\) with
+\(0<\zeta<1/2\), the root mean square is
+\(O_\xi(x^{3/4-\zeta/2+\xi})\).
+\end{corollary}
+\begin{proof}
+The two size assumptions give \(Q_x\le4\) and
+\(Q_x\ll x^{1/2-\zeta}\), respectively. At most
+\(\min(2A,3D)\) pairs are singular by fixing one coordinate at a
+time. Thus normalization by the valid count costs a bounded factor
+in these ranges. Apply \eqref{eq:box} and Chebyshev's inequality,
+absorbing logarithms into \(x^\xi\).
+\end{proof}
+The threshold uses the outer \(x\) even at short prefixes. The
+exceptional set may contain a given curve.
+
+\subsection{Comparison with box moments}
+Baier and Prabhu \cite[Theorem 1.4]{BaierPrabhu} use centered boxes
+\(|u|\le A', |v|\le D'\), a prescribed normalized trace interval
+and \(x/2<q\le x\), centering by the total prime count in that range
+times the reference mass. At moment two, with
+\(A'D'\le\exp(x^{1/2-\epsilon})\), their unconditional error is
+\(O_{c,\epsilon}(x^{3/2}(\log x)^{-c})\) for \(A',D'\ge x^{2+\epsilon}\).
+Their MRH line gives \(O_\epsilon(x\log x)\) for
+\(A',D'\ge x^{3+\epsilon}\). They also give main terms under stronger
+hypotheses. Here we obtain an unconditional maximal second-moment
+upper bound in translated boxes. We seek neither an asymptotic
+variance nor a central limit theorem. For central limit theorems
+with smooth weights see Baier, Prabhu and Sinha
+\cite{BaierPrabhuSinha}.
+
+\subsection{The finite field mean}
+For \(q\ge5\) let \(G_q=\ind_{q\nmid 4u^3+27v^2}\) and put
+\(\nu_q^{\rm mod}=\EE_q G_q\delta_{\theta_q}\), with the whole
+summand zero on singular residues. Write
+\(b_{m,q}=\nu_q^{\rm mod}(\chi_m)\).
+For \(f\in\mathcal F_k\) write
+\(f(z)=\sum_{n\ge1}a_f(n)e(nz)\), \(e(z)=\exp(2\pi i z)\),
+\(a_f(1)=1\), and \(\lambda_f(n)=a_f(n)n^{-(k-1)/2}\).
+The basis spans the full complex space \(S_k=S_k(\mathrm{SL}_2(\mathbb Z))\).
+
+\begin{lemma}\label{lem:trace}
+We have \(b_{0,q}=1-q^{-1}\), and \(b_{m,q}=0\) for odd \(m\).
+For even \(m\ge2\),
+\begin{equation}\label{eq:trace}
+\begin{aligned}
+ b_{m,q}
+ &=-(1-q^{-1})q^{-1-m/2}\bigl(1+\Tr(T_q\mid S_{m+2})\bigr)\\
+ &=-(1-q^{-1})\left(q^{-1-m/2}
+     +q^{-1/2}\sum_{f\in\mathcal F_{m+2}}\lambda_f(q)\right).
+\end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The singular pairs are \((-3t^2,2t^3)\), \(t\in\FF_q\), with
+\(t=-3v/(2u)\) away from the origin. Twisting by a fixed nonsquare
+permutes the smooth pairs and negates the trace. This gives the
+mass and odd moments.
+
+Scaling the coordinates of a short equation gives exactly
+\((q-1)/|\Aut_{\FF_q}E|\) representatives of each isomorphism
+class, with automorphisms fixing the origin. Thus
+\(\nu_q^{\rm mod}=(1-q^{-1})\mathbf E_q\) as integration functionals,
+where \(\mathbf E_q\) gives each class weight
+\(1/(q|\Aut_{\FF_q}E|)\). This includes \(j=0,1728\) and all
+supersingular classes.
+
+Apply Kaplan and Petrow \cite[Theorem 3]{KaplanPetrow} to the
+trivial group over the prime field and \(k=m+2\ge4\) even.
+Both invariant factors are one. The identity and square correction
+vanish since \(q\) is nonsquare, the dual term vanishes since
+\(k\ne2\), and their \(T_{1,1}(q^{-1},q)\) is zero by convention.
+The hyperbolic term has two divisors \(1,q\), each giving a unit
+minimum power and two signs, hence magnitude \(2\cdot2/4=1\).
+Their polynomial at the trace is \(q^{m/2}\chi_m\), so
+\[
+ \mathbf E_q(q^{m/2}\chi_m)
+       =-\frac{1+\Tr(T_q\mid S_{m+2})}{q}.
+\]
+Taking the trace in the eigenbasis gives \eqref{eq:trace}. In
+particular \(b_{2,q}=-(1-q^{-1})q^{-2}\). The constant survives
+even when the cusp space is zero.
+\end{proof}
+
+\subsection{A sieve across all weights}
+\begin{lemma}\label{lem:spectral}
+For \(P,T\ge2\), complex \(c_n\) supported on \(P<n\le2P\) and
+\(\epsilon>0\),
+\begin{equation}\label{eq:spec}
+ \sum_{\substack{k\le T\\ k\ {\rm even},\ k\ge2}}
+ \sum_{f\in\mathcal F_k}
+ \left|\sum_n c_n\lambda_f(n)\right|^2
+ \ll_\epsilon P^\epsilon\log^3(2T)(T^2+P)\sum_n|c_n|^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the Petersson norm with measure \(y^k\dd x\dd y/y^2\).
+In Blomer's convention \cite[Lemma 3]{Blomer} the orthonormal
+forms \(g=f/\|f\|\) have Fourier coefficients
+\(\rho_g(n)(4\pi n)^{k/2}\). The holomorphic sieve bounds
+\[
+ \sum_{\substack{2\le k\le T\\ k\ {\rm even}}}
+ \Gamma(k)\sum_g\left|\sum_n c_n\sqrt n\,\rho_g(n)\right|^2
+ \ll_\epsilon P^\epsilon(T^2+P)\sum_n|c_n|^2.
+\]
+Since \(\sqrt n\,\rho_g(n)=\lambda_f(n)/((4\pi)^{k/2}\|f\|)\),
+we need a lower bound on \(\Gamma(k)/((4\pi)^k\|f\|^2)\).
+Enlarge the standard domain to the strip of width one above
+\(y=\sqrt3/2\). Parseval and Deligne's bound \cite{Deligne}
+give, with \(d(n)\) the divisor count,
+\[
+\begin{aligned}
+ \|f\|^2
+ &\le (4\pi)^{1-k}\sum_{n\ge1}d(n)^2
+              \Gamma(k-1,2\pi\sqrt3\,n)\\
+ &\ll (4\pi)^{1-k}\Gamma(k-1)k\log^3(2k).
+\end{aligned}
+\]
+Indeed up to \(2k\) majorize by the fourfold divisor function
+and sum three harmonic series. Beyond \(2k\) use the upper
+incomplete gamma bound
+\(\Gamma(k-1,z)\le2^{k-1}e^{-z/2}\Gamma(k-1)\), obtained by
+splitting the exponential in the integral. The ratio
+\(\Gamma(k)/\Gamma(k-1)=k-1\) leaves a weight
+\(\gg\log^{-3}(2T)\), proving \eqref{eq:spec}.
+\end{proof}
+
+\subsection{Discrepancy of the mean}
+For any positive finite angle measure \(\rho\) and integer \(M\ge1\),
+\begin{equation}\label{eq:selberg}
+ \sup_I|\rho(I)-\rho(1)\mu(I)|
+ \ll \frac{\rho(1)}M+\sum_{m=1}^M\frac{|\rho(\chi_m)|}{m}.
+\end{equation}
+To see this, reflect \(I\) to the circle, taking the union at
+\(0,\pi\) so there is no double counting. Apply the periodic
+Selberg polynomials of degree \(M\) to the at most two component
+arcs \cite{Vaaler}, then average under reflection. Their one-sided
+flat \(L^1\) errors are \(O(1/M)\), hence so are their errors
+against \(\mu\). Each positive Fourier mode up to \(M\) is
+\(O(1/m+1/M)\) by comparison with the indicator. Now use
+\(2\cos(m\theta)=\chi_m-\chi_{m-2}\) with \(\chi_{-1}=0\).
+The constant character coefficient is the integral against \(\mu\).
+For atoms take outer and inner limits of the arcs for the required
+endpoints, using zero for the singleton minorant. Equivalently
+one can first use intervals whose relative boundary avoids all
+atoms and pass to the desired interval by bounded convergence.
+
+\begin{lemma}\label{lem:mean}
+For every \(\xi>0\),
+\begin{equation}\label{eq:mean}
+ \sup_{2\le y\le x}\sup_I
+ \left|\sum_{5\le q\le y}
+  \bigl(\nu_q^{\rm mod}(I)-(1-q^{-1})\mu(I)\bigr)\right|
+ \ll_\xi x^{1/2+\xi}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take any prime prefix of \((P,2P]\) with \(q\ge5\). In
+\eqref{eq:selberg} sum the positive model laws over this prefix,
+and set \(M=\lfloor\sqrt P\rfloor\). The mass term costs
+\(O(\sqrt P/\log P)\). The non-spectral part of \eqref{eq:trace}
+costs \(O(\sum_{P<q\le2P}q^{-2})\) after summing the degrees.
+Set \(c_q=(1-q^{-1})q^{-1/2}\) on the prefix and zero elsewhere,
+so \(\sum_n|c_n|^2\ll1/\log P\).
+For \(J\le m<2J\), \(m\le M\), with even \(m\) understood,
+Cauchy--Schwarz across weights and \eqref{eq:spec} give
+\[
+\begin{aligned}
+ &\sum_m\frac1m\sum_{f\in\mathcal F_{m+2}}
+                \left|\sum_q c_q\lambda_f(q)\right|\\
+ &\quad\ll_\epsilon
+ \left(\sum_m\frac{\dim S_{m+2}}{m^2}\right)^{1/2}
+ \left(\frac{P^\epsilon\log^3(2J)(J^2+P)}{\log P}\right)^{1/2}\\
+ &\quad\ll_\epsilon P^{1/2+\epsilon/2}\log(2P).
+\end{aligned}
+\]
+Here \(\dim S_k\ll k\) and the same input vector serves all weights
+up to \(2J+2\). The bound is deterministic and uniform in that
+vector's cutoff. Summing the dyadic degree blocks and then the
+dyadic prime ranges, with \(\epsilon\) small enough, proves
+\eqref{eq:mean} without a union bound over prefixes.
+\end{proof}
+
+\subsection{The additive sieve in two coordinates}
+\begin{lemma}\label{lem:add}
+For complex functions \(f_q\) on \(\FF_q^2\) extended periodically
+with \(\EE_q f_q=0\),
+\begin{equation}\label{eq:add}
+ \EE_{\bx}\left|\sum_{5\le q\le x}f_q(u,v)\right|^2
+ \ll Q_x\sum_{5\le q\le x}\EE_q|f_q|^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Suppose \(A\le D\), exchanging coordinates otherwise. Expand
+\[
+ f_q(u,v)=\sum_{r,s\bmod q}\widehat f_q(r,s)e((ru+sv)/q),
+ \qquad \widehat f_q(0,0)=0,
+\]
+using normalized coefficients. For \(r\ne0\) the points \(r/q\)
+are distinct modulo one with circular separation at least \(x^{-2}\)
+by cross multiplication. With \(v\) fixed apply the dual additive
+large sieve \cite{MontgomeryVaughan} on \(\mathcal U\). After
+division by \(A\) the cost is \(O(1+x^2/A)\) times the sum over
+\((q,r)\) of
+\[
+ \left|\sum_s\widehat f_q(r,s)e(sv/q)\right|^2 .
+\]
+Each square is nonnegative and periodic in \(v\). Completing to
+at most \(\lceil D/q\rceil\) periods bounds its average by
+\((1+q/D)\sum_s|\widehat f_q(r,s)|^2\).
+For \(r=0\) only \(s\ne0\) remains, and the sieve in \(v\)
+costs \(O(1+x^2/D)=O(Q_x)\). Combining the two squares with
+factor two and applying finite Parseval gives \eqref{eq:add}.
+Translation only changes phases in the one-dimensional sieve.
+\end{proof}
+
+\subsection{The two maxima and actual good reduction}
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+First consider the random variable on the full box
+\[
+ Z_{\bx}=\sup_{2\le y\le x}\sup_I
+ \left|\sum_{5\le q\le y}
+ (G_q\ind_I(\theta_q)-\nu_q^{\rm mod}(I))\right|.
+\]
+Sort and deduplicate all possible smooth model angles for these
+primes. There are at most \(\sum_{q\le x}(4\sqrt q+1)\ll x^{3/2}\)
+by integrality. Pad this list and the ordered prime list separately
+to powers of two with empty entries. Every interval selects a
+consecutive segment, even when it selects a single repeated angle.
+
+Bisect each list recursively. A segment is the disjoint union of
+at most two maximal contained cells per depth, as only the two
+boundary cells at the previous depth can be partially covered.
+Thus a prefix times an angle segment splits into \(O(\log^2(2x))\)
+disjoint dyadic rectangles. For cells \(P',I'\) write
+\[
+\begin{aligned}
+ f_{q,P',I'}&=\ind_{q\in P'}
+       (G_q\ind_{I'}(\theta_q)-\nu_q^{\rm mod}(I')),\\
+ R_{P',I'}&=\sum_{5\le q\le x} f_{q,P',I'} .
+\end{aligned}
+\]
+Cauchy--Schwarz for each sample followed by enlargement to
+\emph{all} rectangles gives
+\[
+ Z_{\bx}^2\ll\log^2(2x)\sum_{P',I'}|R_{P',I'}|^2.
+\]
+The selected rectangles may therefore depend on the sample.
+At a fixed pair of depths, \eqref{eq:add} gives
+\[
+ \sum_{P',I'}\EE_{\bx}|R_{P',I'}|^2
+ \ll Q_x\sum_{5\le q\le x}\sum_{P',I'}
+           \ind_{q\in P'}\nu_q^{\rm mod}(I')
+ \le Q_x\pi(x).
+\]
+Indeed each variance is bounded by its indicator mean, each prime
+belongs to one cell at that depth, and the angle cells partition
+the support. Empty cells cost zero. Summing the
+\(O(\log^2(2x))\) depth pairs proves
+\(\EE_{\bx}Z_{\bx}^2\ll Q_x\pi(x)\log^4(2x)\).
+The full angle interval controls the fluctuating total mass.
+Consequently the maximum for
+\(\sum_{5\le q\le y}G_q(\ind_I(\theta_q)-\mu(I))\)
+is at most \(2Z_{\bx}\) plus the deterministic maximum in
+\eqref{eq:mean}.
+
+On a valid pair \(G_q=1\) guarantees actual good reduction with
+the displayed angle. A nonminimal equation may have \(G_q=0\)
+at a good prime. Each missed centered summand costs at most one,
+so the simultaneous correction, including \(2,3\), is bounded by
+\[
+ R=2+\sum_{5\le q\le x}(1-G_q).
+\]
+The mean \(1/q\) of \(1-G_q\) is over complete residues. No such
+identity for a translated finite box is required. Apply
+\eqref{eq:add} to \(1-G_q-1/q\), of variance at most \(1/q\).
+With \(J_x=1+\log\log(3x)\) the prime harmonic sum gives
+\[
+ \EE_{\bx}R^2\ll J_x^2+Q_xJ_x .
+\]
+The first term retains the squared background. Restrict the
+nonnegative auxiliary squares to valid pairs, keeping denominator
+\(AD\), and use \eqref{eq:mean} with \(\xi/2\) before squaring.
+Both correction terms are absorbed in \eqref{eq:box}.
+\end{proof}
+
+\section{Sharp powers for angular transport}\label{sec:transport}
+For \(0<\eta\le1/2\) let \(\mathcal P_\eta\) consist of all
+Borel probabilities on \(\angdom\) satisfying
+\begin{equation}\label{eq:moments}
+ |\lambda(\chi_m)|\le\eta d_m\qquad\text{for every integer }m\ge1.
+\end{equation}
+The distance throughout is angular, even when we compare results
+for measures written in trace coordinates.
+
+\begin{theorem}[Unconditional angular bounds]\label{thm:B}
+For \(\lambda\in\mathcal P_\eta\) put
+\(Z=|Q_\lambda(U)-Q_\mu(U)|\). Then
+\begin{equation}\label{eq:tail}
+ \PP(Z>2r)\ll\eta^2/r^3\qquad(r>0).
+\end{equation}
+For every order \(p\) we have
+\begin{equation}\label{eq:wp}
+ W_p(\lambda,\mu)\ll_p
+ \begin{cases}
+ \eta^{2/3},&1\le p<3,\\
+ \eta^{2/3}\log^{1/3}(2/\eta),&p=3,\\
+ \eta^{1/3+1/p},&3<p<\infty,\\
+ \eta^{1/3},&p=\infty.
+ \end{cases}
+\end{equation}
+With \(1/\infty=0\), as \(\eta\downarrow0\),
+\begin{equation}\label{eq:lower}
+ \sup_{\lambda\in\mathcal P_\eta}W_p(\lambda,\mu)
+ \gg_p\eta^{\min(2/3,\,1/3+1/p)} .
+\end{equation}
+Thus only the logarithm at \(p=3\) is left undecided.
+\end{theorem}
+
+\subsection{Comparison in the angle metric}
+Rahimi \cite[Theorems B and C, Section 4]{Rahimi} treats the same
+moment condition under \(t=2\cos\theta\), including angular
+\(W_2\) smoothing, the endpoint \(W_\infty\), discrepancy and
+lower-bound constructions. In the angle metric the interpolation
+in Theorem B of arXiv:2610.16169v2 gives, for \(2\le p\le6\),
+\[
+ \eta^{5/12+1/(2p)}\ell_\eta^{(p-2)/(4p)},
+ \qquad \ell_\eta=\log(2+1/\eta),
+\]
+up to an order-dependent constant. Equation \eqref{eq:wp}
+improves the angle bound in Theorem B of arXiv:2610.16169v2
+strictly in power for \(2<p<6\). At \(p=6\) it gives
+\(\eta^{1/2}\), removing \(\ell_\eta^{1/6}\). Above six the powers
+agree. In conjunction with \eqref{eq:lower} this answers the
+intermediate angular exponent part of \cite[Section 9, Question (3)]{Rahimi}.
+The trace estimate there for finite \(p>3\) has power
+\(1/2+1/(2p)\) for the distance based on
+\(|2\cos\theta-2\cos\phi|\). Its exponent need not transfer back
+through the inverse cosine at the edges.
+
+\subsection{Compactly supported angular smoothing}
+\begin{lemma}\label{lem:smooth}
+For \(0<r\le1/2\) there is a linear smoothing of positive angle
+measures \(\lambda\mapsto\lambda_r\), preserving mass and moving
+each point by at most \(r\) in a coupling. It has a smooth density
+relative to \(\mu\), with
+\begin{equation}\label{eq:mult}
+ \lambda_r(\chi_m)=\lambda(\chi_m)\kappa_m(r),\qquad
+ |\kappa_m(r)|\ll_b(1+mr)^{-b}\quad(b>0).
+\end{equation}
+For any smooth probability density \(g\) relative to \(\mu\),
+\begin{equation}\label{eq:energy}
+ W_2(g\mu,\mu)\le
+ 2\left(\sum_{m\ge1}\frac{|(g\mu)(\chi_m)|^2}{m(m+2)}\right)^{1/2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Identify \(\SU(2)\) with the unit three-sphere of unit quaternions.
+The conjugacy angle is the geodesic distance to the identity,
+and Haar probability projects to \(\mu\) by polar coordinates.
+Lift each angle uniformly to its conjugacy class, allowing point
+classes at the two ends. Multiply by an independent central random
+element with smooth law \(K_r\) supported in the ball of radius
+\(r\) at the identity. Bi-invariance and the triangle inequality
+bound the angular displacement by \(r\).
+
+Take the density \(k_r\) of \(K_r\) to be a fixed nonnegative
+nonzero smooth radial bump in exponential coordinates, scaled
+to this ball and normalized. Its normalizing integral before
+division is comparable to \(r^3\). The bounded metric coefficients
+in the chart give
+\(\|\Delta^j k_r\|_{L^1}\ll_j r^{-2j}\) for the spherical Laplacian.
+Schur's lemma applied to the irreducible representation of
+dimension \(d_m\) gives exactly one dimension divisor,
+\[
+ \kappa_m(r)=\frac1{d_m}\int\chi_m\dd K_r .
+\]
+This scalar has modulus at most one. The radial Laplacian
+\(\partial_\theta^2+2\cot\theta\,\partial_\theta\) acts on \(\chi_m\)
+by \(-m(m+2)\). Integrating by parts \(j\) times proves
+\eqref{eq:mult}.
+
+For \eqref{eq:energy} set
+\(B_g(t)=\int_0^t(g-1)w\dd\theta\) and choose \(u\) of mean zero
+with \(wu'=-B_g\). The total integral of \((g-1)w\) vanishes,
+so \(B_g\) vanishes to order at least three at both endpoints.
+In particular the flux is zero there and \(u'\) is bounded.
+Integrating by parts and expanding \(u,g-1\) in characters gives
+\begin{equation}\label{eq:poisson}
+ \int_0^\pi\frac{B_g^2}{w}\dd t
+ =\int_0^\pi |u'|^2w\dd t
+ =\int u(g-1)\dd\mu
+ =\sum_{m\ge1}\frac{|(g\mu)(\chi_m)|^2}{m(m+2)} .
+\end{equation}
+Indeed testing \(-(wu')'=(g-1)w\) against \(\chi_m\)
+multiplies the coefficient of \(u\) by \(m(m+2)\).
+
+For \(0\le s<1\) put \(g_s=1-s+sg\) and \(Q_s=Q_{g_s\mu}\).
+At \(0<v<1\) the density at \(Q_s(v)\) is positive, so
+differentiation of its distribution function gives
+\[
+\begin{aligned}
+ \partial_sQ_s(v)&=-\frac{B_g(Q_s(v))}{(g_sw)(Q_s(v))},\\
+ \|\partial_sQ_s\|_2^2
+ &=\int_0^\pi\frac{B_g^2}{g_sw}\dd t
+ \le\frac1{1-s}\int_0^\pi\frac{B_g^2}{w}\dd t .
+\end{aligned}
+\]
+Integrate by Minkowski up to \(s<1\) and let \(s\uparrow1\).
+Weak convergence on the compact interval gives \(L^2\) convergence
+of the quantiles by bounded convergence at continuity points, even
+if \(g\) vanishes on an interval. Since
+\(\int_0^1(1-s)^{-1/2}\dd s=2\), \eqref{eq:poisson} proves the claim.
+\end{proof}
+
+\subsection{A common quantile at three laws}
+\begin{proof}[Proof of the upper bounds in Theorem~\ref{thm:B}]
+For \(r\le1/2\), Lemma~\ref{lem:smooth} yields
+\[
+ W_\infty(\lambda,\lambda_r)\le r,\qquad
+ W_2(\lambda_r,\mu)^2
+ \ll\eta^2\sum_{m\ge1}(1+mr)^{-4}\ll\eta^2/r .
+\]
+In particular at \(r=1/M\) the triangle inequality gives
+\(W_2(\lambda,\mu)\ll M^{-1}+\eta\sqrt M\), balanced at
+\(M\asymp\eta^{-2/3}\).
+
+Keep \(r\) variable and evaluate all three quantiles at the same
+\(U\). The first displacement is at most \(r\) almost surely by
+\eqref{eq:quantile}. On \(Z>2r\) the second displacement exceeds
+\(r\). Hence
+\[
+ \PP(Z>2r)\le r^{-2}W_2(\lambda_r,\mu)^2\ll\eta^2/r^3.
+\]
+Only the second displacement enters this second moment. Monotonicity
+from \(r=1/2\) and \(Z\le\pi\) extend the bound to every \(r>0\).
+
+If \(Q_\lambda(v)>a+4r\) for \(a=Q_\mu(v)\), the parameters
+whose reference angles lie in \([a,a+r]\) have displacement
+greater than \(2r\), by monotonicity. For a left displacement use
+\([a-r,a]\). The indicated interval is inside the angle domain.
+Any interval of length \(r\le1/2\) has mass \(\gg r^3\), since
+on its middle half the distance from the endpoints of the domain
+is at least \(r/4\). Thus \(r^3\ll\eta^2/r^3\) whenever
+\(4r<\|Z\|_\infty\) and \(r\le1/2\). Taking limits from below
+gives \(\|Z\|_\infty\ll\eta^{1/3}\) for small \(\eta\), and the
+diameter handles the remaining range.
+
+For finite \(p\), integrate \(p t^{p-1}\PP(Z>t)\) with
+\(r_0=\eta^{2/3}\) and \(r_1=C\eta^{1/3}\) above the essential
+maximum. This gives
+\[
+ W_p^p\ll_p r_0^p+\eta^2\int_{r_0}^{r_1}t^{p-4}\dd t .
+\]
+The lower limit dominates for \(p<3\), the upper for \(p>3\).
+At \(p=3\) the integral is \(\log(r_1/r_0)\), giving
+\eqref{eq:wp}.
+\end{proof}
+
+\subsection{Matching powers and the interval obstruction}
+\begin{proof}[Proof of \eqref{eq:lower}]
+For small \(\eta\), Rahimi's empirical example
+\cite[Theorem C]{Rahimi} with parameter \(\eta\) and any integer
+sample size at least \(42\eta^{-2}\) has trace \(W_1\) at least
+\(\eta^{2/3}/6\). Pull it back by \(t\mapsto\arccos(t/2)\).
+The moments give \eqref{eq:moments} exactly. The forward trace
+map is \(2\)-Lipschitz, so angular \(W_p\ge W_1\ge\eta^{2/3}/12\).
+
+For the other power, collapse the restriction of \(\mu\) to
+\([0,h]\) onto zero, where \(h=c\eta^{1/3}\) and \(c>0\) is a
+small absolute constant. Every moment changes by at most
+\(2d_m\mu([0,h])\le\eta d_m\). The collapse is monotone, so its
+cost is exact. For finite \(p\),
+\[
+ W_p^p=\int_0^h t^p w(t)\dd t\asymp_p h^{p+3},
+ \qquad W_\infty=h.
+\]
+These two examples prove the assertion for general laws. They
+give no lower bound for actual elliptic curves or Kloosterman samples.
+\end{proof}
+
+\begin{proposition}[Local shift]\label{prop:local}
+For sufficiently small \(\eta>0\),
+\[
+ \sup_{\lambda\in\mathcal P_\eta}\sup_I
+       |\lambda(I)-\mu(I)|\asymp\sqrt\eta .
+\]
+The lower bound holds at the fixed interval \([0,\pi/2]\) for
+densities relative to \(\mu\) bounded above and away from zero
+by absolute constants.
+\end{proposition}
+\begin{proof}
+Apply \eqref{eq:selberg} with \(M\asymp\eta^{-1/2}\) for the upper
+bound \(O(M^{-1}+\eta M)\). For the lower bound put \(a=\pi/2\),
+\(h=\sqrt\eta\) and take
+\[
+ d\lambda=d\mu+c_0
+       \bigl(\ind_{[a-h,a]}-\ind_{(a,a+h]}\bigr)\dd\theta .
+\]
+The two Lebesgue masses cancel. Since \(w\) is bounded below
+there, small fixed \(c_0>0\) ensures the density bounds. On this
+neighborhood \(|\chi_m'|\ll d_m\) by differentiation, so pairing
+\(a-t,a+t\) bounds the moment change by
+\(O(c_0d_m\int_0^h t\dd t)\le\eta d_m\) on choosing \(c_0\)
+sufficiently small. The left half gains \(c_0h\).
+\end{proof}
+At \(\eta=(\log x)/\sqrt x\) and count scale \(x/\log x\) this
+shift costs order \(x^{3/4}/\sqrt{\log x}\) in a sharp interval.
+This tests the information in the moment inequalities alone.
+
+\section{One curve under symmetric power GRH}\label{sec:fixed}
+Fix a non-CM elliptic curve \(E/\Q\) of arbitrary conductor.
+Write \(L=\log x\), \(L_X=\log X\).
+
+\begin{hypothesis}
+For each integer \(m\ge1\), the unitary \(L_m(s)=L(s,\Sym^m E)\)
+has the standard cuspidal automorphic analytic properties with
+its usual local factors. Its completion \(\Lambda_m\) is entire
+of order one and satisfies the self-dual functional equation
+\(\Lambda_m(s)=\varepsilon_m\Lambda_m(1-s)\),
+\(\varepsilon_m=\pm1\). We assume GRH explicitly, namely every
+zero of \(\Lambda_m\) has real part \(1/2\).
+\end{hypothesis}
+For the automorphy input see Newton and Thorne
+\cite[Theorem A and Corollary B]{NewtonThorne}. The positive
+powers suffice because the scalar term is counted exactly.
+
+\begin{theorem}[Conditional hard prime prefix]\label{thm:C}
+Assume Hypothesis \(\HH\). For \(x\) sufficiently large in terms
+of \(E\), writing \(W_p=W_p(\nu_x,\mu)\), one has
+\begin{equation}\label{eq:prefix}
+ \|F_x\|_{L^2([0,\pi],dt)}+NW_1+NW_2
+ \ll_E x^{2/3}L^{-1/3}.
+\end{equation}
+For the higher orders,
+\begin{equation}\label{eq:higher}
+ NW_p\ll_{E,p}
+ \begin{cases}
+ x^{2/3}L^{1/3}, &2<p<3,\\
+ x^{2/3}L^{2/3}, &p=3,\\
+ x^{5/6-1/(2p)}L^{-1/3+2/p}, &3<p<\infty,\\
+ x^{5/6}L^{-1/3}, &p=\infty .
+ \end{cases}
+\end{equation}
+The power of \(x\) for \(NW_p\) is strictly below \(3/4\) for
+\(1\le p<6\). At \(p=6\) the bound is \(O_E(x^{3/4})\).
+\end{theorem}
+
+The time cutoff here is the exact prefix \(q\le x\). In
+\eqref{eq:prefix} only the angular endpoint is integrated.
+For \(p\le2\) we use layers at scale \(L_X/\sqrt X\).
+For \(p>2\) we use the hard moment scale \(L^2/\sqrt x\).
+We first derive both inputs without a squarefree condition.
+Rouse and Thorner \cite[Conjecture 1.1, Theorem 1.2 and Proposition 3.3]{RouseThorner}
+treat non-CM forms of squarefree level under their stated hypotheses.
+Their interval theorem gives an error of order \(O_f(x^{3/4})\)
+about \(\mu(I)\operatorname{Li}(x)\) for fixed \(f\). We derive
+the single-mode estimate below directly for the actual good primes.
+
+\subsection{Uniform local and zero estimates}
+Throughout the proof of Theorem~\ref{thm:C} we assume \(\HH\).
+Write \(N_m^{\rm cond}\) for the finite conductor and
+\[
+\begin{aligned}
+ \Lambda_m(s)&=\mathcal G_m(s)L_m(s),\qquad
+ \Gamma_{\R}(s)=\pi^{-s/2}\Gamma(s/2),\\
+ \mathcal G_m(s)&=(N_m^{\rm cond})^{s/2}\prod_{i=1}^{d_m}
+             \Gamma_{\R}(s+\alpha_{m,i}).
+\end{aligned}
+\]
+For \(\Re s>1\) define \(b_m(q^j)\) by
+\[
+ -\frac{L_m'}{L_m}(s)=
+ \sum_q\sum_{j\ge1} b_m(q^j)(\log q)q^{-js}.
+\]
+These local power sums satisfy \(|b_m(q^j)|\le d_m\) and at
+good primes equal \(\chi_m(j\theta_q)\), interpreted by the
+periodic character formula. Indeed the good eigenvalues are
+\(e^{i(m-2l)\theta_q}\), \(0\le l\le m\). At potentially good
+primes the unitary eigenvalues on inertia invariants have modulus
+one. In the potentially multiplicative case the monodromy kernel
+is a line with normalized eigenvalue of modulus \(q^{-m/2}\)
+before taking inertia invariants.
+
+We have \(\log N_m^{\rm cond}\ll_E d_m\). At each of finitely
+many bad primes the finite inertia part of the original
+Weil--Deligne representation factors through a fixed finite
+quotient, as do its symmetric powers. The ramification filtration
+and its weights can be taken from that quotient. Each codimension
+in the Artin conductor is at most \(d_m\), and the correction from
+monodromy is at most \(d_m\) as well. At infinity the complex gamma
+shifts are \(m/2-l\) for integers \(0\le l<m/2\). Splitting
+each into two real shifts gives \(m/2-l,m/2-l+1\), with one
+extra real shift in \(\{0,1\}\) for even \(m\). All lie in
+\([0,m/2+1]\) with bounded multiplicity per unit interval.
+
+Let \(\gamma\) run over all signed zero ordinates with multiplicity.
+For real \(a>0\), the centered Hadamard product gives
+\begin{equation}\label{eq:zeros}
+ \Re\frac{\Lambda_m'}{\Lambda_m}(1/2+a+it)
+   =\sum_\gamma\frac{a}{a^2+(t-\gamma)^2}.
+\end{equation}
+In fact the paired factors at \(\pm\gamma\ne0\) converge since
+\(\sum_{\gamma\ne0}\gamma^{-2}<\infty\) for fixed \(m\).
+The central factor has its actual order and the functional
+equation kills the remaining linear exponential. At \(a=3/2\)
+absolute convergence bounds the Euler term by \(O(d_m)\). The
+digamma bound on a right half-plane and the conductor estimate
+therefore give
+\begin{equation}\label{eq:unit}
+ \#\{\gamma:|\gamma-t|\le1\}\ll_E d_m\log(2+m+|t|).
+\end{equation}
+
+\subsection{A smooth single-mode estimate}
+\begin{lemma}[Under Hypothesis \(\HH\)]\label{lem:mode}
+Let \(X\ge10\), \(1\le H\le X\), and let \(\omega\) be smooth with
+support in a bounded number of intervals of length \(O(H)\)
+in \([X/2,3X]\), with \(|\omega^{(j)}|\ll_j H^{-j}\) for \(j\ge0\).
+Uniformly for all \(m\ge1\),
+\begin{equation}\label{eq:mode}
+ \left|\sum_q^* \omega(q)\chi_m(\theta_q)\right|
+ \ll_E \frac{d_m\sqrt X}{L_X}\bigl(1+\log(2+m+X/H)\bigr).
+\end{equation}
+The constants also allow the fixed support and derivative bounds.
+\end{lemma}
+\begin{proof}
+Put \(h=H/X\), \(f(v)=e^{v/2}\omega(e^v)/v\) on its positive
+support, extended by zero, and \(f_a(v)=e^{av}f(v)\). Use
+\(\widehat f(t)=\int_{\R} f(v)e^{-itv}\dd v\).
+Each support interval in \(v\) has length \(O(h)\). Differentiation
+and integration by parts give for \(0\le a\le1\)
+\begin{equation}\label{eq:transform}
+ |\widehat f_a(t)|\ll_b
+ \frac{X^{1/2+a}h}{L_X}(1+h|t|)^{-b}
+ \qquad(b\ge0).
+\end{equation}
+
+We derive the positive-support explicit formula, including the
+archimedean sign. For \(a>1/2\) integrate the real part of
+\(-L_m'/L_m(1/2+a+it)\) against \(\widehat f_a(t)\dd t/\pi\).
+The coefficients are real by self-duality, and Fourier inversion
+against \(\cos(t v)\) gives \(f_a(v)+f_a(-v)\) with this
+normalization. For \(v=j\log q\) the reflected term vanishes and
+the resulting sum is \(\sum_{q,j\ge1}\omega(q^j)b_m(q^j)/j\).
+Writing the logarithmic derivative as \(\mathcal G_m'/\mathcal G_m-\Lambda_m'/\Lambda_m\)
+extends the integral identity to real \(a>0\). More precisely,
+for complex \(a\) use the half-sum of the analytic values at
+\(1/2+a\pm it\) for each logarithmic derivative. For
+\(\Re a>0\) there are no poles. The paired product and
+\eqref{eq:unit} give polynomial growth in \(t\) locally uniformly
+in \(a\) (split at \(|\gamma|=2(1+|t|+|a|)\) and pair the tail).
+The transforms decay rapidly on compact \(a\)-sets. Thus this
+continuation uses holomorphic integrands.
+
+Let \(a\downarrow0\). In \eqref{eq:zeros} each kernel has mass
+\(\pi\) and tends to a point mass with that weight. For fixed
+\(X,m\) its pairing with \(\widehat f_a\) is
+\(O_{X,\omega}((1+|\gamma|)^{-2})\) uniformly for \(0<a\le1\),
+by splitting at \(|t|=|\gamma|/2\). Equation \eqref{eq:unit}
+justifies summation. We obtain
+\begin{equation}\label{eq:explicit}
+ \sum_{q,j\ge1}\frac{\omega(q^j)}j b_m(q^j)
+ =-\sum_\gamma\widehat f(\gamma)
+ +\frac1\pi\int_\R \widehat f(t)
+          \Re\frac{\mathcal G_m'}{\mathcal G_m}(1/2+it)\dd t .
+\end{equation}
+The constant terms including the conductor pair with \(f(0)=0\).
+For one shift \(\alpha\) the gamma contribution equals
+\[
+ -\int_0^\infty f(v)
+       \frac{e^{-(1/2+\alpha)v}}{1-e^{-2v}}\dd v .
+\]
+Indeed in the integral for
+\(\Gamma'(z)/\Gamma(z)=\int_0^\infty
+ (e^{-u}/u-e^{-zu}/(1-e^{-u}))\dd u\)
+take \(z=(1/2+\alpha+it)/2\) and \(u=2v\).
+One may first cut off \(u\) near zero, with the constant term
+vanishing by inversion, then remove the cutoff by rapid decay
+and the cancellation at zero. The support of \(f\) bounds the
+total gamma contribution by \(O(d_m h/L_X)\).
+
+By \eqref{eq:unit} and \eqref{eq:transform} the zero sum in
+absolute value is at most a constant times
+\[
+\begin{aligned}
+ &\frac{d_m\sqrt X}{L_X}\,
+ h\sum_{n\ge0}(1+hn)^{-3}\log(3+m+n)\\
+ &\qquad\ll\frac{d_m\sqrt X}{L_X}\bigl(1+\log(2+m+h^{-1})\bigr).
+\end{aligned}
+\]
+For the last step use \(3+m+n\le(3+m+h^{-1})(1+hn)\).
+Counting squares separately gives
+\(\sum_{2\le j\le\log_2(3X)}\pi((3X)^{1/j})/j
+\ll\sqrt X/L_X\). Bad primes to
+the first power cost \(O_E(d_m)\). Removing both contributions
+from \eqref{eq:explicit} proves \eqref{eq:mode}.
+\end{proof}
+
+\subsection{Positive layers and the hard moment scale}
+We give the cutoff construction for real \(X\). Use a smooth
+partition into two nonnegative functions on \([X,2X]\), each
+supported within \(3X/4\) of its own endpoint, with derivatives
+on scale \(X\). Let \(s\) denote distance inward from that endpoint.
+Choose a smooth nonincreasing \(\psi\) equal to one on \([0,1]\)
+and zero on \([2,\infty)\). For \(H_j=2^{-j}X\) multiply each
+part by
+\[
+ \psi(s/H_j)-\psi(2s/H_j),\qquad j=0,\ldots,J .
+\]
+Extend by zero outside and combine the two products at each \(j\)
+to obtain \(\omega_j\). These are nonnegative templates for
+Lemma~\ref{lem:mode}. Telescoping leaves a nonnegative remainder
+on \((X,2X]\) supported within \(H_J\) of the ends, including
+the right endpoint if prime. The excluded left endpoint has zero
+weight.
+
+First stop at the last \(H_J\ge1\). The remainder contains
+\(O(1)\) integers. Adding the \(O(L_X)\) bounds in \eqref{eq:mode}
+and summing geometrically over \(X=x/2,x/4,\ldots\), with a
+bounded initial prime range treated trivially, gives
+\[
+ |S_m(x)|:=|\Delta_{E,x}(\chi_m)|
+ \ll_E d_m\sqrt x\log(2+m+x).
+\]
+For \(m\le x\) the logarithm is \(O(L)\). For \(m>x\),
+\(4q-a_q^2\ge1\) by integrality and the fact that \(q\) is prime.
+Hence \(|\chi_m(\theta_q)|\le1/\sin\theta_q\le2\sqrt q\),
+and the trivial \(O(x^{3/2})\) suffices. Thus for every \(m\ge1\)
+\begin{equation}\label{eq:hard}
+ |S_m(x)|\ll_E d_m\sqrt x\,L,\qquad
+ |\nu_x(\chi_m)|\ll_E d_m L^2/\sqrt x,
+\end{equation}
+using \(N\asymp_E x/L\) by the prime number theorem. For large
+\(x\) take \(\eta=C_E L^2/\sqrt x\le1/2\) in
+Theorem~\ref{thm:B}. Multiplication by \(N\), with
+\(\log(2/\eta)\asymp L\), gives \eqref{eq:higher}. At order two
+this route alone gives \(x^{2/3}L^{1/3}\).
+
+\subsection{Coupling the layers before summing their energies}
+Now keep one large \((X,2X]\) with \(N_X\asymp_E X/L_X\)
+good primes and empirical law \(\rho_X\). Set
+\(e_X=\sqrt X/N_X\asymp_E L_X/\sqrt X\) and stop instead at the
+last \(H_J\ge X^{1/4}\). Define
+\[
+\begin{aligned}
+ \sigma_j&=\frac1{N_X}\sum_q^* \omega_j(q)\delta_{\theta_q},
+ &\lambda_j&=\sigma_j(1),\\
+ \sigma_*&=\rho_X-\sum_{j=0}^J\sigma_j,
+ &\lambda_*&=\sigma_*(1).
+\end{aligned}
+\]
+All layers use the \emph{full block} denominator. By the
+Brun--Titchmarsh bound \cite{MontgomeryVaughan}, each supporting
+interval of length \(O(H_j)\) contains \(O(H_j/\log H_j)\)
+primes (enlarge to length comparable to \(H_j\)). Counting
+integers in the remainder gives
+\[
+ \lambda_j\ll_E 2^{-j},\qquad
+ \lambda_*\ll_E X^{-3/4}L_X .
+\]
+By \eqref{eq:mode}, since \(X/H_j\le X^{3/4}\),
+\begin{equation}\label{eq:layer}
+ |\sigma_j(\chi_m)|\ll_E e_Xd_m
+     \left(1+\frac{\log(2+m)}{L_X}\right)\quad(m\ge1).
+\end{equation}
+
+For \(M_j\ge2\) form the smooth probability
+\(\widetilde\rho_X=\lambda_*\mu+\sum_j(\sigma_j)_{1/M_j}\).
+Couple each positive layer by Lemma~\ref{lem:smooth} and transport
+the remainder to equal mass of \(\mu\) at cost at most the
+diameter per unit mass. The mixture is a coupling with
+\[
+ W_2(\rho_X,\widetilde\rho_X)^2
+ \le\sum_j\lambda_j M_j^{-2}+\pi^2\lambda_* .
+\]
+Apply \eqref{eq:energy} once to \(\widetilde\rho_X\). The Haar
+remainder has zero positive modes. The triangle inequality in
+the weighted sequence space, \eqref{eq:mult} and \eqref{eq:layer}
+give
+\begin{equation}\label{eq:mix}
+\begin{aligned}
+ W_2(\rho_X,\mu)
+ &\ll_E\left(\sum_j2^{-j}M_j^{-2}+\lambda_*\right)^{1/2}\\
+ &\quad+e_X\sum_j\sqrt{M_j}
+    \left(1+\frac{\log(2+M_j)}{L_X}\right).
+\end{aligned}
+\end{equation}
+Here we used \(d_m^2/(m(m+2))\ll1\) and, for \(M\ge2\),
+\[
+ \sum_{m\ge1}\frac{(1+\log(2+m)/L_X)^2}{(1+m/M)^6}
+ \ll M\left(1+\frac{\log(2+M)}{L_X}\right)^2 ,
+\]
+by splitting at \(M\) and summing the dyadic tail. In particular
+no reciprocal layer mass enters the estimate.
+
+Choose \(M=e_X^{-2/3}\), \(M_j=M2^{-j/3}\). The smallest \(M_j\)
+is \(\gg_E X^{1/12}L_X^{-2/3}\), so every radius is admissible
+for large \(X\). The mass sum in \eqref{eq:mix} is bounded by
+\(M^{-2}\sum_j2^{-j/3}\) before the remainder. The spectral term
+is \(O_E(e_X\sqrt M\sum_j2^{-j/6})\), and
+\(\sqrt{\lambda_*}\ll_E X^{-3/8}L_X^{1/2}\ll_E e_X^{2/3}\).
+It follows that \(W_2(\rho_X,\mu)\ll_E e_X^{2/3}\).
+
+\subsection{The prefix and its angular endpoints}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:C}]
+Mix the block couplings with weights \(N_X/N\) for the dyadic
+blocks descending from \(x\). Empty blocks have zero weight,
+and the bounded range of small primes costs \(O_E(1)\) after
+multiplying by \(N\). Thus
+\[
+ N W_2(\nu_x,\mu)^2
+ \ll_E 1+\sum_X N_X e_X^{4/3}
+ \ll_E 1+\sum_X X^{1/3}L_X^{1/3}
+ \ll_E x^{1/3}L^{1/3}.
+\]
+Multiply by \(N\ll x/L\) and take square roots to get
+\(NW_1\le NW_2\ll_E x^{2/3}L^{-1/3}\).
+
+Let \(a=Q_\mu(U)\), \(b=Q_{\nu_x}(U)\). At almost every cut \(t\)
+the mass crossing it has size \(q(t)=|F_x(t)|/N\) and crosses
+in only one direction, since the two quantile sublevel sets are
+nested. With \(C=2/\pi\), its starting points lie on one side
+with subdensity bounded by \(C\). Thus
+\[
+ \int_{\text{crossing }t}|a-t|\dd\PP
+ \ge\int_0^{q(t)/C}(q(t)-Cs)\dd s=\frac{q(t)^2}{2C}.
+\]
+Integration in \(t\) gives \(\EE|a-b|^2/2\) on the left. Hence
+\(\|F_x\|_2\le N\sqrt C W_2\). Integrating just the crossing
+mass gives \(NW_1=\int_0^\pi |F_x(t)|\dd t\). This finishes
+\eqref{eq:prefix}, and \eqref{eq:hard} already gave
+\eqref{eq:higher}.
+\end{proof}
+
+For two angular endpoints the error is a difference of endpoint
+errors up to left limits. The same order of root mean square
+follows by integration over the endpoint triangle, since atoms
+affect a set of area zero.
+
+\subsection{Scope of the interval question}
+For one specified curve, a bound \(D_E(x)\ll_E x^{3/4-\delta}\)
+with fixed \(\delta>0\) remains open in this argument.
+Proposition~\ref{prop:local} explains the limitation of a
+moment-only deduction. Chen \cite[Section 13, p.~56]{Chen},
+immediately after the proof of Theorem 1.4, records errors
+\(O(x^{3/4}/\sqrt{\log x})\) for one curve and
+\(O(x^{3/4}\sqrt{\log x})\) for two with fixed auxiliary data.
+We cite that Hexagon version for comparison only. No critical-line
+claim from it enters our hypotheses or proofs.
+
+\section*{Methodology and AI Assistance Disclosure}
+The box argument separates the complete-residue mean from the
+fluctuations of individual models. The transport argument uses
+compactly supported smoothing and a common quantile coupling.
+The fixed-curve application uses the explicit formula separately
+on positive prime layers. The proofs use no numerical extrapolation.
+
+\smallskip
+\noindent\textbf{Project roles.}
+omoriray directed the project and selected the research questions.
+The project records identify OpenAI's \texttt{gpt-6.3-astra} and
+Google Gemini (Gemini Neon via Antigravity) as AI assistants in
+research, drafting and coordination. The source arguments underwent
+an isolated adversarial refereeing exercise within the project.
+OpenAI Codex adapted the arguments for this standalone manuscript
+and checked the sources and edition synchronization. The internal
+review does not constitute journal peer review or formal proof
+verification.
+
+\smallskip
+\noindent\textbf{Journal authorship notice.}
+The public byline records project credits. Only eligible human
+authors may appear on a journal submission. They must verify the
+proofs, citations, attribution and model identifiers, supply their
+own details, comply with the journal's disclosure policy and take
+full responsibility for the work.
+
+\begin{thebibliography}{99}
+
+\bibitem{BaierPrabhu}
+S. Baier and N. Prabhu,
+\emph{Moments of the error term in the Sato--Tate law for elliptic curves},
+\href{https://doi.org/10.1016/j.jnt.2018.07.005}{J. Number Theory
+\textbf{194} (2019), 44--82}.
+Numbering from \href{https://arxiv.org/abs/1705.09229v4}{arXiv:1705.09229v4}.
+
+\bibitem{BaierPrabhuSinha}
+S. Baier, N. Prabhu and K. Sinha,
+\emph{Central limit theorems for elliptic curves and modular forms
+with smooth weight functions},
+J. Math. Anal. Appl. \textbf{485} (2020), no.~1, 123709.
+\href{https://arxiv.org/abs/1906.06982}{arXiv:1906.06982}.
+
+\bibitem{BarnetLambEtAl}
+T. Barnet-Lamb, D. Geraghty, M. Harris and R. Taylor,
+\emph{A family of Calabi--Yau varieties and potential automorphy II},
+\href{https://doi.org/10.2977/PRIMS/31}{Publ. Res. Inst. Math. Sci.
+\textbf{47} (2011), no.~1, 29--98}.
+
+\bibitem{Blomer}
+V. Blomer, \emph{On triple correlations of divisor functions},
+\href{https://doi.org/10.1112/blms.12004}{Bull. Lond. Math. Soc.
+\textbf{49} (2017), 10--22}.
+Numbering from \href{https://arxiv.org/abs/1512.03278v1}{arXiv:1512.03278v1}.
+
+\bibitem{Chen}
+W. Chen, \emph{Joint Frobenius distributions for elliptic curves
+over \(\Q\) and the strong Tate conjecture},
+\href{https://hexagonmath.org/pdf/2612.04694v2}{Hexagon 2612.04694v2},
+20 December 2026.
+
+\bibitem{Deligne}
+P. Deligne, \emph{The Weil conjecture I} (title translated from French),
+\href{https://www.numdam.org/item/PMIHES_1974__43__273_0/}{Publ. Math. IHES
+\textbf{43} (1974), 273--307}.
+
+\bibitem{KaplanPetrow}
+N. Kaplan and I. Petrow,
+\emph{Elliptic curves over a finite field and the trace formula},
+\href{https://doi.org/10.1112/plms.12069}{Proc. Lond. Math. Soc. (3)
+\textbf{115} (2017), no.~6, 1317--1372}.
+Numbering from \href{https://arxiv.org/abs/1510.03980v3}{arXiv:1510.03980v3}.
+
+\bibitem{MontgomeryVaughan}
+H. L. Montgomery and R. C. Vaughan, \emph{The large sieve},
+\href{https://doi.org/10.1112/S0025579300004708}{Mathematika
+\textbf{20} (1973), 119--134}.
+
+\bibitem{NewtonThorne}
+J. Newton and J. A. Thorne,
+\emph{Symmetric power functoriality for holomorphic modular forms, II},
+\href{https://doi.org/10.1007/s10240-021-00126-4}{Publ. Math. IHES
+\textbf{134} (2021), 117--152}.
+\href{https://arxiv.org/abs/2009.07180v2}{arXiv:2009.07180v2}.
+
+\bibitem{Rahimi}
+A. M. Rahimi, \emph{Wasserstein rates of all orders for the
+Sato--Tate law of Kloosterman sums},
+\href{https://arxiv.org/abs/2610.16169v2}{arXiv:2610.16169v2},
+3 November 2026.
+
+\bibitem{RouseThorner}
+J. Rouse and J. Thorner,
+\emph{The explicit Sato--Tate conjecture and densities pertaining
+to Lehmer-type questions},
+\href{https://doi.org/10.1090/tran/6793}{Trans. Amer. Math. Soc.
+\textbf{369} (2017), no.~5, 3575--3604}.
+\href{https://arxiv.org/abs/1305.5283v4}{arXiv:1305.5283v4}.
+
+\bibitem{Vaaler}
+J. D. Vaaler, \emph{Some extremal functions in Fourier analysis},
+\href{https://doi.org/10.1090/S0273-0979-1985-15349-2}{Bull. Amer. Math. Soc.
+(N.S.) \textbf{12} (1985), 183--216}.
+
+\end{thebibliography}
+\end{document}

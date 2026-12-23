@@ -1,0 +1,84 @@
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+
+function read(file) {
+  const raw = readFileSync(file, 'latin1');
+  assert.doesNotMatch(raw, /[^\t\n\r\x20-\x7e]/, file + ' contains non-ASCII or control bytes');
+  return raw.replaceAll('\r\n', '\n');
+}
+
+function checkTree(dir) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === '.git') continue;
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) checkTree(path);
+    else if (!/\.(?:aux|log|out|toc|synctex\.gz|fls|fdb_latexmk)$/.test(path)
+        && !(dir === 'paper' && path.endsWith('.pdf'))) read(path);
+  }
+}
+
+function checkPaper(file, metadata) {
+  const source = read(file);
+  const tex = source.replace(/(?<!\\)%.*/g, '');
+  const matches = pattern => Array.from(tex.matchAll(pattern), m => m[1]);
+  const labels = matches(/\\label\{([^}]+)\}/g);
+  const refs = matches(/\\(?:ref|eqref|pageref|autoref)\*?\{([^}]+)\}/g);
+  const keys = matches(/\\bibitem(?:\[[^\]]*\])?\{([^}]+)\}/g);
+  const cites = matches(/\\cite(?:\[[^\]]*\])?\{([^}]+)\}/g)
+    .flatMap(group => group.split(',').map(key => key.trim()));
+  assert.equal(new Set(labels).size, labels.length, 'duplicate label in ' + file);
+  assert.equal(new Set(keys).size, keys.length, 'duplicate citation key in ' + file);
+  assert.deepEqual(refs.filter(key => !labels.includes(key)), [], 'unresolved references in ' + file);
+  assert.deepEqual(cites.filter(key => !keys.includes(key)), [], 'unresolved citations in ' + file);
+  assert.deepEqual(keys.filter(key => !cites.includes(key)), [], 'uncited entries in ' + file);
+  const names = keys.map(key => key.toLowerCase());
+  assert.deepEqual(names, [...names].sort(), 'bibliography out of order in ' + file);
+  const authors = matches(/\\bibitem\{[^}]+\}\s+(?:[A-Z]\. )+([A-Za-z-]+)/g);
+  assert.equal(authors.length, keys.length, 'expected surname-based entries');
+  authors.forEach((name, i) => assert.ok(keys[i].startsWith(name.replaceAll('-', '')), keys[i]));
+  const stack = [];
+  for (const [, token, name] of tex.matchAll(/\\(begin|end)\{([^}]+)\}/g)) {
+    if (token === 'begin') stack.push(name);
+    else assert.equal(stack.pop(), name, 'unmatched environment ' + name + ' in ' + file);
+  }
+  assert.deepEqual(stack, [], 'unclosed environments in ' + file);
+  const pairs = { '}': '{', '\\)': '\\(', '\\]': '\\[' };
+  for (const [token] of tex.matchAll(/\\[()[\]]|(?<!\\)[{}]/g)) {
+    if (token in pairs) assert.equal(stack.pop(), pairs[token], 'unmatched ' + token + ' in ' + file);
+    else stack.push(token);
+  }
+  assert.deepEqual(stack, [], 'unclosed groups in ' + file);
+  assert.deepEqual(matches(/\\begin\{theorem\}\[[^\]]+\]\\label\{([^}]+)\}/g),
+    ['thm:A', 'thm:B', 'thm:C']);
+  assert.ok(tex.includes('pdftitle={' + metadata.title + '}'));
+  assert.ok(tex.includes('\\date{December 23, 2026 (v' + metadata.version + ')}'));
+  assert.match(tex, /\\maketitle[\s\S]*?Dependencies[\s\S]*?Theorem A[\s\S]*?Theorem B[\s\S]*?Theorem C[\s\S]*?\\tableofcontents/);
+  assert.doesNotMatch(tex, /\\(?:input|include|bibliography)\s*\{/);
+  console.log(file, { labels: labels.length, refs: refs.length, cites: cites.length, entries: keys.length });
+  return source;
+}
+
+checkTree('.');
+for (const file of ['README.md', '.github/workflows/ci.yml', '.gitignore']) read(file);
+const metadata = JSON.parse(read('.zenodo.json'));
+assert.match(metadata.version, /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/);
+assert.equal(metadata.version, '1.0.0');
+assert.equal(metadata.publication_date, '2026-12-23');
+assert.deepEqual(metadata.creators.map(author => author.name), ['OpenAI', 'Gemini', 'omoriray']);
+assert.ok(read('README.md').startsWith('# ' + metadata.title + '\n'));
+const main = checkPaper('paper/main.tex', metadata);
+const submission = checkPaper('paper/tlms-submission.tex', metadata);
+const byline = '\\author{OpenAI}\n\\author{Gemini}\n\\author{omoriray}';
+const placeholder = [
+  '\\author{[Human Author(s)]}',
+  '% \\address{[Institution and postal address]}',
+  "% \\email{[Corresponding author's email]}",
+].join('\n');
+const pdf = 'pdfauthor={OpenAI, Gemini, and omoriray}';
+assert.equal(main.split(pdf).length, 2);
+assert.ok(main.includes(byline + '\n\\date{'));
+assert.ok(main.indexOf(pdf) < main.indexOf(byline) && main.indexOf(byline) < main.indexOf('\\begin{document}'));
+const expected = main.replace(pdf, 'pdfauthor={[Human Author(s)]}').replace(byline, placeholder);
+assert.ok(expected === submission, 'editions differ outside the two prescribed author blocks');
+console.log('PASS v' + metadata.version + ' (ASCII, references, bibliography, environments, metadata, two header hunks)');

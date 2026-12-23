@@ -1,0 +1,22 @@
+name: Check manuscripts
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  paper:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check sources and edition synchronization
+        run: node .github/check.mjs
+      - uses: wtfjoke/setup-tectonic@v3
+      - name: Compile both editions
+        working-directory: paper
+        run: |
+          tectonic --keep-logs main.tex
+          tectonic --keep-logs tlms-submission.tex
+          test -s main.pdf
+          test -s tlms-submission.pdf
+          if grep -nF 'Overfull \hbox' main.log tlms-submission.log; then
+            exit 1
+          fi
