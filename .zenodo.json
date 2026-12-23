@@ -2,7 +2,7 @@
   "title": "Maximal Sato-Tate Discrepancy in Large Boxes and Sharp Powers for Angular Wasserstein Distances",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "publication_date": "2026-12-23",
   "creators": [
     {
@@ -15,7 +15,7 @@
       "name": "omoriray"
     }
   ],
-  "description": "We bound the maximal second moment of Sato-Tate discrepancy in translated Weierstrass boxes. For probability laws with linear character moment bounds, we resolve both parts of Rahimi's Section 9, Question (3). The sharp angular power is min(2/3, 1/3+1/p), and the worst order-three distance in both angle and trace is of order eta^(2/3) log^(1/3)(1/eta), even for sufficiently large equal-weight samples. For a fixed non-CM elliptic curve over the rationals, assuming standard automorphic analytic properties and GRH for all positive symmetric powers, a cubic maximal tail gives an L^2 bound of order x^(2/3) (log x)^(-1/3), an almost-everywhere exponent at most 2/3 and a Hausdorff dimension bound vanishing at 3/4. Unconditionally, artificial integer traces obey the prime window bounds while attaining discrepancy of order x^(3/4)/sqrt(log x) at pi/2. We make no claim that one curve realizes these traces.",
+  "description": "We bound the maximal second moment of Sato-Tate discrepancy in translated Weierstrass boxes. For probability laws with linear character moment bounds, we resolve both parts of Rahimi's Section 9, Question (3). The sharp angular power is min(2/3, 1/3+1/p), and the worst order-three distance in both angle and trace is of order eta^(2/3) log^(1/3)(1/eta), even for sufficiently large equal-weight samples. For a fixed non-CM elliptic curve over the rationals, assuming standard automorphic analytic properties and GRH for all positive symmetric powers, a cubic maximal tail gives an L^2 bound of order x^(2/3) (log x)^(-1/3), an almost-everywhere exponent at most 2/3 and a Hausdorff dimension bound vanishing at 3/4. Unconditionally, we test sharpness on integer traces satisfying the strict Hasse bound and mixed-length prime window square sums in every degree. A peak of order x^(3/4)/sqrt(log x) can persist at pi/2 or move so that every fixed endpoint has maximal error O_t(sqrt(x)/log x). One further sequence attains the maximal L^2 rate including its logarithm and has infinite almost-everywhere limsup after division of the absolute error by x^(2/3) (log log x)^(1/3). Its exact levels and superlevels have dimension (3-4 alpha)/(1-alpha) simultaneously for 2/3 <= alpha <= 3/4. The top level contains a dense G_delta in (0,pi). We make no claim that any of these sequences comes from a single elliptic curve.",
   "keywords": [
     "Sato-Tate law",
     "elliptic curves",
@@ -24,6 +24,7 @@
     "angular Wasserstein distances",
     "Hausdorff dimension",
     "Rudin-Shapiro polynomials",
-    "symmetric power L-functions"
+    "symmetric power L-functions",
+    "mass transference principle"
   ]
 }

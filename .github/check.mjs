@@ -50,7 +50,13 @@ function checkPaper(file, metadata) {
   }
   assert.deepEqual(stack, [], 'unclosed groups in ' + file);
   assert.deepEqual(matches(/\\begin\{theorem\}\[[^\]]+\]\\label\{([^}]+)\}/g),
-    ['thm:A', 'thm:B', 'thm:C', 'thm:D']);
+    ['thm:A', 'thm:B', 'thm:C', 'thm:D', 'thm:E']);
+  for (const label of ['eq:artificial', 'eq:bias', 'eq:everypoint', 'eq:moving',
+    'eq:spectrum', 'eq:sharpnorm', 'eq:sharpae']) {
+    assert.ok(labels.includes(label), 'missing ' + label + ' in ' + file);
+  }
+  assert.ok(tex.includes('\\cite[Theorem 2]{BeresnevichVelani}'));
+  assert.ok(tex.includes('https://doi.org/10.4007/annals.2006.164.971'));
   assert.ok(tex.includes('pdftitle={' + metadata.title + '}'));
   assert.ok(tex.includes('\\date{December 23, 2026 (v' + metadata.version + ')}'));
   const summary = tex.match(/\\maketitle.*?Dependencies(.*?)\\tableofcontents/s);
@@ -58,6 +64,7 @@ function checkPaper(file, metadata) {
   assert.deepEqual(summary[1].match(/Theorem [A-Z] \((?:un)?conditional\)/g), [
     'Theorem A (unconditional)', 'Theorem B (unconditional)',
     'Theorem C (conditional)', 'Theorem D (unconditional)',
+    'Theorem E (unconditional)',
   ]);
   assert.doesNotMatch(tex, /\\(?:input|include|bibliography)\s*\{/);
   console.log(file, { labels: labels.length, refs: refs.length, cites: cites.length, entries: keys.length });
@@ -68,7 +75,7 @@ checkTree('.');
 for (const file of ['.github/workflows/ci.yml', '.gitignore']) read(file);
 const metadata = JSON.parse(read('.zenodo.json'));
 assert.match(metadata.version, /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/);
-assert.equal(metadata.version, '2.0.0');
+assert.equal(metadata.version, '3.0.0');
 assert.equal(metadata.publication_date, '2026-12-23');
 assert.deepEqual(metadata.creators.map(author => author.name), ['OpenAI', 'Gemini', 'omoriray']);
 const readme = read('README.md');
@@ -89,4 +96,4 @@ assert.ok(main.includes(byline + '\n\\date{'));
 assert.ok(main.indexOf(pdf) < main.indexOf(byline) && main.indexOf(byline) < main.indexOf('\\begin{document}'));
 const expected = main.replace(pdf, 'pdfauthor={[Human Author(s)]}').replace(byline, placeholder);
 assert.ok(expected === submission, 'editions differ outside the two prescribed author blocks');
-console.log('PASS v' + metadata.version + ' (ASCII, references, bibliography, environments, metadata, two header hunks)');
+console.log('PASS v' + metadata.version + ' (ASCII, Theorems A-E, references, bibliography, environments, metadata, two header hunks)');

@@ -36,10 +36,10 @@ and Sharp Powers for Angular Wasserstein Distances}
 \author{OpenAI}
 \author{Gemini}
 \author{omoriray}
-\date{December 23, 2026 (v2.0.0)}
+\date{December 23, 2026 (v3.0.0)}
 \subjclass[2020]{Primary 11G05; Secondary 11M41, 11F72, 60B10}
 \keywords{Sato--Tate law, elliptic curves, maximal discrepancy, large sieve,
-Wasserstein distances, symmetric powers}
+Wasserstein distances, symmetric powers, Hausdorff dimension}
 \begin{document}
 \begin{abstract}
 We bound the second moment of Sato--Tate discrepancy in translated
@@ -47,22 +47,27 @@ Weierstrass boxes, allowing each model to choose both its prime
 cutoff and its angle interval. For laws with character moments
 bounded by \(\eta(m+1)\), we resolve both parts of Question (3)
 in Section 9 of Rahimi's arXiv:2610.16169v2. The sharp angular
-exponent for \(2<p<6\) is \(\min(2/3,1/3+1/p)\). At \(p=3\) the worst distance in both
-angle and trace is of order \(\eta^{2/3}\log^{1/3}(1/\eta)\),
+exponent for \(2<p<6\) is \(\min(2/3,1/3+1/p)\). At \(p=3\)
+the worst distance in both angle and trace is of order
+\(\eta^{2/3}\log^{1/3}(1/\eta)\),
 even for equal-weight samples of sufficient size. For a fixed
 non-CM elliptic curve over \(\Q\), we assume the standard analytic
 properties and GRH for every positive symmetric power. A cubic
 tail for the maximal endpoint error gives an \(L^2\) bound of
 order \(x^{2/3}(\log x)^{-1/3}\), an almost-everywhere exponent
 at most \(2/3\) and a Hausdorff dimension bound for exceptional
-endpoints. An unconditional construction of integer traces attains
-order \(x^{3/4}/\sqrt{\log x}\) at a fixed endpoint while satisfying
-the smooth prime window estimates used in the proof.
+endpoints. We test these bounds unconditionally on integer traces
+satisfying the prime window estimates. One sequence has maximal
+error \(O_t(\sqrt x/\log x)\) at every fixed endpoint, yet its
+uniform error has order \(x^{3/4}/\sqrt{\log x}\) at every large
+cutoff. Another realizes the entire Hausdorff spectrum and the
+sharp logarithms for the maximal \(L^2\) and almost-everywhere
+bounds. We make no claim that a single curve realizes these traces.
 \end{abstract}
 \maketitle
 
 \noindent\textbf{Dependencies.}
-Theorems A, B and D are unconditional. Only Theorem C uses
+Theorems A, B, D and E are unconditional. Only Theorem C uses
 Hypothesis \(\HH\). None uses Synthetic Intersection Theory (SIT).
 
 \smallskip
@@ -85,9 +90,15 @@ assumption on the zeros of the Riemann zeta function.
 
 \smallskip
 \noindent\textbf{Theorem D (unconditional).}
-A deterministic sequence satisfies the prime window inequalities
-by discrepancy estimates and rounding. Its construction uses
-neither a curve nor Hypothesis \(\HH\).
+Two integer-trace sequences attain the uniform bound under the
+prime window estimates. One has a fixed peak and the other a
+moving peak.
+
+\smallskip
+\noindent\textbf{Theorem E (unconditional).}
+A third sequence in the same class realizes all level dimensions
+and both logarithmic obstructions. Theorems D and E use no
+elliptic curve or completed \(L\)-function.
 
 \tableofcontents
 
@@ -97,8 +108,22 @@ vary. Theorem~\ref{thm:A} lets each model in a box choose a prime
 prefix and an interval. For a single curve Theorem~\ref{thm:C}
 instead fixes the angular endpoint and maximizes over prefixes
 before measuring the error in that endpoint. The distinction
-matters even for integral traces. Theorem~\ref{thm:D} exhibits a
-single sequence with a large error at \(\pi/2\) for every large cutoff.
+matters even for integral traces. Under the prime window estimates,
+Theorem~\ref{thm:D} attains the uniform order
+\(x^{3/4}/\sqrt{\log x}\) at every large cutoff in two ways.
+The peak can persist at \(\pi/2\), or it can move so that every
+fixed endpoint has maximal error \(O_t(\sqrt x/\log x)\).
+
+Theorem~\ref{thm:E} uses a single further sequence to test how often
+large errors can occur. The maximal \(L^2\) norm has exact order
+\(x^{2/3}(\log x)^{-1/3}\). Almost everywhere, the exponent
+\(1/3+\varepsilon\) on \(\log\log x\) in Theorem~\ref{thm:C}
+cannot be reduced to \(1/3\) in this class. The exact levels and
+superlevels of the growth exponent have the same dimension at
+each height from \(2/3\) to \(3/4\). The highest level has dimension
+zero and contains a dense \(G_\delta\) in \((0,\pi)\).
+These examples describe the limits of the window estimates.
+Sharpness for an individual elliptic curve remains open here.
 
 For transport, Rahimi asks whether the logarithm at order three
 is necessary in the trace metric and which angular exponents are
@@ -194,7 +219,10 @@ Symbol & Meaning\\ \hline
 \(\eta,r,\kappa_m(r)\) & Moment scale, smoothing radius and multiplier\\
 \(L,L_X,H\) & \(\log x,\log X\) and prime window length scale\\
 \(A_m(H)\) & Window factor \(1+\log(2+m+X/H)\)\\
-\(\vartheta_q,R_h\) & Artificial trace angle and local reflection\\
+\(\vartheta_q,N(y)\) & Artificial trace angle and retained prime count\\
+\(D,\lambda_D,E_D\) & Dyadic block start, block law and its signed error\\
+\(B_m(D)\) & Block factor \(\min\{\log D,1+\log(2+m)\}\)\\
+\(s(\alpha),\mathcal H^s\) & Level dimension and Hausdorff measure of order \(s\)\\
 \(\omega,\omega_j\) & Smooth prime weight and weight of the \(j\)-th layer\\
 \(L_m,\Lambda_m,N_m^{\rm cond}\) & Symmetric power, completion and finite conductor\\
 \(N_X,e_X\) & Good count in \((X,2X]\) and \(\sqrt X/N_X\) when positive\\
@@ -726,7 +754,7 @@ starts within distance \(s\) of \(t\). Thus the distance of the
 Integrating in \(t\) gives \(\EE|a-b|^p/p\) on the left and
 proves \eqref{eq:crossing}, with equality at \(p=1\).
 
-\subsection{A multiscale Rudin--Shapiro construction}
+\subsection{A multiscale Rudin--Shapiro construction}\label{sec:signs}
 We adapt the sign construction of \cite[Section 6.3]{Rahimi} to
 disjoint blocks of different lengths. The block sizes make the
 cubic costs equal, while two vanishing moments on each cell make
@@ -1466,58 +1494,145 @@ immediately after the proof of Theorem 1.4, records errors
 We cite that Hexagon version for comparison only. No critical-line
 claim from it enters our hypotheses or proofs.
 
-\section{An obstruction with integer traces}\label{sec:integer}
-We now drop Hypothesis \(\HH\). In this section a star omits
-any prescribed finite set of primes. Retain the notation
-\(L_X=\log X\) and \(A_m(H)=1+\log(2+m+X/H)\).
-
-\begin{theorem}[Integer-trace obstruction]\label{thm:D}
-There is a deterministic sequence of integers \(a_q\) indexed
-by the retained primes with
+\section{Sharpness for integer traces}\label{sec:integer}
+We drop Hypothesis \(\HH\). Omit any prescribed finite set of
+primes and let a star refer to the retained primes \(q_1<q_2<\cdots\).
+We impose the strict Hasse bound and exclude zero traces. For
+each retained prime take an integer \(a_q\) and define its angle by
 \[
  0<|a_q|<2\sqrt q,\qquad
- \vartheta_q=\arccos\left(\frac{a_q}{2\sqrt q}\right)
+ \vartheta_q=\arccos\left(\frac{a_q}{2\sqrt q}\right).
 \]
-such that, for all sufficiently large real \(x\),
-\begin{equation}\label{eq:bias}
- \sum_{q\le x}^*\left(\ind_{\vartheta_q\le\pi/2}-\tfrac12\right)
- \asymp\frac{x^{3/4}}{\sqrt{\log x}} .
-\end{equation}
-For every \(X\ge10\), every \(m\ge1\) and every finite family
-of smooth windows as in Lemma~\ref{lem:mode} with uniform constants
-and possibly different scales \(1\le H_i\le X\), we have
+Use \(G_x,\beta\) as in Section~\ref{sec:notation}, now with
+\[
+ N(y)=\sum_{q\le y}^*1,\qquad
+ F_y(t)=\sum_{q\le y}^*\ind_{\vartheta_q\le t}-N(y)\Psi(t).
+\]
+
+\subsection{Window estimates and statements}
+Let \(X\ge10\) and let a finite family of smooth weights satisfy
+the support and derivative conditions of Lemma~\ref{lem:mode}
+with uniform constants and individual lengths \(1\le H_i\le X\).
+Suppose at most \(B\) weights are nonzero at each retained prime.
+We require, uniformly in \(X\), the family and \(m\ge1\),
 \begin{equation}\label{eq:artificial}
  \sum_i\frac{\left|\sum_q^*\omega_i(q)\chi_m(\vartheta_q)\right|^2}
                  {A_m(H_i)^2}
- \ll_B\frac{d_m^2 X}{L_X^2}
+ \ll_B\frac{d_m^2 X}{L_X^2} .
 \end{equation}
-provided at most \(B\) weights are nonzero at any retained prime.
-The constant also allows the fixed window parameters.
-In particular the same sequence satisfies the single-window
-bound \eqref{eq:mode} and the square sum \eqref{eq:windows}
-for disjoint windows. The latter also holds for indicators of
-pairwise disjoint intervals in \([X/2,3X]\) of lengths comparable
-to a common \(H\).
+Here \(L_X=\log X\), \(A_m(H)=1+\log(2+m+X/H)\), and constants
+may depend on the fixed window parameters. We also require
+\eqref{eq:artificial} for indicators of pairwise disjoint intervals
+in \([X/2,3X]\) of lengths uniformly comparable to their respective
+\(H_i\). The smooth case includes \eqref{eq:mode} and the common
+scale estimate \eqref{eq:windows} with bounded real overlap.
+
+\begin{theorem}[Fixed and moving peaks]\label{thm:D}
+There are two deterministic integer-trace sequences satisfying
+the strict bounds above and both forms of \eqref{eq:artificial}.
+
+\smallskip
+\noindent\textup{(i)} For the first sequence, at every sufficiently
+large real \(x\),
+\begin{equation}\label{eq:bias}
+ F_x(\pi/2)\asymp x^{3/4}/\sqrt{\log x}.
+\end{equation}
+
+\noindent\textup{(ii)} For the second sequence, for every fixed
+\(t\in\angdom\) and all \(x\ge3\),
+\begin{equation}\label{eq:everypoint}
+ G_x(t)\ll_t\sqrt x/\log x,\qquad G_x(\pi/2)\le1.
+\end{equation}
+Nevertheless, for every sufficiently large real \(x\),
+\begin{equation}\label{eq:moving}
+ \sup_{t\in\angdom}|F_x(t)|\asymp x^{3/4}/\sqrt{\log x}.
+\end{equation}
+The largest interval error has this same order in both examples.
 \end{theorem}
 
-Theorem~\ref{thm:D} concerns artificial traces. We make no claim
-that a single elliptic curve over \(\Q\) realizes them. The
-mixed lengths and overlap condition at primes in
-\eqref{eq:artificial} are additional features of the construction.
-The maximal part of Theorem~\ref{thm:C} uses the square sum
-only at a common scale with bounded overlap on the real line.
+\begin{theorem}[Full spectrum and sharp logarithms]\label{thm:E}
+One deterministic integer-trace sequence satisfying the same
+strict bounds and both forms of \eqref{eq:artificial} has all the
+following properties. Simultaneously for \(2/3\le\alpha\le3/4\),
+\begin{equation}\label{eq:spectrum}
+ \dim_H\{\beta=\alpha\}=\dim_H\{\beta\ge\alpha\}
+ =s(\alpha):=\frac{3-4\alpha}{1-\alpha}.
+\end{equation}
+Both dimensions hold in every nonempty open subinterval of
+\((0,\pi)\). For \(2/3<\alpha<3/4\) both sets have infinite
+Hausdorff measure of order \(s(\alpha)\) there. The level \(2/3\)
+has full Lebesgue measure. The level \(3/4\) has dimension zero
+and contains a dense \(G_\delta\) subset of \((0,\pi)\).
 
-\subsection{A sequence with small interval discrepancy}
-Number the retained primes \(q_r\) in increasing order from \(r=1\).
-Reverse the binary digits of \(r\) across the radix point and set
+For all sufficiently large real \(x\),
+\begin{equation}\label{eq:sharpnorm}
+ \|G_x\|_{L^2([0,\pi],dt)}\asymp x^{2/3}(\log x)^{-1/3}.
+\end{equation}
+For almost every \(t\),
+\begin{equation}\label{eq:sharpae}
+ \limsup_{x\to\infty}
+ \frac{|F_x(t)|}{x^{2/3}(\log\log x)^{1/3}}=+\infty .
+\end{equation}
+On the same full-measure set, for every \(\varepsilon>0\),
+increasing the exponent to \(1/3+\varepsilon\) gives limit zero
+even with \(G_x(t)\) in the numerator.
+\end{theorem}
+
+These are optimality statements within the integer-trace class.
+We construct no completed \(L\)-functions and make no claim that
+any one elliptic curve realizes any of these sequences. Even the
+mixed lengths and overlap at primes in \eqref{eq:artificial} go
+beyond the common scale input used for the maximal bound.
+
+\subsection{Upper bounds from the windows alone}\label{sec:windowupper}
+For any such sequence the proof of \eqref{eq:onetier} uses just
+\eqref{eq:windows}, positivity and the smoothing identities.
+The positive differences of prefixes still have mass
+\(O(H_k/L_X)\) by Brun--Titchmarsh. Thus \eqref{eq:level} and
+the subsequent summation give \eqref{eq:maxtail} with constants
+depending on the window bounds. Integrating gives the upper
+bound in \eqref{eq:sharpnorm}. The Borel--Cantelli and covering
+arguments at the end of the proof of Theorem~\ref{thm:C} use only
+this tail, upward jumps and \(N(2X)\ll X/L_X\). Hence
+\eqref{eq:ae}, \eqref{eq:dimension} and the uniform bound
+\(G_x(t)\ll x^{3/4}/\sqrt{\log x}\) all hold here. In particular
+\(\beta\le3/4\) everywhere. Taking a smaller positive exponent
+increment in \eqref{eq:ae} gives the asserted limit zero.
+
+\subsection{Deterministic realization of block laws}
+For dyadic \(D=2^j\), \(j\ge1\), put
 \[
- r=\sum_{j\ge0}e_j2^j,\qquad
- u_r=\sum_{j\ge0}e_j2^{-j-1},\qquad t_r=Q_\mu(u_r).
+ B_m(D)=\min\{L_D,1+\log(2+m)\},\qquad
+ n_D(y)=\sum_{D\le q<2D}^*\ind_{q\le y}.
 \]
-On every segment \(S\) of \(n\ge1\) consecutive indices and
-for every angular interval \(J\),
+Write \(M_D=n_D(2D)\sim D/L_D\) by the prime number theorem.
+
+\begin{lemma}\label{lem:realize}
+For each \(D\) let \(\lambda_D\) be a probability on \(\angdom\)
+with uniform bounds
+\begin{equation}\label{eq:blocklaw}
+ 0\le\frac{d\lambda_D}{d\mu}\le C,\qquad
+ |\lambda_D(f_m)|\ll B_m(D)/\sqrt D\quad(m\ge1).
+\end{equation}
+Put \(E_D(t)=\lambda_D([0,t])-\Psi(t)\). There is a deterministic
+integer-trace sequence as above satisfying both versions of
+\eqref{eq:artificial} and, uniformly for \(t\in\angdom\) and \(y\ge3\),
+\begin{equation}\label{eq:blocksum}
+ F_y(t)=\sum_{D\le y}n_D(y)E_D(t)+O(\sqrt y/\log y).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For \(D\le q_r<2D\) use the binary digits of the global index \(r\)
+to form the block quantile
+\[
+ r=\sum_{l\ge0}e_l2^l,\qquad
+ u_r=\sum_{l\ge0}e_l2^{-l-1},\qquad v_r=Q_{\lambda_D}(u_r).
+\]
+On every segment \(S\) of \(n\ge1\) consecutive indices within
+this block and for every angular interval \(J\),
 \begin{equation}\label{eq:digits}
- \left|\#\{r\in S:t_r\in J\}-n\mu(J)\right|\ll\log(2n).
+ \left|\#\{r\in S:v_r\in J\}-n\lambda_D(J)\right|\ll\log(2n).
 \end{equation}
 Indeed an aligned block of \(2^l\) indices starting at a multiple
 of \(2^l\) has one \(u_r\) in each half-open dyadic cell of
@@ -1525,61 +1640,22 @@ length \(2^{-l}\). The low digits run through all patterns and
 the high digits give a common offset. Each block has bounded
 interval error for any endpoint convention. In a decomposition
 into maximal aligned blocks at most two occur per size, since
-their parents must cross a boundary of \(S\). Summing and using
-the strictly increasing \(\Psi\) proves \eqref{eq:digits}.
-For a real function \(f\) of bounded variation this implies
+their parents must cross a boundary of \(S\). Thus the \(u_r\) have
+interval error \(O(\log(2n))\). The quantile is monotone and
+pushes uniform measure to \(\lambda_D\), so the preimage of \(J\)
+is an interval of length \(\lambda_D(J)\), even for laws with
+gaps. The number of cells defining a law never enters the error.
+For a real function \(g\) of bounded variation this implies
 \begin{equation}\label{eq:digitvar}
- \left|\sum_{r\in S}f(t_r)-n\mu(f)\right|
- \ll\operatorname{Var}(f)\log(2n).
+ \left|\sum_{r\in S}g(v_r)-n\lambda_D(g)\right|
+ \ll\operatorname{Var}(g)\log(2n).
 \end{equation}
 Decompose into a difference of monotone functions and integrate
 their level sets, using \eqref{eq:digits} also at jumps.
 
-\subsection{Two reflections near the center}
-For each dyadic block \(D\le q<2D\), \(D=2^l\ge2\), put
-\[
- c=\pi/2,\qquad h=h_D=\tfrac1{10}D^{-1/4}\sqrt{\log D}.
-\]
-Reflect \(t\) to \(R_h(t)=2c-t\) on
-\((c,c+h]\) and \([c-\sqrt2h,c-h)\), leaving it fixed elsewhere.
-These intervals and their images lie in \([\pi/4,3\pi/4]\).
-The first reflection increases the count to the left of \(c\)
-and the second reduces it. Symmetry about \(c\) gives
-\begin{equation}\label{eq:reflection}
-\begin{aligned}
- \mu\{R_h(t)\le c\}-\tfrac12
- &=\int_0^h w(c+v)\dd v-\int_h^{\sqrt2h}w(c+v)\dd v\\
- &=w(c)(2-\sqrt2)h+O(h^3).
-\end{aligned}
-\end{equation}
-The first moments of the two integration intervals agree since
-\(\int_0^h v\dd v=\int_h^{\sqrt2h}v\dd v\).
-This cancellation permits the factor \(\sqrt{\log D}\) in \(h\).
-
-In fact, writing \(b_m(h)=\mu(f_m\circ R_h)\), orthogonality gives
-\[
- b_m(h)=\left(\int_0^h-\int_h^{\sqrt2h}\right)
- [f_m(c-v)-f_m(c+v)]w(c+v)\dd v .
-\]
-On this interior interval \eqref{eq:variation} bounds the first
-derivative of \(f_m\) absolutely, and differentiating the quotient
-twice gives \(f_m''=O(d_m)\). The integrand vanishes at zero,
-has bounded derivative and has second derivative \(O(d_m)\).
-Its linear term cancels exactly, so
-\[
- |b_m(h)|\ll\min(h^2,d_m h^3).
-\]
-For blocks meeting \([X/2,3X]\), \(D\asymp X\). Consequently
-\begin{equation}\label{eq:refmean}
- |b_m(h_D)|\ll B_m/\sqrt X,\qquad
- B_m=\min\{L_X,1+\log(2+m)\}.
-\end{equation}
-For \(d_m\ge X^{1/8}\) use \(B_m\gg L_X\) and
-\(h^2\ll L_X/\sqrt X\). Otherwise use
-\(d_mh^3\ll X^{-5/8}L_X^{3/2}\ll X^{-1/2}\).
-
-\subsection{Rounding without changing the side of the center}
-For \(q=q_r\) in this block set \(v_r=R_{h_D}(t_r)\).
+\smallskip
+\noindent\emph{Rounding.}
+Put \(c=\pi/2\) and \(q=q_r\).
 Among integers \(0<|a|<2\sqrt q\), take \(a_q\) positive if
 \(\cos v_r\ge0\) and negative otherwise, minimizing
 \(|a/(2\sqrt q)-\cos v_r|\) with that sign. Break ties by the
@@ -1591,52 +1667,61 @@ the outermost gap to the edge is less than one mesh width. Thus
 \end{equation}
 The convention includes \(v_r=c\).
 
-For \(q\in[X/2,3X]\) put \(\Delta=X^{-1/2}\). By
-\eqref{eq:variation},
+If rounding changes the indicator at \(t\), then
+\(|\cos v_r-\cos t|\le1/(2\sqrt D)\). This defines one angular
+interval of \(\lambda_D\)-mass \(O(D^{-1/2})\) by
+\eqref{eq:blocklaw}, since the density of \(\mu\) in \(z=\cos v\)
+is \((2/\pi)\sqrt{1-z^2}\). Applying \eqref{eq:digits} twice gives
+\begin{equation}\label{eq:blockerror}
+ \sum_{r\in S}(\ind_{\vartheta_{q_r}\le t}-\Psi(t))
+ =nE_D(t)+O(n/\sqrt D+\log(2n)).
+\end{equation}
+The error for any block prefix is \(O(\sqrt D/L_D)\), since
+\(n\le M_D\ll D/L_D\) and \(L_D^2\ll\sqrt D\). Empty sums vanish.
+Geometric summation gives \eqref{eq:blocksum}.
+
+\smallskip
+\noindent\emph{All character degrees.}
+Freeze \(f_m\) on the caps \([0,1/n]\) and \([\pi-1/n,\pi]\)
+at their inner boundary values. By \eqref{eq:variation} the
+resulting variation is \(O(\log(2n))\) independently of \(m\).
+The caps have \(\lambda_D\)-mass \(O(n^{-3})\), so restoring them
+in the sum and in \(n\) times the mean costs
+\(O(n^{-2}+\log(2n))\) by \eqref{eq:digits} and \(|f_m|\le1\).
+Thus \eqref{eq:digitvar} gives
+\[
+ \sum_{r\in S}f_m(v_r)=n\lambda_D(f_m)+O(\log^2(2n)).
+\]
+Put \(\Delta=D^{-1/2}\). By \eqref{eq:variation},
 \[
  \left|\frac{d}{dz}f_m(\arccos z)\right|\le\frac2{1-z^2}
  \qquad(-1<z<1).
 \]
 If \(\sin^2 v_r\ge4\Delta\), then \(1-z^2\) stays at least
 \(\sin^2 v_r/2\) throughout the rounding segment, by
-\eqref{eq:round}. Otherwise use \(|f_m|\le1\). Reflection
-preserves sine, so in both cases
+\eqref{eq:round}. Otherwise use \(|f_m|\le1\). In both cases
 \[
- |f_m(\vartheta_q)-f_m(v_r)|\ll g_X(t_r),\qquad
- g_X(t)=\min(1,\Delta/\sin^2 t)
+ |f_m(\vartheta_q)-f_m(v_r)|\ll g_D(v_r),\qquad
+ g_D(v)=\min(1,\Delta/\sin^2 v)
 \]
-with endpoint values one. We have \(\operatorname{Var}(g_X)\le2\)
-and \(\mu(g_X)\le2\Delta\). By \eqref{eq:digitvar} the total
-rounding error on any \(n\) consecutive terms in this range
-is \(O(n/\sqrt X+\log(2n))\), uniformly in the degree.
+with endpoint values one. We have \(\operatorname{Var}(g_D)\le2\)
+and \(\lambda_D(g_D)\ll\Delta\) by \eqref{eq:blocklaw}. Hence
+\eqref{eq:digitvar} bounds the summed rounding error by
+\(O(n/\sqrt D+\log(2n))\).
 
-\subsection{Uniform control of consecutive primes}
-Consider first \(n\ge1\) consecutive terms in one dyadic block.
-To remove any growth of the variation with the degree, freeze
-\(f_m\) on \([0,1/n]\) and \([\pi-1/n,\pi]\) at the respective
-inner endpoint values. By \eqref{eq:variation} the resulting
-function has variation \(O(\log(2n))\). Composition with \(R_h\)
-preserves this bound, since there are a bounded number of monotone
-pieces and jumps of size at most two. The two caps together have
-mass \(O(n^{-3})\) and their union is invariant under taking the
-preimage by \(R_h\). By \eqref{eq:digits} the number of affected
-terms is \(O(n^{-2}+\log(2n))\). Thus restoring the original
-function in both the sum and \(n\) times the mean after applying
-\eqref{eq:digitvar} gives
-\[
- \left|\sum_{r\in S}f_m(v_r)-n b_m(h_D)\right|\ll\log^2(2n).
-\]
-Every interval \(J\subset[X/2,3X]\) meets only a bounded number
-of dyadic blocks. Combining this estimate with \eqref{eq:refmean}
-and the rounding estimate gives, for \(n\ge1\) retained primes in \(J\),
+An interval \(J\subset[X/2,3X]\) meets at most four dyadic blocks,
+all with \(D\asymp X\) and \(B_m(D)\ll B_m(X)\). Splitting there
+and using \eqref{eq:blocklaw} gives, for \(n\ge1\) retained primes
+in \(J\),
 \begin{equation}\label{eq:segment}
  \left|\sum_{q\in J}^*f_m(\vartheta_q)\right|
- \ll\log^2(2n)+nB_m/\sqrt X .
+ \ll\log^2(2n)+nB_m(X)/\sqrt X .
 \end{equation}
-The same right side bounds every prefix. Empty sums vanish.
+The same right side bounds every prefix, even across changes of law.
 
-\subsection{Square sums with different window lengths}
-Write \(A_i=A_m(H_i)\ge B_m\). List the retained primes in
+\smallskip
+\noindent\emph{Mixed lengths.}
+Write \(A_i=A_m(H_i)\ge B_m(X)\). List the retained primes in
 \([X/2,3X]\) as \(p_1,\ldots,p_s\) and append
 \(p_0=X/2,\ p_{s+1}=3X\), where all smooth weights vanish.
 For each \(i\), split the indices with \(\omega_i(p_j)\ne0\)
@@ -1652,7 +1737,7 @@ by overlap at primes. Partial summation using \eqref{eq:segment}
 on each run gives
 \[
  \left|\sum_{j=a}^b\omega_i(p_j) f_m(\vartheta_{p_j})\right|
- \ll V_J\bigl(\log^2(2n_J)+n_J B_m/\sqrt X\bigr).
+ \ll V_J\bigl(\log^2(2n_J)+n_J B_m(X)/\sqrt X\bigr).
 \]
 Divide by \(A_i\) and apply Cauchy--Schwarz with weights \(V_J\)
 within each window. After summing over \(i\), the left side of
@@ -1673,43 +1758,367 @@ windows have a nonzero weight at either end. Summing the gaps
 shows that \(\sum_{i,J}V_J\ll_B\sqrt X\) for these windows.
 Since \(A_i\ge1\), their contribution to the first sum is
 \(O_B(\sqrt X L_X^4)=O_B(X/L_X^2)\). This proves
-\eqref{eq:artificial}. For disjoint intervals of lengths
-comparable to \(H\), square \eqref{eq:segment} directly and use
-\eqref{eq:run} with one run of weight one per nonempty interval.
-The short interval estimate is unchanged, and for \(H>\sqrt X\)
-there are \(O(\sqrt X)\) intervals by disjointness. This gives
-the stated square sum for indicators.
-
-\subsection{A fixed endpoint at every large cutoff}
-\begin{proof}[Completion of the proof of Theorem~\ref{thm:D}]
-The preimage of \([0,c]\) under \(R_h\) is a union of a bounded
-number of intervals. By \eqref{eq:round}, \eqref{eq:digits} and
-\eqref{eq:reflection}, the contribution to \eqref{eq:bias} of
-a prefix with \(n\ge1\) primes in the block starting at \(D\) is
-\[
- n\bigl(w(c)(2-\sqrt2)h_D+O(h_D^3)\bigr)+O(\log(2n)).
-\]
-For large \(D\) the coefficient of \(n\) is positive and comparable
-to \(h_D\). A full block has \(\asymp D/\log D\) retained primes
-by the prime number theorem. If \(2^l\le x<2^{l+1}\), the preceding
-full block \(D=2^{l-1}\) alone supplies the required main term.
-The last partial block can cost at most \(O(\log x)\) in negative
-error, even if very short. The total counting error is
-\(O(\log^2 x)\), and the bounded initial blocks cost \(O(1)\).
-The upper bound follows by summing the full block estimates
-geometrically. This proves \eqref{eq:bias}.
+\eqref{eq:artificial}. For disjoint indicators square
+\eqref{eq:segment} directly, using one run of weight one per
+nonempty interval in \eqref{eq:run}. The short estimate is
+unchanged. There are \(O(\sqrt X)\) intervals with \(H_i>\sqrt X\)
+by their total length, giving the same long estimate.
 \end{proof}
 
-Every character at a given prime comes from the same angle.
-The proof from \eqref{eq:windows} to the uniform endpoint bound
-uses only that square sum, positivity and prime counting, so it
-applies to this sequence as well. Thus these inputs, even with
-integrality and the strict Hasse bound, cannot improve the order
-\(x^{3/4}/\sqrt{\log x}\) uniformly. A power saving for a specified
-curve would require further information, for example cancellation
-between different character degrees tied to the curve. We have
-constructed no completed \(L\)-functions for these traces, and
-the argument leaves open what else Hypothesis \(\HH\) may imply.
+\subsection{Reflections at fixed and moving centers}
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+Set \(c=\pi/2\). In both examples use \(\lambda_D=\mu\) for
+\(j<37\). For \(D=2^j\) define
+\[
+ h=h_j=2^{-j/4}\sqrt{j\log 2}/32,\qquad r_j=\sqrt2 h_j .
+\]
+Take \(z=z_j=c\) in (i) and \(z=z_j=c+1/j\) in (ii). Use
+these centers and radii only for \(j\ge37\).
+Write \(I_j=[z_j-r_j,z_j+r_j]\). In (ii) successive closed
+intervals are strictly separated precisely when
+\[
+ R_j:=j(j+1)(r_j+r_{j+1})<1 .
+\]
+For \(j=36,37,38\) write \(2^{-j/4}=2^{-9}u^{j-36}\), where
+\(0.84089<u=2^{-1/4}<0.84090\). Substitution with
+\(0.69314<\log 2<0.69315\) gives \(1.063<R_{36}<1.065\)
+and \(0.957<R_{37}<0.958\).
+The ratio of successive sums of radii is bounded by the larger
+of the two successive radius ratios. Hence
+\[
+ \frac{R_{j+1}}{R_j}\le
+ \frac{j+2}{j}\,2^{-1/4}\sqrt{1+1/j}<0.90\qquad(j\ge37).
+\]
+Thus \(37\) is the least starting index for a disjoint tail.
+Since \(r_j<1/(j(j+1))\), all these moving intervals lie in
+\((c,3\pi/4)\), excluding their accumulation point.
+
+In either case reflect \(t\) to \(2z-t\) on \((z,z+h]\) and
+\([z-\sqrt2h,z-h)\), leaving it fixed elsewhere. Let \(\lambda_D\)
+be the pushforward of \(\mu\). All moved mass stays in \(I_j\),
+inside \([\pi/4,3\pi/4]\), where \(w\) is bounded below. There are
+at most two preimages per point, giving the density bound in
+\eqref{eq:blocklaw}. Thus \(E_D\) vanishes off \(I_j\),
+\(\|E_D\|_\infty\ll h\), and
+\begin{equation}\label{eq:reflection}
+\begin{aligned}
+ E_D(z)&=\int_0^h w(z+v)\dd v-\int_h^{\sqrt2 h} w(z-v)\dd v\\
+       &=(2-\sqrt2)w(z)h+w'(z)h^2+O(h^3)\gg h .
+\end{aligned}
+\end{equation}
+Only at \(z=c\) does the quadratic term vanish.
+
+Write \(P(v)=f_m(z-v)-f_m(z+v)\). Orthogonality gives
+\[
+ \lambda_D(f_m)=\int_0^h P(v)w(z+v)\dd v
+               -\int_h^{\sqrt2 h}P(v)w(z-v)\dd v .
+\]
+On this interior region \eqref{eq:variation} gives \(f_m'=O(1)\)
+and differentiating the quotient twice gives \(f_m''=O(d_m)\).
+Each integrand is \(O(v)\) and has expansion
+\(-2w(z)f_m'(z)v+O(d_m v^2)\). Since the integrals of \(v\) over
+the two ranges agree, we obtain
+\[
+ |\lambda_D(f_m)|\ll\min(h^2,d_m h^3).
+\]
+For \(d_m\ge D^{1/8}\) use \(B_m(D)\gg L_D\) and
+\(h^2\ll L_D/\sqrt D\). Otherwise
+\(d_m h^3\ll D^{-5/8}L_D^{3/2}\ll D^{-1/2}\).
+Lemma~\ref{lem:realize} now applies to each sequence.
+
+Let \(2^\ell\le x<2^{\ell+1}\) and take \(D=2^{\ell-1}\).
+In (i) all sufficiently late blocks contribute nonnegative main
+terms at \(c\) in \eqref{eq:blocksum}. In (ii) only this preceding
+completed block can contribute at \(z_{\ell-1}\). In either case
+\eqref{eq:reflection} gives
+\[
+ F_x(z_{\ell-1})\gg (D/L_D)h_{\ell-1}
+ \asymp x^{3/4}/\sqrt{\log x},
+\]
+since the error in \eqref{eq:blocksum} is negligible. The upper
+bound follows from Section~\ref{sec:windowupper}. Interval errors
+are differences of endpoint values or their left limits, and
+\([0,t]\) itself is admissible.
+
+In (ii) every fixed \(t\) lies in at most one \(I_j\). Its possible
+main term in \eqref{eq:blocksum} is bounded by a constant depending
+on \(t\), uniformly over prefixes. Maximizing the remainder costs
+\(O(\sqrt x/\log x)\), proving the first bound in
+\eqref{eq:everypoint} without exceptions. Moreover
+\(\lambda_D([0,c])=1/2\) in every block. Thus \(v_r\le c\) exactly
+when \(u_r\le1/2\), which occurs for even \(r\) and for \(r=1\).
+By \eqref{eq:round} the count through \(N\ge1\) terms is
+\(\lfloor N/2\rfloor+1\), giving \(G_x(c)\le1\). At \(0,\pi\)
+the errors vanish.
+\end{proof}
+
+\section{One sequence for the full spectrum}\label{sec:grids}
+We prove Theorem~\ref{thm:E}. We first construct a family of block
+laws satisfying \eqref{eq:blocklaw} with uniform constants. We
+then assign one law per block, reserving one residue class of
+\(j\) modulo three for each lower bound. The resulting sequence
+is fixed before any level \(\alpha\) is chosen.
+
+\subsection{Signed grids up to the edges}
+In a sufficiently large block \(D=2^j\), choose an integer \(K\)
+and phase \(\sigma\) with
+\[
+ 4\le K\le K_*=\lfloor D^{1/3}L_D^{-2/3}\rfloor,\qquad
+ 0\le\sigma\le1 .
+\]
+Take spacing \(a=\pi/K\) and cell width
+\begin{equation}\label{eq:gridwidth}
+ h=\tfrac18 D^{-1/4}L_D^{1/2}K^{-1/4},\qquad
+ Kh\le\tfrac18,\qquad \sqrt K h^2=L_D/(64\sqrt D).
+\end{equation}
+Use the \(K-2\) cells \([z_k,z_k+h)\) with
+\(z_k=(k+\sigma)a\), \(1\le k\le K-2\). Recall the function \(b\)
+from Section~\ref{sec:signs} with successive quarter values
+\(1,-1,-1,1\) on \([0,1)\) and zero elsewhere. Put
+\begin{equation}\label{eq:gridlaw}
+ d\lambda_D(t)=\left[w(t)+\frac1{100}
+ \sum_{k=1}^{K-2}\epsilon_k\sin^4(z_k)
+ b\left(\frac{t-z_k}{h}\right)\right]\dd t .
+\end{equation}
+Each cell has zero perturbation mass. For \(a\le v\le\pi-a\)
+and \(0\le y\le h\), we have \(\sin v\ge2a/\pi\) and
+\(|\sin(v+y)-\sin v|\le h\le a/(8\pi)\). Hence
+\(\sin(v+y)\asymp\sin v\) with lower ratio at least \(1/2\).
+The perturbation is bounded by \(w(t)/2\) in absolute value.
+In particular the law is positive with the required density bound.
+
+For signs take the first \(K-2\) coefficients, starting at degree
+zero, of the Rudin--Shapiro polynomial \(R_\ell\) of
+Section~\ref{sec:signs} with \(2^\ell\) the least power of two
+at least \(K-2\). The aligned block argument there gives
+\[
+ \sup_{|z|=1}\max_{l\le K-2}
+ \left|\sum_{k=1}^l\epsilon_k z^{k-1}\right|\ll\sqrt K .
+\]
+The factor \(\sin^4(z_k)\) is constant on each cell, preserving
+both vanishing moments of \(b\). To control the edge derivatives,
+write \(d=d_m\) and put
+\[
+ T(v,y)=\frac{\sin^4 v}{\sin(v+y)},\qquad
+ A(v)=\int_0^1 b(u)e^{idhu}T(v,hu)\dd u .
+\]
+Every mixed derivative of \(T\) of total order \(r\le3\) is
+bounded on the above range. Indeed \(l\) derivatives on the
+numerator cost \(O((\sin v)^{4-l})\) and the remaining \(r-l\)
+on the reciprocal sine cost \(O((\sin v)^{-1-r+l})\).
+For \(i=0,1\), the second derivative in \(u\) of
+\(e^{idhu}\partial_v^i T(v,hu)\) is therefore \(O((dh)^2)\).
+The constant and linear Taylor terms integrate to zero against
+\(b\). Combining with direct estimation yields
+\[
+ |A(v)|+|A'(v)|\ll\min((dh)^2,1).
+\]
+Using the prefix bound at \(z=e^{ida}\) and partial summation
+over a grid of span at most \(\pi\), we get
+\[
+\begin{aligned}
+ |\lambda_D(f_m)|
+ &\le\frac{h}{100d}\left|\sum_k\epsilon_k e^{idz_k}A(z_k)\right|\\
+ &\ll\frac{h\sqrt K}{d}\min((dh)^2,1)
+ =\sqrt K h^2\min(dh,(dh)^{-1}).
+\end{aligned}
+\]
+Here \(\mu(f_m)=0\). For \(d\ge D^{1/8}\) use
+\(\sqrt K h^2\ll L_D/\sqrt D\) and \(B_m(D)\gg L_D\). Otherwise the extra
+factor \(dh\ll D^{-1/8}L_D^{1/2}\) absorbs \(L_D\). This proves
+\eqref{eq:blocklaw} uniformly in \(K,\sigma,m\). Take \(\mu\)
+before the schedule starts. Lemma~\ref{lem:realize} gives both
+window estimates for any schedule below.
+
+\subsection{From a cell to an endpoint error}
+Write \(B(t,r)\) for an open interval of radius \(r\) about \(t\)
+and put
+\begin{equation}\label{eq:balls}
+ U_D=\bigcup_{k=1}^{K-2} B(z_k+3h/16,h/16).
+\end{equation}
+On the \(k\)-th cell the signed error is
+\[
+ E_D(t)=\epsilon_k\sin^4(z_k)hB_0((t-z_k)/h)/100 ,
+\]
+and it vanishes outside the cells. The primitive \(B_0\) is at
+least \(1/8\) on \([1/8,1/4]\). Thus on every compact interval
+\(J\subset(0,\pi)\), \(|E_D(t)|\gg_J h\) for \(t\in J\cap U_D\)
+once \(D\) is large, also on the corresponding closed balls.
+Both \(D,2D\) are composite for \(D\ge4\). By \eqref{eq:blockerror}
+on the full block, for all these \(t\),
+\begin{equation}\label{eq:witness}
+ \max(|F_D(t)|,|F_{2D}(t)|)
+ \ge\tfrac12|F_{2D}(t)-F_D(t)|\gg_J (D/L_D)h .
+\end{equation}
+Indeed \(M_D\sim D/L_D\) and \(h\ge D^{-1/3}L_D^{2/3}/8\), so
+the rounding and sampling error is negligible. Taking the difference
+prevents cancellation by earlier blocks.
+
+\subsection{The maximal second moment}
+For \(j\equiv0\pmod3\) take \(K=K_*\) and \(\sigma=0\).
+Then \(Kh\asymp1\) and \(h\asymp D^{-1/3}L_D^{2/3}\).
+The interval \([\pi/4,3\pi/4]\) contains \(\gg K\) whole balls
+of \eqref{eq:balls}, of combined length \(\gg1\). Hence
+\eqref{eq:witness} gives
+\[
+ \|G_{2D}\|_2\gg (D/L_D)h\asymp D^{2/3}L_D^{-1/3}.
+\]
+For every sufficiently large real \(x\) the last such completed
+block has \(2D\le x<16D\). Monotonicity and
+Section~\ref{sec:windowupper} prove \eqref{eq:sharpnorm}, including
+both the power of \(x\) and the logarithm.
+
+\subsection{Almost every endpoint at the critical logarithm}
+For \(j\equiv1\pmod3\) put
+\[
+ V_j=(\log j\,\log\log j)^{1/3},\qquad
+ K=\left\lfloor D^{1/3}L_D^{-2}V_j^{-4}\right\rfloor .
+\]
+This tends to infinity and is admissible for all large \(j\).
+By \eqref{eq:gridwidth},
+\begin{equation}\label{eq:divergent}
+ h\asymp D^{-1/3}L_D V_j,\qquad
+ Kh\asymp\frac1{L_D V_j^3}\asymp\frac1{j\log j\,\log\log j}.
+\end{equation}
+The series of these lengths diverges even on this residue class.
+To obtain a full-measure limsup we choose the phases as follows.
+
+For \(2a\le t\le\pi-2a\), averaging \(\ind_{t\in U_D}\) over
+\(\sigma\in[0,1]\) gives exactly \(\xi_j=h/(8a)=Kh/(8\pi)\).
+Indeed the possible cell starts range over
+\((t-h/4,t-h/8)\subset[a,(K-1)a]\). The ranges swept out by the
+starts tile the latter interval up to endpoints, and at most one
+ball can contain \(t\) at any phase.
+
+Group these indices consecutively into finite batches. In batch
+\(r\ge1\) start with \(S=\angdom\). At each index take the least
+phase minimizing \(|S\setminus U_D|\) and replace \(S\) by this
+difference. The minimum exists by continuity in measure of
+translations of a finite union of intervals. By averaging,
+\[
+ |S_{\rm new}|\le(1-\xi_j)|S_{\rm old}|+4a\xi_j .
+\]
+End the batch when \(|S|\le2^{-r}\) and start afresh. Each batch
+ends in finite time. Indeed \(a\to0\), and once \(4a\le2^{-r-1}\)
+the positive part of \(|S|-2^{-r-1}\) contracts by factors
+\(1-\xi_j\) whose product tends to zero by \eqref{eq:divergent}.
+The missed sets at batch ends have summable lengths. By
+Borel--Cantelli almost every \(t\) belongs to infinitely many
+\(U_D\).
+
+For such an interior \(t\), take a compact interior interval
+containing it. On each sufficiently late hit some \(y\in\{D,2D\}\)
+satisfies, by \eqref{eq:witness} and \eqref{eq:divergent},
+\[
+ \frac{|F_y(t)|}{y^{2/3}(\log\log y)^{1/3}}
+ \gg_t\frac{V_j}{(\log j)^{1/3}}
+ =(\log\log j)^{1/3}\longrightarrow\infty .
+\]
+This proves \eqref{eq:sharpae}. Together with the almost-everywhere
+upper bound of Section~\ref{sec:windowupper} it gives
+\(\beta=2/3\) almost everywhere. Thus both sets in
+\eqref{eq:spectrum} have full length locally at \(\alpha=2/3\).
+
+\subsection{One schedule for every interior level}
+Enumerate the rationals of \((0,1/3)\) as \(b_1,b_2,\ldots\)
+by increasing reduced denominator and then numerator.
+For \(j=3l+2\) take \(\sigma=0\) and
+\[
+ \rho_j=b_{1+\nu_2(l+1)},\qquad
+ K=\min\{K_*,\max(4,\lfloor D^{\rho_j}\rfloor)\},
+\]
+where \(\nu_2\) is the exponent of two in a positive integer.
+Each rational occurs infinitely often. For each fixed \(b_i\),
+all sufficiently late occurrences are untruncated since
+\(D^{1/3-b_i}/L_D^{2/3}\to\infty\). This completes the schedule.
+
+Now fix any real \(2/3<\alpha<3/4\) and write
+\[
+ \rho=3-4\alpha\in(0,1/3),\qquad
+ s=s(\alpha)=\frac{4\rho}{1+\rho}\in(0,1).
+\]
+Choose rationals decreasing strictly to \(\rho\) from above and
+successively later untruncated occurrences \(j_i\) of them.
+Write \(D_i=2^{j_i}\), \(K_i=\lfloor D_i^{\rho_{j_i}}\rfloor\)
+and \(h_i\) for the corresponding width. Then \(K_i\to\infty\).
+By \eqref{eq:witness}, each point of \(\limsup_i U_{D_i}\)
+has \(\beta(t)\ge\alpha\). Indeed
+\begin{equation}\label{eq:height}
+ \frac{\log((D_i/L_{D_i})h_i)}{\log D_i}
+ =\frac34-\frac{\log K_i}{4\log D_i}
+ -\frac{\log L_{D_i}+2\log 8}{2\log D_i}
+ \longrightarrow\alpha .
+\end{equation}
+Here \(\log K_i/\log D_i\to\rho\) and \(3/4-\rho/4=\alpha\).
+The constants in \eqref{eq:witness} may depend on \(t\), and
+\(\log(2D_i)/\log D_i\to1\). The inclusion holds for closed balls
+as well.
+
+\subsection{Critical measure and exact levels}
+The \(K_i-2\) balls at stage \(i\) have radius \(r_i=h_i/16\to0\)
+and center spacing \(\pi/K_i\). Since \(\rho(1-s/4)=s/4\),
+\begin{equation}\label{eq:enlarged}
+\begin{aligned}
+ K_i r_i^s
+ &=128^{-s}L_{D_i}^{s/2}D_i^{-s/4}K_i^{1-s/4}\\
+ &\gg_s L_{D_i}^{s/2}
+ D_i^{(\rho_{j_i}-\rho)(1-s/4)}\longrightarrow\infty .
+\end{aligned}
+\end{equation}
+We used \(K_i\ge D_i^{\rho_{j_i}}/2\) eventually and approximation
+from above. Every point of \(\angdom\) is within \(2\pi/K_i\)
+of a center. Thus the balls enlarged to radius \(r_i^s\) cover
+\(\angdom\) at every sufficiently late stage.
+
+Apply the Mass Transference Principle of Beresnevich and Velani
+\cite[Theorem 2]{BeresnevichVelani} in dimension one with
+\(f(r)=r^s\). Here \(r^{-1}f(r)\) is monotone and the transformed
+radius is \(r^s\). To obtain full measure in every ball of \(\R\),
+at stage \(i\) include the translates of the original balls by
+\(n\pi\) for all integers \(|n|\le i\). Enumerate by stages, each
+finite, so radii still tend to zero. By \eqref{eq:enlarged} every
+bounded interval is eventually covered at each enlarged stage.
+The theorem therefore gives the original-radius limsup full
+\(\mathcal H^s\) measure in every nondegenerate interval \(J\)
+compactly contained in \((0,\pi)\). All untranslated balls lie in
+\((0,\pi)\), so no nonzero translate contributes there. Changing
+endpoint conventions affects at most countably many points.
+By \eqref{eq:height},
+\[
+ \mathcal H^s(J\cap\{\beta\ge\alpha\})=\mathcal H^s(J)=\infty .
+\]
+
+Since \(s'(\alpha)=-1/(1-\alpha)^2<0\), each set on the right of
+\[
+ \{\beta>\alpha\}=\bigcup_{k\ge1}\{\beta\ge\alpha+1/k\}
+\]
+is empty or has dimension strictly below \(s\) by
+Section~\ref{sec:windowupper}. Their union is \(\mathcal H^s\)-null,
+even though the supremum of their dimensions can equal \(s\).
+Subtracting this null set leaves
+\(\mathcal H^s(J\cap\{\beta=\alpha\})=\infty\). Together with
+\eqref{eq:dimension} this proves \eqref{eq:spectrum} locally and
+globally for all interior levels. Only the proof subsequence
+depends on \(\alpha\).
+
+\subsection{The top level}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:E}]
+Select increasing untruncated indices with \(\rho_{j_i}\downarrow0\)
+and \(K_i\ge i+4\), possible by infinite repetition of every
+positive rational in the list. The spacing \(\pi/K_i\) tends to
+zero, so every open subinterval of \((0,\pi)\) meets \(U_{D_i}\)
+for all sufficiently large \(i\). Each tail union is open and
+dense. By the Baire category theorem,
+\[
+ \mathcal R=\bigcap_{n\ge1}\bigcup_{i\ge n}U_{D_i}
+\]
+is a dense \(G_\delta\) in the entire interval \((0,\pi)\).
+Equations \eqref{eq:witness} and \eqref{eq:height} with limiting
+\(\rho=0\) give \(\beta(t)\ge3/4\) on \(\mathcal R\).
+The uniform bound gives equality there, and \eqref{eq:dimension}
+bounds the whole superlevel set by dimension zero. This proves
+the last case of \eqref{eq:spectrum}.
+\end{proof}
 
 \section*{Methodology and AI Assistance Disclosure}
 The box argument separates the complete-residue mean from the
@@ -1717,8 +2126,11 @@ fluctuations of individual models. The transport argument uses
 compactly supported smoothing and a common quantile coupling.
 The fixed-curve argument uses the explicit formula for linear
 combinations of smooth prime windows and couples positive layers.
-The integer traces come from binary digit reversal, local reflections
-and sign-preserving rounding. The proofs use no numerical extrapolation.
+For integer traces we sample block quantiles by binary digit
+reversal and round with a prescribed sign. Reflections produce the
+two peaks. Signed grids, deterministic phase selection and mass
+transference give the spectrum and the logarithmic lower bounds.
+The proofs use no numerical extrapolation.
 
 \smallskip
 \noindent\textbf{Project roles.}
@@ -1728,13 +2140,13 @@ Google Gemini (Gemini Neon via Antigravity) as AI assistants in
 research, drafting and coordination. The source arguments underwent
 an isolated adversarial refereeing exercise within the project.
 OpenAI Codex adapted the arguments for this standalone manuscript
-and checked the sources and edition synchronization. For version
-2.0.0 the project recorded independent internal derivations and
-verification of the multiscale lower bound, the maximal endpoint
-estimates and the integer-trace construction. Codex incorporated
-those proofs into both editions. These checks are internal to the
-project and provide neither journal peer review nor formal proof
-verification.
+and checked the sources and edition synchronization. The project
+records independent internal checks of the multiscale lower bound,
+the maximal endpoint estimates and the fixed-center example.
+For version 3.0.0 Codex integrated the project's independently
+checked proofs of the moving peak and the simultaneous spectrum
+and logarithmic bounds into both editions. These internal checks
+provide neither journal peer review nor formal proof verification.
 
 \smallskip
 \noindent\textbf{Journal authorship notice.}
@@ -1765,6 +2177,13 @@ T. Barnet-Lamb, D. Geraghty, M. Harris and R. Taylor,
 \emph{A family of Calabi--Yau varieties and potential automorphy II},
 \href{https://doi.org/10.2977/PRIMS/31}{Publ. Res. Inst. Math. Sci.
 \textbf{47} (2011), no.~1, 29--98}.
+
+\bibitem{BeresnevichVelani}
+V. Beresnevich and S. Velani,
+\emph{A mass transference principle and the Duffin--Schaeffer conjecture
+for Hausdorff measures},
+\href{https://doi.org/10.4007/annals.2006.164.971}{Ann. of Math. (2)
+\textbf{164} (2006), no.~3, 971--992}.
 
 \bibitem{Blomer}
 V. Blomer, \emph{On triple correlations of divisor functions},

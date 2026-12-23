@@ -1,10 +1,10 @@
 # Maximal Sato-Tate Discrepancy in Large Boxes and Sharp Powers for Angular Wasserstein Distances
 
-[![Preprint source](https://img.shields.io/badge/source-v2.0.0-blue)](paper/main.tex)
+[![Preprint source](https://img.shields.io/badge/source-v3.0.0-blue)](paper/main.tex)
 [![Submission template](https://img.shields.io/badge/submission-human%20byline-465e73)](paper/tlms-submission.tex)
 [![Verification](https://img.shields.io/badge/checks-Node%20%2B%20Tectonic-28765a)](.github/workflows/ci.yml)
 
-**Version 2.0.0, December 23, 2026** | Standalone preprint | OpenAI, Gemini and omoriray
+**Version 3.0.0, December 23, 2026** | Standalone preprint | OpenAI, Gemini and omoriray
 
 ## Results and assumptions
 
@@ -39,15 +39,35 @@
   $\beta(t)=\limsup_{x\to\infty}\log(1+|F_x(t)|)/\log x$,
   the set where $\beta(t)\ge\alpha$ has Hausdorff dimension at most
   $(3-4\alpha)/(1-\alpha)$ for $2/3<\alpha\le3/4$, hence zero at $3/4$.
-- **Theorem D is unconditional.** A deterministic sequence of integer
-  traces with $0<|a_q|<2\sqrt q$ satisfies the smooth prime window bound
-  of Lemma 4.1 and square sums over disjoint windows for every $m\ge1$.
-  The weighted square sum even allows different window lengths and bounded
-  overlap at primes. Its signed error at $\pi/2$ is positive and of order
-  $x^{3/4}/\sqrt{\log x}$ for every large cutoff. These artificial traces
-  are not claimed to arise from a single elliptic curve. Improving the
-  uniform exponent using the window estimates requires further information
-  about the curve.
+- **Theorem D is unconditional.** Two integer-trace sequences attain
+  uniform discrepancy of order $x^{3/4}/\sqrt{\log x}$ at every large
+  real cutoff. In (i) the signed error at $\pi/2$ has this order. In
+  (ii) the peak moves, and **every** fixed $t\in[0,\pi]$ satisfies
+  $G_x(t)\ll_t\sqrt x/\log x$, with $G_x(\pi/2)\le1$.
+- **Theorem E is unconditional.** One further integer-trace sequence
+  attains all of the following bounds simultaneously.
+  - For every $\alpha\in[2/3,3/4]$, the sets where $\beta=\alpha$ and
+    $\beta\ge\alpha$ both have Hausdorff dimension
+    $s(\alpha)=(3-4\alpha)/(1-\alpha)$ in every open subinterval of
+    $(0,\pi)$. At interior levels both have infinite Hausdorff measure
+    of order $s(\alpha)$ there. The level $2/3$ has full Lebesgue
+    measure. The level $3/4$ has dimension zero and contains a dense
+    $G_\delta$ subset of the entire interval $(0,\pi)$.
+  - For all large real $x$, $\|G_x\|_2\asymp x^{2/3}(\log x)^{-1/3}$.
+    Both the power and the logarithm are sharp.
+  - For almost every $t$, the limsup of
+    $|F_x(t)|/(x^{2/3}(\log\log x)^{1/3})$ is infinite. Increasing the
+    logarithmic exponent by any positive amount gives limit zero even
+    for $G_x(t)$ in the numerator.
+
+**Scope of sharpness.** Theorems D and E use deterministic quantiles
+and sign-preserving rounding. All three sequences have integer traces
+$0<|a_q|<2\sqrt q$ and satisfy the same square sums for every $m\ge1$.
+Smooth windows allow mixed lengths and bounded overlap at retained
+primes. Disjoint interval indicators also allow mixed lengths.
+These examples establish sharpness within this class. We make no
+claim that a single elliptic curve realizes any of them or that they
+satisfy Hypothesis H.
 
 No theorem uses Synthetic Intersection Theory (SIT) or assumes RH for the
 Riemann zeta function.
@@ -57,9 +77,10 @@ Riemann zeta function.
 The [public preprint](paper/main.tex) records project credits. The
 [submission template](paper/tlms-submission.tex) changes only the PDF
 author metadata and the byline block. Both include the full proofs,
-bibliography and AI disclosure. The project independently
-checked the three v2 upgrades internally. These checks and the earlier
-adversarial review do not constitute formal verification or peer review.
+bibliography and AI disclosure. The project recorded independent
+internal checks of the moving-peak and full-spectrum proofs. These
+checks and the earlier adversarial review do not constitute formal
+verification or peer review.
 Before journal submission, human authors must verify the
 mathematics, references and attribution, replace both placeholders in
 a submission copy and check the journal's current authorship policy.
