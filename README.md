@@ -1,13 +1,41 @@
 # Maximal Sato-Tate Discrepancy in Large Boxes and Sharp Powers for Angular Wasserstein Distances
 
-[Read the v3.1.0 preprint (PDF)](paper/paper.pdf)
+[Read the v3.2.0 preprint (PDF)](paper/paper.pdf)
 
-[![Preprint source](https://img.shields.io/badge/source-v3.1.0-blue)](paper/main.tex)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25564669.svg)](https://doi.org/10.5281/zenodo.25564669)
+[![Preprint source](https://img.shields.io/badge/source-v3.2.0-blue)](paper/main.tex)
+[![Earlier DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25564669.svg)](https://doi.org/10.5281/zenodo.25564669)
 [![Submission template](https://img.shields.io/badge/submission-human%20byline-465e73)](paper/tlms-submission.tex)
 [![Verification](https://img.shields.io/badge/checks-Node%20%2B%20Tectonic-28765a)](.github/workflows/ci.yml)
 
-**Version 3.1.0, December 23, 2026** | Standalone preprint | OpenAI, Gemini and omoriray
+**Version 3.2.0, December 31, 2026** | Standalone preprint | OpenAI, Gemini and omoriray
+
+Independent review of the v3.2.0 additions is pending. The DOI badge
+refers to the existing record. No new deposit is implied.
+
+## Critical Hausdorff measure
+
+For $2/3<a<3/4$ put
+
+$$
+s=\frac{3-4a}{1-a},\qquad
+T_{a,q}(x)=x^a(\log x)^{2-3a}(\log\log x)^q.
+$$
+
+- **Theorem C under H.** For every $q>1-a$ the endpoints with
+  $G_x(t)>T_{a,q}(x)$ for arbitrarily large real $x$ have zero
+  $\mathcal H^s$ measure. The dyadic cost is bounded by a constant
+  times $1/(j(\log j)^{q(4-s)})$. The same conclusion holds from
+  the window estimates alone.
+- **Proposition 5.1 in the window class.** For each fixed $a$, a
+  deterministic integer-trace sequence gives infinite $\mathcal H^s$
+  measure in every open subinterval of $(0,\pi)$ on the exact level
+  $\beta=a$ where $\limsup |F_x(t)|/T_{a,1-a}(x)=\infty$.
+  This also gives infinite measure for the maximal limsup at every
+  $q\le 1-a$. The sequence may depend on $a$. The simultaneous
+  spectrum in Theorem E uses its own sequence.
+
+Sharpness here is confined to the window class. The uniform interval
+exponent for the curve remains $3/4$ in this argument.
 
 ## Results and assumptions
 
@@ -65,16 +93,48 @@
     logarithmic exponent by any positive amount gives limit zero even
     for $G_x(t)$ in the numerator.
 
-**Scope of sharpness.** Theorems D and E use deterministic quantiles
-and sign-preserving rounding. All three sequences have integer traces
+**Scope of sharpness.** Theorems D and E and Proposition 5.1 use
+deterministic quantiles and sign-preserving rounding. All examples have integer traces
 $0<|a_q|<2\sqrt q$ and satisfy the same square sums for every $m\ge1$.
 Smooth windows allow mixed lengths and bounded overlap at retained
 primes. Disjoint interval indicators also allow mixed lengths.
 These examples establish sharpness within this class. By
 [Elkies's theorem](https://doi.org/10.1007/BF01388985), every elliptic
 curve over the rationals has infinitely many zero traces at good primes.
-The three sequences therefore cannot come from a fixed curve. Inserting
+These sequences therefore cannot come from a fixed curve. Inserting
 sparse zeros preserves the window estimates and discrepancy conclusions.
+
+## Written preprints and Hypothesis H
+
+The following links pin the written sources at OpenAI Math commit
+25d68c071b4859f800ddbe07a3d51f37830104d2. Theorem C remains conditional on H.
+We checked the statements and their compatibility with H. Independent
+verification of the preprint proofs is outside this comparison.
+
+- The [December 19 definition and Theorem 1.3](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L256-L299)
+  use $u=v-m/2$ for arithmetic variable $v$. For every integer $m\ge1$
+  the asserted line $\Re v=(m+1)/2$ becomes $\Re u=1/2$.
+  The source label is *st:1.2*. The CM pole exception does not apply.
+  With the usual automorphic input this would supply H.
+- The [unitary normalization and non-CM argument](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L41719-L41739)
+  and [local root bounds](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L41749-L41752)
+  use degree $m+1$, the inertia invariants in the monodromy kernel
+  and the Artin conductor with the monodromy correction. The unramified
+  shift preserves that conductor. Section 4 derives the uniform
+  $\log N_m^{\rm cond}\ll_E m+1$ bound and checks the bad factors,
+  paired real gamma shifts and even middle shift $m/2\bmod 2$.
+- [December 11, Theorem 1.1](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex#L97-L100)
+  states the critical line for open-strip zeros of Dedekind zeta
+  functions of all number fields. The December 19 argument describes
+  [its use for auxiliary fields](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L1324-L1330)
+  and [the lemma on Dedekind zeros](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L9361-L9377).
+  The deduction from H counts the scalar term exactly and needs
+  neither separate zeta RH nor character twists.
+
+For interval comparisons see [Chen, Section 13, p. 56](https://hexagonmath.org/pdf/2612.04694v2#page=56)
+and [Pham, Theorem 1.2(a)](https://hexagonmath.org/pdf/2612.04869v2#page=3).
+The lower construction uses [Beresnevich and Velani, Theorem 2](https://doi.org/10.4007/annals.2006.164.971)
+on balls enlarged from radius $h/16$ to $(h/16)^s$.
 
 ## Editions
 
@@ -98,6 +158,12 @@ No package installation is required.
 node .github/check.mjs
 ```
 
+This also runs the [finite certificate](scripts/critical-measure.mjs).
+Run it alone with `node scripts/critical-measure.mjs`. It uses exact
+integer arithmetic to check exponent identities, grid geometry and phase
+lengths and tests that incorrect variants fail. It cannot certify the
+infinite limsup, mass transference or analytic hypotheses.
+
 The checker validates ASCII sources, references, bibliography order,
 environments, release metadata and the exact two allowed header changes.
 To build both PDFs with Tectonic, start at the repository root.
@@ -109,5 +175,6 @@ tectonic --keep-logs tlms-submission.tex
 ```
 
 [CI](.github/workflows/ci.yml) runs the checks and both builds on pushes
-and pull requests. PDFs and TeX intermediates are local build products.
+and pull requests. The tracked PDF is a copy of `paper/main.pdf` at `paper/paper.pdf`.
+The two compiler outputs and TeX intermediates stay local.
 Static checks do not certify the mathematical results.

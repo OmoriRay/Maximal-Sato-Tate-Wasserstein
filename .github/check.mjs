@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import '../scripts/critical-measure.mjs';
 
 function read(file) {
   const raw = readFileSync(file, 'latin1');
@@ -34,7 +35,7 @@ function checkPaper(file, metadata) {
   assert.deepEqual(keys.filter(key => !cites.includes(key)), [], 'uncited entries in ' + file);
   const names = keys.map(key => key.toLowerCase());
   assert.deepEqual(names, [...names].sort(), 'bibliography out of order in ' + file);
-  const authors = matches(/\\bibitem\{[^}]+\}\s+(?:[A-Z]\. )+([A-Za-z-]+)/g);
+  const authors = matches(/\\bibitem\{[^}]+\}\s+(?:(?:[A-Z]\. )+|(?=OpenAI,))([A-Za-z-]+)/g);
   assert.equal(authors.length, keys.length, 'expected surname-based entries');
   authors.forEach((name, i) => assert.ok(keys[i].startsWith(name.replaceAll('-', '')), keys[i]));
   const stack = [];
@@ -52,13 +53,23 @@ function checkPaper(file, metadata) {
   assert.deepEqual(matches(/\\begin\{theorem\}\[[^\]]+\]\\label\{([^}]+)\}/g),
     ['thm:A', 'thm:B', 'thm:C', 'thm:D', 'thm:E']);
   for (const label of ['eq:artificial', 'eq:bias', 'eq:everypoint', 'eq:moving',
-    'eq:spectrum', 'eq:sharpnorm', 'eq:sharpae']) {
+    'eq:spectrum', 'eq:sharpnorm', 'eq:sharpae', 'eq:threshold',
+    'eq:criticalnull', 'eq:criticalcost', 'prop:critical', 'eq:criticalsharp',
+    'eq:criticalgrid', 'eq:criticalmass']) {
     assert.ok(labels.includes(label), 'missing ' + label + ' in ' + file);
   }
   assert.ok(tex.includes('\\cite[Theorem 2]{BeresnevichVelani}'));
   assert.ok(tex.includes('https://doi.org/10.4007/annals.2006.164.971'));
+  const compact = tex.replaceAll(/\s/g, '');
+  for (const formula of [
+    'T_{a,q}(x)=x^a(\\logx)^{2-3a}(\\log\\logx)^q',
+    '\\frac{1}{j(\\logj)^{q(4-s)}}',
+    'b_j=(\\log\\logj)^{1/(4-s)}',
+    'P_j=\\frac{D^3}{j^2T(D)^4b_j^4}',
+    'B(z_k+3h/16,h/16)', 'R_j=r_j^s', '\\xi_j=2KR_j/\\pi',
+  ]) assert.ok(compact.includes(formula), file + ' missing ' + formula);
   assert.ok(tex.includes('pdftitle={' + metadata.title + '}'));
-  assert.ok(tex.includes('\\date{December 23, 2026 (v' + metadata.version + ')}'));
+  assert.ok(tex.includes('\\date{December 31, 2026 (v' + metadata.version + ')}'));
   const summary = tex.match(/\\maketitle.*?Dependencies(.*?)\\tableofcontents/s);
   assert.ok(summary, 'missing dependency summary in ' + file);
   assert.deepEqual(summary[1].match(/Theorem [A-Z] \((?:un)?conditional\)/g), [
@@ -75,13 +86,14 @@ checkTree('.');
 for (const file of ['.github/workflows/ci.yml', '.gitignore']) read(file);
 const metadata = JSON.parse(read('.zenodo.json'));
 assert.match(metadata.version, /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/);
-assert.equal(metadata.version, '3.1.0');
-assert.equal(metadata.publication_date, '2026-12-23');
+assert.equal(metadata.version, '3.2.0');
+assert.equal(metadata.publication_date, '2026-12-31');
 assert.deepEqual(metadata.creators.map(author => author.name), ['OpenAI', 'Gemini', 'omoriray']);
 const readme = read('README.md');
 assert.ok(readme.startsWith('# ' + metadata.title + '\n'));
 assert.ok(readme.includes('source-v' + metadata.version + '-'));
-assert.ok(readme.includes('Version ' + metadata.version + ', December 23, 2026'));
+assert.ok(readme.includes('Version ' + metadata.version + ', December 31, 2026'));
+assert.ok(readme.includes('Independent review of the v3.2.0 additions is pending.'));
 const main = checkPaper('paper/main.tex', metadata);
 const submission = checkPaper('paper/tlms-submission.tex', metadata);
 const byline = '\\author{OpenAI}\n\\author{Gemini}\n\\author{omoriray}';

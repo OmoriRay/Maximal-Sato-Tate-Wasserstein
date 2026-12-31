@@ -36,10 +36,10 @@ and Sharp Powers for Angular Wasserstein Distances}
 \author{[Human Author(s)]}
 % \address{[Institution and postal address]}
 % \email{[Corresponding author's email]}
-\date{December 23, 2026 (v3.1.0)}
+\date{December 31, 2026 (v3.2.0)}
 \subjclass[2020]{Primary 11G05; Secondary 11M41, 11F72, 60B10}
 \keywords{Sato--Tate law, elliptic curves, maximal discrepancy, large sieve,
-Wasserstein distances, symmetric powers, Hausdorff dimension}
+Wasserstein distances, symmetric powers, Hausdorff dimension, Hausdorff measure}
 \begin{document}
 \begin{abstract}
 We bound the second moment of Sato--Tate discrepancy in translated
@@ -62,7 +62,9 @@ error \(O_t(\sqrt x/\log x)\) at every fixed endpoint, yet its
 uniform error has order \(x^{3/4}/\sqrt{\log x}\) at every large
 cutoff. Another realizes the entire Hausdorff spectrum and the
 sharp logarithms for the maximal \(L^2\) and almost-everywhere
-bounds.
+bounds. At each interior exponent we determine the critical
+logarithmic threshold for Hausdorff measure in the window class.
+The null bound holds for the curve under the same hypothesis.
 \end{abstract}
 \maketitle
 
@@ -73,7 +75,8 @@ only the stated character bounds. Theorem C (conditional) uses
 Hypothesis \(\HH\) for all positive symmetric powers, counting
 good primes exactly. Theorem D (unconditional) and
 Theorem E (unconditional) construct integer traces satisfying
-the window estimates.
+the window estimates. Proposition~\ref{prop:critical}
+(unconditional) concerns the same class of integer traces.
 
 \tableofcontents
 
@@ -97,6 +100,14 @@ cannot be reduced to \(1/3\) in this class. The exact levels and
 superlevels of the growth exponent have the same dimension at
 each height from \(2/3\) to \(3/4\). The highest level has dimension
 zero and contains a dense \(G_\delta\) in \((0,\pi)\).
+
+At an interior exponent \(a\) the dimension bound leaves open
+how large a logarithmic factor the error can carry on a set of
+positive critical measure. Theorem~\ref{thm:C} gives a null set
+when the power of \(\log\log x\) in
+\(x^a(\log x)^{2-3a}(\log\log x)^{1-a}\) is increased.
+Proposition~\ref{prop:critical} gives infinite local measure at
+this threshold for a window example chosen for that \(a\).
 
 For transport, Rahimi asks whether the logarithm at order three
 is necessary in the trace metric and which angular exponents are
@@ -192,10 +203,21 @@ Symbol & Meaning\\ \hline
 \(\eta,r,\kappa_m(r)\) & Moment scale, smoothing radius and multiplier\\
 \(L,L_X,H\) & \(\log x,\log X\) and prime window length scale\\
 \(A_m(H)\) & Window factor \(1+\log(2+m+X/H)\)\\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}p{.28\linewidth}p{.68\linewidth}@{}}
+\hline
+Symbol & Meaning (continued)\\ \hline
 \(\vartheta_q,N(y)\) & Artificial trace angle and retained prime count\\
 \(D,\lambda_D,E_D\) & Dyadic block start, block law and its signed error\\
 \(B_m(D)\) & Block factor \(\min\{\log D,1+\log(2+m)\}\)\\
 \(s(\alpha),\mathcal H^s\) & Level dimension and Hausdorff measure of order \(s\)\\
+\(T_{a,q}(x)\) & Endpoint threshold with iterated logarithm exponent \(q\)\\
 \(\omega,\omega_j\) & Smooth prime weight and weight of the \(j\)-th layer\\
 \(L_m,\Lambda_m,N_m^{\rm cond}\) & Symmetric power, completion and finite conductor\\
 \(e,d(t)\) & Transport scale \(L/\sqrt x\) and distance to the nearer end\\
@@ -922,6 +944,30 @@ For the automorphy input see Newton and Thorne
 \cite[Theorem A and Corollary B]{NewtonThorne}. The positive
 powers suffice because the scalar term is counted exactly.
 
+\smallskip
+\noindent\textit{Relation to the December preprints.}
+In the written preprint \cite[Definition 1.2 and Theorem 1.3]{OpenAISymmetric},
+the arithmetic variable \(v\) corresponds to \(u=v-m/2\)
+in our unitary normalization. For every \(E/\Q\) and every
+integer \(m\ge1\) the stated zero line \(\Re v=(m+1)/2\)
+is exactly \(\Re u=1/2\). The pole exception for CM curves
+with \(4\mid m\) is absent here. Accepting that result with
+the standard automorphic input supplies \(\HH\).
+The argument there uses \cite[Theorem 1.1]{OpenAIDedekind}
+on zeros of Dedekind zeta functions in the open critical strip
+for every number field, including auxiliary fields
+\cite[lemma on Dedekind zeros and prime ideals]{OpenAISymmetric}.
+Our deduction from \(\HH\) requires neither a separate zeta
+hypothesis nor a result for character twists. We retain the
+conditional formulation independently of the status of these
+preprints.
+
+For \(2/3<a<3/4\), \(q\in\R\) and \(x>e\), put
+\begin{equation}\label{eq:threshold}
+ s(a)=\frac{3-4a}{1-a},\qquad
+ T_{a,q}(x)=x^a(\log x)^{2-3a}(\log\log x)^q .
+\end{equation}
+
 \begin{theorem}[Maximal endpoints and transport]\label{thm:C}
 Assume Hypothesis \(\HH\). For \(x\ge3\) and \(T>0\),
 \begin{equation}\label{eq:maxtail}
@@ -943,6 +989,11 @@ The exceptional sets satisfy
 In particular the dimension bound is zero at \(3/4\).
 Uniformly in \(t\), \(G_x(t)\ll_E x^{3/4}/\sqrt L\), so the set
 is empty for \(\alpha>3/4\).
+For each \(2/3<a<3/4\) and \(q>1-a\),
+\begin{equation}\label{eq:criticalnull}
+ \mathcal H^{s(a)}\{t\in\angdom:G_x(t)>T_{a,q}(x)
+       \text{ for arbitrarily large real }x\}=0 .
+\end{equation}
 
 For \(x\) sufficiently large in terms of \(E\), writing
 \(W_p=W_p(\nu_x,\mu)\), we have
@@ -1003,7 +1054,12 @@ periodic character formula. Indeed the good eigenvalues are
 primes the unitary eigenvalues on inertia invariants have modulus
 one. In the potentially multiplicative case the monodromy kernel
 is a line with normalized eigenvalue of modulus \(q^{-m/2}\)
-before taking inertia invariants.
+before taking inertia invariants. If inertia acts nontrivially
+on the line the local factor is one. These are the factors on
+\((\ker D_m)^{I_q}\) for induced monodromy \(D_m\)
+in \cite[Definition 1.2]{OpenAISymmetric}. The unramified
+normalization scales Frobenius on the symmetric power by
+\(q^{-m/2}\) and preserves the conductor.
 
 We have \(\log N_m^{\rm cond}\ll_E d_m\). At each of finitely
 many bad primes the finite inertia part of the original
@@ -1011,10 +1067,15 @@ Weil--Deligne representation factors through a fixed finite
 quotient, as do its symmetric powers. The ramification filtration
 and its weights can be taken from that quotient. Each codimension
 in the Artin conductor is at most \(d_m\), and the correction from
-monodromy is at most \(d_m\) as well. At infinity the complex gamma
+monodromy is \(\dim V_m^{I_q}-\dim(\ker D_m)^{I_q}\le d_m\),
+where \(V_m\) is the symmetric power space.
+At infinity the complex gamma
 shifts are \(m/2-l\) for integers \(0\le l<m/2\). Splitting
 each into two real shifts gives \(m/2-l,m/2-l+1\), with one
-extra real shift in \(\{0,1\}\) for even \(m\). All lie in
+extra real shift \(m/2\bmod 2\) for even \(m\). Indeed
+\(\Gamma_{\mathbb C}(u)=2(2\pi)^{-u}\Gamma(u)
+=\Gamma_{\R}(u)\Gamma_{\R}(u+1)\).
+This gives degree \(d_m=m+1\). All real shifts lie in
 \([0,m/2+1]\) with bounded multiplicity per unit interval.
 
 Let \(\gamma\) run over all signed zero ordinates with multiplicity.
@@ -1437,9 +1498,8 @@ of area zero.
 
 \subsection{Almost every endpoint and the exceptional sets}
 \begin{proof}[Completion of the proof of Theorem~\ref{thm:C}]
-In \eqref{eq:maxtail} take \(x=2^n\) and
-\(T=2^{2n/3}(\log n)^{1/3+\varepsilon}\). The exceptional
-length is \(O_E(1/(n(\log n)^{1+3\varepsilon}))\), summable
+Set \(x=2^n\) and \(T=2^{2n/3}(\log n)^{1/3+\varepsilon}\).
+By \eqref{eq:maxtail} the exceptional length is \(O_E(1/(n(\log n)^{1+3\varepsilon}))\), summable
 for each \(\varepsilon>0\). Borel--Cantelli and monotonicity
 of \(G_x\) between consecutive dyadic cutoffs give \eqref{eq:ae}.
 Intersecting the full measure sets for \(\varepsilon=1/j\),
@@ -1479,6 +1539,20 @@ For \(s>(3-4a)/(1-a)\) this is summable in \(n\) and the
 diameters tend to zero. The tail covers give zero Hausdorff
 \(s\)-measure. Let \(a\uparrow\alpha\) to obtain
 \eqref{eq:dimension}, including the zero bound at \(3/4\).
+
+Now fix \(a,q\) as in \eqref{eq:criticalnull} and set \(s=s(a)\).
+Use the same triples with \(X=2^j\) and \(T=T_{a,q}(X)\).
+The threshold is eventually increasing since its logarithmic
+derivative with respect to \(\log X\) tends to \(a>0\).
+Thus a hit at any \(x\in[X,2X]\) forces \(G_{2X}>T\) at that
+endpoint. The diameters \(3\ell\asymp T L_X/X\) tend to zero.
+Since \(4-s=1/(1-a)\) and \(s-2-(2-3a)(4-s)=-1\),
+\begin{equation}\label{eq:criticalcost}
+ K_X(3\ell)^s\ll_{E,s} X^{3-s}L_X^{s-2}T^{s-4}
+ \ll_{E,a,q}\frac{1}{j(\log j)^{q(4-s)}} .
+\end{equation}
+The series converges since \(q(4-s)>1\). Every tail of these
+covers contains the limsup, proving \eqref{eq:criticalnull}.
 \end{proof}
 
 The cubic tail is essential to this deduction. Using only the
@@ -1497,6 +1571,11 @@ moment-only deduction. Chen \cite[Section 13, p.~56]{Chen},
 immediately after the proof of Theorem 1.4, records errors
 \(O(x^{3/4}/\sqrt{\log x})\) for one curve and
 \(O(x^{3/4}\sqrt{\log x})\) for two with fixed auxiliary data.
+Pham \cite[Theorem 1.2(a)]{Pham} gives explicit interval bounds
+of order \(x^{3/4}\) for fixed \(E\) under the inputs specified
+there, centering with \(\pi(x)\). Its difference from \(N_E(x)\)
+is \(O_E(1)\). Our critical measure estimate concerns recurring
+endpoint errors below the uniform exponent.
 
 \section{Sharpness for integer traces}\label{sec:integer}
 A peak confined to a shrinking interval can escape every fixed
@@ -1587,9 +1666,27 @@ increasing the exponent to \(1/3+\varepsilon\) gives limit zero
 even with \(G_x(t)\) in the numerator.
 \end{theorem}
 
+\begin{proposition}[Critical measure in the window class]\label{prop:critical}
+For each fixed \(2/3<a<3/4\) there exists a deterministic
+integer-trace sequence satisfying the same strict bounds and both
+forms of \eqref{eq:artificial} such that, for every nonempty open
+interval \(J\subset(0,\pi)\),
+\begin{equation}\label{eq:criticalsharp}
+ \mathcal H^{s(a)}\left\{t\in J:\beta(t)=a,\quad
+ \limsup_{x\to\infty}\frac{|F_x(t)|}{T_{a,1-a}(x)}=\infty
+ \right\}=\infty .
+\end{equation}
+Consequently for every \(q\le1-a\) the limsup in
+\eqref{eq:criticalnull} has infinite local measure for this sequence.
+\end{proposition}
+
+The sequence here may depend on \(a\). The one in
+Theorem~\ref{thm:E} is independent of the level.
+
 \noindent\textit{Arithmetic scope.}
-Theorems~\ref{thm:D} and~\ref{thm:E} test sharpness under
-\eqref{eq:artificial}. None of the three sequences can come
+Theorems~\ref{thm:D} and~\ref{thm:E} and
+Proposition~\ref{prop:critical} test sharpness under
+\eqref{eq:artificial}. None of these sequences can come
 from a fixed elliptic curve over \(\Q\). Elkies \cite{Elkies}
 proved that every such curve has infinitely many supersingular
 primes. At good primes \(q\ge5\) this means \(q\mid a_q\),
@@ -1615,7 +1712,8 @@ depending on the window bounds. Integrating gives the upper
 bound in \eqref{eq:sharpnorm}. The Borel--Cantelli and covering
 arguments at the end of the proof of Theorem~\ref{thm:C} use only
 this tail, upward jumps and \(N(2X)\ll X/L_X\). Hence
-\eqref{eq:ae}, \eqref{eq:dimension} and the uniform bound
+\eqref{eq:ae}, \eqref{eq:dimension}, \eqref{eq:criticalnull}
+and the uniform bound
 \(G_x(t)\ll x^{3/4}/\sqrt{\log x}\) all hold here. In particular
 \(\beta\le3/4\) everywhere. Taking a smaller positive exponent
 increment in \eqref{eq:ae} gives the asserted limit zero.
@@ -1995,28 +2093,37 @@ By \eqref{eq:gridwidth},
 The series of these lengths diverges even on this residue class.
 To obtain a full-measure limsup we choose the phases as follows.
 
-For \(2a\le t\le\pi-2a\), averaging \(\ind_{t\in U_D}\) over
-\(\sigma\in[0,1]\) gives exactly \(\xi_j=h/(8a)=Kh/(8\pi)\).
-Indeed the possible cell starts range over
-\((t-h/4,t-h/8)\subset[a,(K-1)a]\). The ranges swept out by the
-starts tile the latter interval up to endpoints, and at most one
-ball can contain \(t\) at any phase.
+We give the phase argument also for use with enlarged balls.
+On any infinite list of admissible blocks with \(K\to\infty\),
+write \(\Delta_j=\pi/K\) for the spacing. Keep the centers in
+\eqref{eq:balls}, and let \(V_D(\sigma)\) be the union with
+phase-independent radius \(0<R_j\le\Delta_j/2\). Suppose
+\(\sum_j\xi_j=\infty\) on the list, where \(\xi_j=2R_j/\Delta_j\).
+For \(2\Delta_j\le t\le\pi-2\Delta_j\), averaging
+\(\ind_{t\in V_D(\sigma)}\) over \(\sigma\in[0,1]\) gives
+exactly \(\xi_j\). Indeed the required starts form
+\(B(t-3h/16,R_j)\subset[\Delta_j,(K-1)\Delta_j]\)
+since \(3h/16<\Delta_j/2\). The starts sweep this latter
+interval at speed \(\Delta_j\), tiling it up to endpoints,
+and at most one open ball contains \(t\) at each phase.
 
 Group these indices consecutively into finite batches. In batch
 \(r\ge1\) start with \(S=\angdom\). At each index take the least
-phase minimizing \(|S\setminus U_D|\) and replace \(S\) by this
+phase minimizing \(|S\setminus V_D(\sigma)|\) and replace \(S\) by this
 difference. The minimum exists by continuity in measure of
 translations of a finite union of intervals. By averaging,
 \[
- |S_{\rm new}|\le(1-\xi_j)|S_{\rm old}|+4a\xi_j .
+ |S_{\rm new}|\le(1-\xi_j)|S_{\rm old}|+4\Delta_j\xi_j .
 \]
 End the batch when \(|S|\le2^{-r}\) and start afresh. Each batch
-ends in finite time. Indeed \(a\to0\), and once \(4a\le2^{-r-1}\)
+ends in finite time. Indeed \(\Delta_j\to0\), and once \(4\Delta_j\le2^{-r-1}\)
 the positive part of \(|S|-2^{-r-1}\) contracts by factors
-\(1-\xi_j\) whose product tends to zero by \eqref{eq:divergent}.
+\(1-\xi_j\) whose product tends to zero by divergence.
 The missed sets at batch ends have summable lengths. By
-Borel--Cantelli almost every \(t\) belongs to infinitely many
-\(U_D\).
+Borel--Cantelli almost every \(t\in\angdom\) belongs to infinitely
+many chosen unions. For the present list take \(R_j=h/16\).
+Then \(V_D(\sigma)=U_D\) and \eqref{eq:divergent} gives the
+required divergence since \(\xi_j=Kh/(8\pi)\).
 
 For such an interior \(t\), take a compact interior interval
 containing it. On each sufficiently late hit some \(y\in\{D,2D\}\)
@@ -2132,13 +2239,75 @@ bounds the whole superlevel set by dimension zero. This proves
 the last case of \eqref{eq:spectrum}.
 \end{proof}
 
+\subsection{The threshold at a prescribed exponent}
+\begin{proof}[Proof of Proposition~\ref{prop:critical}]
+Fix \(a\), write \(s=s(a)\in(0,1)\), \(T=T_{a,1-a}\), and
+use every sufficiently large \(j\) with \(D=2^j\). Put
+\begin{equation}\label{eq:criticalgrid}
+ b_j=(\log\log j)^{1/(4-s)},\qquad
+ P_j=\frac{D^3}{j^2 T(D)^4 b_j^4},\qquad K=\lfloor P_j\rfloor .
+\end{equation}
+Here \(P_j=D^{3-4a+o(1)}\) with \(0<3-4a<1/3\), so eventually
+\(4\le K\le K_*\) and \(P_j/2\le K\le P_j\). Use the grid law
+\eqref{eq:gridlaw} with width \eqref{eq:gridwidth} and \(\mu\)
+on earlier blocks. Its bounds in \eqref{eq:blocklaw} are uniform
+over all phases and grid sizes. Hence Lemma~\ref{lem:realize}
+and \eqref{eq:witness} apply to the schedule below.
+
+Since \(L_D=j\log 2\), the height and cost satisfy
+\begin{equation}\label{eq:criticalmass}
+\begin{aligned}
+ \frac{D}{L_D}h
+ &=\frac{b_jT(D)}{8\sqrt{\log 2}}(P_j/K)^{1/4},\\
+ Kh^s &\asymp_s D^{3-s}j^{s-2}T(D)^{s-4}b_j^{s-4}
+ \asymp_a \frac{1}{j\log j\,\log\log j}.
+\end{aligned}
+\end{equation}
+Indeed \(h\asymp j b_j T(D)/D\), so the second line follows
+by the cancellations in \eqref{eq:criticalcost} at \(q=1-a\)
+and \(b_j^{s-4}=1/\log\log j\).
+
+The original radius is \(r_j=h/16\to0\). Enlarge it to
+\(R_j=r_j^s\) without moving the centers. By
+\eqref{eq:criticalmass}, \(K R_j\to0\) but
+\(\sum_j K R_j=\infty\). Thus \(R_j\le\Delta_j/2\) eventually
+and the preceding phase argument with \(\xi_j=2K R_j/\pi\)
+gives a deterministic choice for which the enlarged limsup
+has full length in \(\angdom\). Use these very phases for the
+original grids. At stage \(j\) include also translates by
+\(n\pi\), \(|n|\le j\), \(n\in\mathbb Z\), for mass transference
+only. Each fixed translate is present eventually, so the enlarged
+limsup has full length in every ball of \(\R\). Stages are finite
+and \(r^{s-1}\) is monotone. As above,
+\cite[Theorem 2]{BeresnevichVelani} with \(f(r)=r^s\) gives
+\[
+ \mathcal H^s(J\cap\limsup_j U_D)=\mathcal H^s(J)=\infty .
+\]
+No nonzero translate of an original ball meets \(J\).
+
+For each interior \(t\) in this limsup, \eqref{eq:witness}
+on a fixed compact neighborhood gives, on every sufficiently
+late hit, some \(y\in\{D,2D\}\) with
+\[
+ |F_y(t)|/T(y)\gg_{a,t} b_j\longrightarrow\infty ,
+\]
+since \(T(2D)/T(D)\to2^a\). Thus \(\beta(t)\ge a\).
+As in the exact-level argument above, \(\{\beta>a\}\) is
+\(\mathcal H^s\)-null. This proves \eqref{eq:criticalsharp}.
+Finally \(G_x\ge |F_x|\) and \(T_{a,q}\le T\) eventually for
+every \(q\le1-a\). This proves sharpness in the window class
+only and gives no lower bound for an elliptic curve.
+\end{proof}
+
 \section*{AI Assistance Disclosure}
 omoriray directed the project and selected the research questions.
 Project records identify OpenAI's \texttt{gpt-6.3-astra} and
 Google Gemini (Gemini Neon via Antigravity) as assistants in
 research, drafting and coordination. OpenAI Codex prepared the
 standalone manuscript, revised the transport proof for version
-3.1.0 and synchronized the editions. The project reports internal
+3.1.0, drafted the critical measure argument for version 3.2.0
+and synchronized the editions. Independent review of the new
+argument is pending. The project reports earlier internal
 adversarial review and independent checks of the multiscale lower
 bound, maximal endpoint estimates and integer-trace constructions.
 These checks do not constitute peer review or formal verification.
@@ -2219,6 +2388,22 @@ J. Newton and J. A. Thorne,
 \href{https://doi.org/10.1007/s10240-021-00126-4}{Publ. Math. IHES
 \textbf{134} (2021), 117--152}.
 \href{https://arxiv.org/abs/2009.07180v2}{arXiv:2009.07180v2}.
+
+\bibitem{OpenAIDedekind}
+OpenAI, \emph{The extended Riemann hypothesis for Dedekind zeta functions},
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex\#L97-L100}{OpenAI Math Release preprint, 11 December 2026}.
+
+\bibitem{OpenAISymmetric}
+OpenAI, \emph{The Riemann hypothesis for elliptic curves over
+\(\Q\) and their symmetric powers},
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex\#L256-L299}{OpenAI Math Release preprint, 19 December 2026}.
+
+\bibitem{Pham}
+M. K. Pham, \emph{Explicit Sato--Tate discrepancy for all conductors,
+sub-\(x^{3/4}\) Lang--Trotter bounds, quadratic-logarithmic Linnik
+bounds, and first sign changes for non-CM elliptic curves over
+\(\Q\)}, \href{https://hexagonmath.org/pdf/2612.04869v2}{Hexagon
+2612.04869v2}, December 2026.
 
 \bibitem{Rahimi}
 A. M. Rahimi, \emph{Wasserstein rates of all orders for the
