@@ -3,14 +3,15 @@
 [Read the v3.2.0 preprint (PDF)](paper/paper.pdf)
 
 [![Preprint source](https://img.shields.io/badge/source-v3.2.0-blue)](paper/main.tex)
-[![Earlier DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25564669.svg)](https://doi.org/10.5281/zenodo.25564669)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25841875.svg)](https://doi.org/10.5281/zenodo.25841875)
 [![Submission template](https://img.shields.io/badge/submission-human%20byline-465e73)](paper/tlms-submission.tex)
 [![Verification](https://img.shields.io/badge/checks-Node%20%2B%20Tectonic-28765a)](.github/workflows/ci.yml)
 
 **Version 3.2.0, December 31, 2026** | Standalone preprint | OpenAI, Gemini and omoriray
 
-Independent AI review of the v3.2.0 additions passed. The DOI badge
-refers to the existing record. No new deposit is implied.
+Independent AI review of the v3.2.0 additions passed. The DOI identifies
+the [archived release](https://github.com/OmoriRay/Maximal-Sato-Tate-Wasserstein/releases/tag/v3.2.0).
+The PDFs on main correct two source links without changing the mathematical text.
 
 ## Critical Hausdorff measure
 
