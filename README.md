@@ -9,7 +9,7 @@
 
 **Version 3.2.0, December 31, 2026** | Standalone preprint | OpenAI, Gemini and omoriray
 
-Independent review of the v3.2.0 additions is pending. The DOI badge
+Independent AI review of the v3.2.0 additions passed. The DOI badge
 refers to the existing record. No new deposit is implied.
 
 ## Critical Hausdorff measure
@@ -111,23 +111,23 @@ The following links pin the written sources at OpenAI Math commit
 We checked the statements and their compatibility with H. Independent
 verification of the preprint proofs is outside this comparison.
 
-- The [December 19 definition and Theorem 1.3](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L256-L299)
+- The [December 19 definition and Theorem 1.3](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L275-L321)
   use $u=v-m/2$ for arithmetic variable $v$. For every integer $m\ge1$
   the asserted line $\Re v=(m+1)/2$ becomes $\Re u=1/2$.
   The source label is *st:1.2*. The CM pole exception does not apply.
   With the usual automorphic input this would supply H.
-- The [unitary normalization and non-CM argument](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L41719-L41739)
-  and [local root bounds](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L41749-L41752)
+- The [unitary normalization and non-CM argument](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L47263-L47285)
+  and [local root bounds](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L47299-L47301)
   use degree $m+1$, the inertia invariants in the monodromy kernel
   and the Artin conductor with the monodromy correction. The unramified
   shift preserves that conductor. Section 4 derives the uniform
   $\log N_m^{\rm cond}\ll_E m+1$ bound and checks the bad factors,
   paired real gamma shifts and even middle shift $m/2\bmod 2$.
-- [December 11, Theorem 1.1](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex#L97-L100)
+- [December 11, Theorem 1.1](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex#L104-L107)
   states the critical line for open-strip zeros of Dedekind zeta
   functions of all number fields. The December 19 argument describes
-  [its use for auxiliary fields](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L1324-L1330)
-  and [the lemma on Dedekind zeros](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L9361-L9377).
+  [its use for auxiliary fields](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L1438-L1441)
+  and [the lemma on Dedekind zeros](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L10226-L10243).
   The deduction from H counts the scalar term exactly and needs
   neither separate zeta RH nor character twists.
 
