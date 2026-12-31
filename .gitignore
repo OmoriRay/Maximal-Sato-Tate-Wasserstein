@@ -6,3 +6,4 @@
 *.fls
 *.fdb_latexmk
 paper/*.pdf
+!paper/paper.pdf
