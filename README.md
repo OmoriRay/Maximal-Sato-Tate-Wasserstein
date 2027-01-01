@@ -1,17 +1,74 @@
 # Maximal Sato-Tate Discrepancy in Large Boxes and Sharp Powers for Angular Wasserstein Distances
 
-[Read the v3.2.0 preprint (PDF)](paper/paper.pdf)
+[Read the v4.0.0 preprint (PDF)](paper/paper.pdf)
 
-[![Preprint source](https://img.shields.io/badge/source-v3.2.0-blue)](paper/main.tex)
+[![Preprint source](https://img.shields.io/badge/source-v4.0.0-blue)](paper/main.tex)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25841875.svg)](https://doi.org/10.5281/zenodo.25841875)
 [![Submission template](https://img.shields.io/badge/submission-human%20byline-465e73)](paper/tlms-submission.tex)
 [![Verification](https://img.shields.io/badge/checks-Node%20%2B%20Tectonic-28765a)](.github/workflows/ci.yml)
 
-**Version 3.2.0, December 31, 2026** | Standalone preprint | OpenAI, Gemini and omoriray
+**Version 4.0.0, January 1, 2027** | Standalone preprint | OpenAI, Gemini and omoriray
 
-Independent AI review of the v3.2.0 additions passed. The DOI identifies
-the [archived release](https://github.com/OmoriRay/Maximal-Sato-Tate-Wasserstein/releases/tag/v3.2.0).
-The PDFs on main correct two source links without changing the mathematical text.
+**Independent review of the v4.0.0 additions is pending.** The DOI identifies
+the [archived v3.2.0 release](https://github.com/OmoriRay/Maximal-Sato-Tate-Wasserstein/releases/tag/v3.2.0).
+Independent AI review of the v3.2.0 additions passed. This edition retains
+the corrected links on main.
+
+## Joint transport at sharp prime cutoffs
+
+**Theorem F is conditional.** Fix non-CM elliptic curves over a number
+field, with $k$ geometric isogeny classes. Omit the bad and ramified
+places and filter by a fixed nonempty conjugacy union in a finite
+Galois quotient carrying the isogeny signs. Give the retained places
+equal weights. The comparison law draws one independent Sato-Tate
+angle per class, then copies or reflects it using one uniform element
+of the filter. Repeated curves and quadratic twists need this common draw.
+
+For $X<Nv\le X+H$ with $H\le X$, or $Nv\le X$ with $H=X$, put
+$e=\sqrt X\log X/H=o(1)$ and $d=3k$. One coupling of the full angle
+vectors satisfies $\Pr(Z>Cr)\le Ce^2/r^d$ for every $r>0$ and
+$Z\le Ce^{1/d}$ almost surely. Consequently
+
+$$
+W_p\ll
+\begin{cases}
+ e^{2/d} & 1\le p<d,\\
+ e^{2/d}\log^{1/d}(2/e) & p=d,\\
+ e^{1/d+1/p} & d<p\le\infty.
+\end{cases}
+$$
+
+Constants allow the fixed data and the transport order. Section 3
+proves the positive-layer coupling and the correction of mixture
+weights through the shared midpoint. Section 4 supplies the arithmetic
+reduction. Only the scalar counts accumulate the extra logarithm from
+summing all layers. The correction costs $O((e\log(2/e))^{1/k})$,
+which fits inside $O(e^{2/d})$. A separated discrete label would
+obstruct that correction.
+
+The joint analytic hypothesis J includes the exact poles, full local
+factors, functional equations, order bound and critical line, including
+scalar and finite twists. The stated smooth estimates for the
+representatives also suffice directly. Hypothesis H alone does not
+supply those inputs. We give a conditional route from the written
+December 30 preprints at commit
+`a2bbc6fd79ca59f967fa6599169d1e688ca75185`.
+
+- [I, Theorem 24.1 and Propositions 24.2-3](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.pdf)
+  treats rational curves and describes invariants and twist inertia.
+- [VIII, Theorem 1.3, Corollary 16.4 and Theorem 18.1](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VIII/paper.pdf)
+  supplies the assumed reciprocity and functoriality statements.
+- [VII, Theorems 1.1-2 and Section 5.1](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VII/paper.pdf)
+  supplies the assumed analytic and local statements. We checked the
+  cited statements and conventions without verifying the preprint proofs.
+
+For context see [Chen, Section 13](https://hexagonmath.org/pdf/2612.04694v2#page=52),
+[Gao on finite twists](https://hexagonmath.org/2612.09498v1),
+[Shunia, Lemma 3.1 and Section 4](https://hexagonmath.org/pdf/2612.12203v1#page=5)
+and [Borda and Cuenin, Theorem 4](https://arxiv.org/pdf/2510.21380#page=5).
+We claim no priority for joint equidistribution or uniform smooth
+estimates and no sharpness for the joint rates. The argument gives
+no sub-$3/4$ interval exponent or improved supersingular bound.
 
 ## Critical Hausdorff measure
 
@@ -140,7 +197,7 @@ on balls enlarged from radius $h/16$ to $(h/16)^s$.
 ## Editions
 
 The [public preprint](paper/main.tex) records project credits. The
-[submission template](paper/tlms-submission.tex) changes only the PDF
+[submission template](paper/tlms-submission.tex) ([PDF](paper/tlms-submission.pdf)) changes only the PDF
 author metadata and the byline block. Both include the full proofs,
 bibliography and AI disclosure. The project recorded independent
 internal checks of the moving-peak and full-spectrum proofs. These
@@ -165,6 +222,13 @@ integer arithmetic to check exponent identities, grid geometry and phase
 lengths and tests that incorrect variants fail. It cannot certify the
 infinite limsup, mass transference or analytic hypotheses.
 
+The [joint certificate](scripts/joint-transport.mjs) also runs with
+`node scripts/joint-transport.mjs`. It checks finite character and
+monodromy decompositions, complex twists, dyadic tail sums, critical
+logs, quantile cells and decreasing radial weights. Thirteen mutations
+must fail for their specified reasons. These tests do not prove the
+continuous coupling or the arithmetic inputs.
+
 The checker validates ASCII sources, references, bibliography order,
 environments, release metadata and the exact two allowed header changes.
 To build both PDFs with Tectonic, start at the repository root.
@@ -177,5 +241,5 @@ tectonic --keep-logs tlms-submission.tex
 
 [CI](.github/workflows/ci.yml) runs the checks and both builds on pushes
 and pull requests. The tracked PDF is a copy of `paper/main.pdf` at `paper/paper.pdf`.
-The two compiler outputs and TeX intermediates stay local.
+The submission PDF is tracked separately. The main compiler output and TeX intermediates stay local.
 Static checks do not certify the mathematical results.

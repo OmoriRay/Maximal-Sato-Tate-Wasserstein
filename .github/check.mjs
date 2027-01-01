@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import '../scripts/critical-measure.mjs';
+import '../scripts/joint-transport.mjs';
 
 function read(file) {
   const raw = readFileSync(file, 'latin1');
@@ -51,15 +52,25 @@ function checkPaper(file, metadata) {
   }
   assert.deepEqual(stack, [], 'unclosed groups in ' + file);
   assert.deepEqual(matches(/\\begin\{theorem\}\[[^\]]+\]\\label\{([^}]+)\}/g),
-    ['thm:A', 'thm:B', 'thm:C', 'thm:D', 'thm:E']);
+    ['thm:A', 'thm:B', 'thm:C', 'thm:F', 'thm:D', 'thm:E']);
   for (const label of ['eq:artificial', 'eq:bias', 'eq:everypoint', 'eq:moving',
     'eq:spectrum', 'eq:sharpnorm', 'eq:sharpae', 'eq:threshold',
     'eq:criticalnull', 'eq:criticalcost', 'prop:critical', 'eq:criticalsharp',
-    'eq:criticalgrid', 'eq:criticalmass']) {
+    'eq:criticalgrid', 'eq:criticalmass', 'prop:flow', 'eq:productlayers',
+    'eq:productmodes', 'eq:producttail', 'eq:flux', 'eq:excess', 'lem:midpoint',
+    'eq:shared', 'eq:radial', 'eq:jointmean', 'eq:jointwp', 'eq:jointcond',
+    'eq:jointmode', 'eq:jointzeros', 'eq:jointlayer', 'eq:patterns']) {
     assert.ok(labels.includes(label), 'missing ' + label + ' in ' + file);
   }
   assert.ok(tex.includes('\\cite[Theorem 2]{BeresnevichVelani}'));
   assert.ok(tex.includes('https://doi.org/10.4007/annals.2006.164.971'));
+  for (const part of ['I', 'VII', 'VIII']) {
+    const url = 'https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/' + part + '/paper.pdf';
+    assert.ok(tex.includes(url) && readme.includes(url), 'missing pin ' + part);
+  }
+  for (const range of ['104-L107', '275-L321']) {
+    assert.ok(tex.includes('main.tex\\#L' + range) && readme.includes('main.tex#L' + range));
+  }
   const compact = tex.replaceAll(/\s/g, '');
   for (const formula of [
     'T_{a,q}(x)=x^a(\\logx)^{2-3a}(\\log\\logx)^q',
@@ -67,14 +78,19 @@ function checkPaper(file, metadata) {
     'b_j=(\\log\\logj)^{1/(4-s)}',
     'P_j=\\frac{D^3}{j^2T(D)^4b_j^4}',
     'B(z_k+3h/16,h/16)', 'R_j=r_j^s', '\\xi_j=2KR_j/\\pi',
+    '\\PP(Z>Cr)\\leCe^2r^{-d}', 'Z\\leCr_1', 'er^{1-d/2}',
+    'F(s)=(F(r)-a)_+/(1-a)', '\\int_s^rg(v)\\ddv\\lea(1-F(s))',
+    '\\dim\\operatorname{Hom}_\\Gamma(\\epsilon,\\tau)', '\\logQ\\leDB',
+    'e^{2/d}\\log^{1/d}(2/e)', 'e^{1/d+1/p}', 'Pe=\\sqrtX',
+    '\\setcounter{theorem}{5}', '\\setcounter{theorem}{3}',
   ]) assert.ok(compact.includes(formula), file + ' missing ' + formula);
   assert.ok(tex.includes('pdftitle={' + metadata.title + '}'));
-  assert.ok(tex.includes('\\date{December 31, 2026 (v' + metadata.version + ')}'));
+  assert.ok(tex.includes('\\date{January 1, 2027 (v' + metadata.version + ')}'));
   const summary = tex.match(/\\maketitle.*?Dependencies(.*?)\\tableofcontents/s);
   assert.ok(summary, 'missing dependency summary in ' + file);
   assert.deepEqual(summary[1].match(/Theorem [A-Z] \((?:un)?conditional\)/g), [
     'Theorem A (unconditional)', 'Theorem B (unconditional)',
-    'Theorem C (conditional)', 'Theorem D (unconditional)',
+    'Theorem C (conditional)', 'Theorem F (conditional)', 'Theorem D (unconditional)',
     'Theorem E (unconditional)',
   ]);
   assert.doesNotMatch(tex, /\\(?:input|include|bibliography)\s*\{/);
@@ -86,13 +102,14 @@ checkTree('.');
 for (const file of ['.github/workflows/ci.yml', '.gitignore']) read(file);
 const metadata = JSON.parse(read('.zenodo.json'));
 assert.match(metadata.version, /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/);
-assert.equal(metadata.version, '3.2.0');
-assert.equal(metadata.publication_date, '2026-12-31');
+assert.equal(metadata.version, '4.0.0');
+assert.equal(metadata.publication_date, '2027-01-01');
 assert.deepEqual(metadata.creators.map(author => author.name), ['OpenAI', 'Gemini', 'omoriray']);
 const readme = read('README.md');
 assert.ok(readme.startsWith('# ' + metadata.title + '\n'));
 assert.ok(readme.includes('source-v' + metadata.version + '-'));
-assert.ok(readme.includes('Version ' + metadata.version + ', December 31, 2026'));
+assert.ok(readme.includes('Version ' + metadata.version + ', January 1, 2027'));
+assert.ok(readme.includes('Independent review of the v4.0.0 additions is pending.'));
 assert.ok(readme.includes('Independent AI review of the v3.2.0 additions passed.'));
 const main = checkPaper('paper/main.tex', metadata);
 const submission = checkPaper('paper/tlms-submission.tex', metadata);
@@ -108,4 +125,4 @@ assert.ok(main.includes(byline + '\n\\date{'));
 assert.ok(main.indexOf(pdf) < main.indexOf(byline) && main.indexOf(byline) < main.indexOf('\\begin{document}'));
 const expected = main.replace(pdf, 'pdfauthor={[Human Author(s)]}').replace(byline, placeholder);
 assert.ok(expected === submission, 'editions differ outside the two prescribed author blocks');
-console.log('PASS v' + metadata.version + ' (ASCII, Theorems A-E, references, bibliography, environments, metadata, two header hunks)');
+console.log('PASS v' + metadata.version + ' (ASCII, Theorems A-F, references, bibliography, environments, metadata, two header hunks)');

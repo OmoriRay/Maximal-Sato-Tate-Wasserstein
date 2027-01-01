@@ -36,7 +36,7 @@ and Sharp Powers for Angular Wasserstein Distances}
 \author{OpenAI}
 \author{Gemini}
 \author{omoriray}
-\date{December 31, 2026 (v3.2.0)}
+\date{January 1, 2027 (v4.0.0)}
 \subjclass[2020]{Primary 11G05; Secondary 11M41, 11F72, 60B10}
 \keywords{Sato--Tate law, elliptic curves, maximal discrepancy, large sieve,
 Wasserstein distances, symmetric powers, Hausdorff dimension, Hausdorff measure}
@@ -65,6 +65,10 @@ sharp logarithms for the maximal \(L^2\) and almost-everywhere
 bounds. At each interior exponent we determine the critical
 logarithmic threshold for Hausdorff measure in the window class.
 The null bound holds for the curve under the same hypothesis.
+Under separate joint analytic assumptions we treat filtered
+prime intervals over number fields. For \(k\) geometric isogeny
+classes a single coupling controls all angular transport orders,
+with a logarithmic transition at \(3k\).
 \end{abstract}
 \maketitle
 
@@ -73,11 +77,16 @@ Theorem A (unconditional) uses the finite field trace
 formula and two large sieves. Theorem B (unconditional) assumes
 only the stated character bounds. Theorem C (conditional) uses
 Hypothesis \(\HH\) for all positive symmetric powers, counting
-good primes exactly. Theorem D (unconditional) and
+good primes exactly. Theorem F (conditional) uses the joint
+hypothesis \(\mathcal J\) or the smooth estimates in
+Section~\ref{sec:joint} and its sequel. Its transport tools in
+Section~\ref{sec:product} are unconditional.
+Theorem D (unconditional) and
 Theorem E (unconditional) construct integer traces satisfying
 the window estimates. Proposition~\ref{prop:critical}
 (unconditional) concerns the same class of integer traces.
 
+\newpage
 \tableofcontents
 
 \section{Introduction and notation}\label{sec:notation}
@@ -119,6 +128,15 @@ construction forces the factor \(\log^{1/3}(1/\eta)\) at order
 three in both metrics. The same equal-weight samples give both
 lower bounds. Sharpness for this class gives no corresponding
 lower bound for the Kloosterman samples themselves.
+
+For several curves the transport problem has two parts. Within
+a fixed pattern of isogeny signs, Theorem~\ref{thm:F} uses the
+dimension \(3k\) of the product group to control displacement
+at every scale. Across patterns the empirical proportions differ
+from the predicted ones. All the angle images meet at the midpoint,
+where a ball of radius \(r\) has mass of order \(r^k\) on each
+image. We use this intersection to correct the proportions while
+retaining the transport bounds, including at infinite order.
 
 \subsection*{Angles, counts and distances}
 For a prime \(q\) of good reduction of \(E/\Q\), define
@@ -178,6 +196,7 @@ continuity on the compact square. Letting \(p\to\infty\) gives
 the essential supremum formula by comparison with every coupling.
 We never need to prescribe quantiles at \(0,1\).
 
+\newpage
 \subsection*{Notation table}
 \begin{center}
 \small
@@ -541,7 +560,7 @@ nonnegative auxiliary squares to valid pairs, keeping denominator
 Both correction terms are absorbed in \eqref{eq:box}.
 \end{proof}
 
-\section{Sharp powers for angular transport}\label{sec:transport}
+\section{Angular transport for one law and products}\label{sec:transport}
 Near either end, \(\sin^2\theta\dd\theta\) gives mass of order
 \(r^3\) to an interval of length \(r\) abutting the endpoint.
 This sets the largest displacement compatible with the cubic
@@ -921,7 +940,215 @@ At \(\eta=(\log x)/\sqrt x\) and count scale \(x/\log x\) this
 shift costs order \(x^{3/4}/\sqrt{\log x}\) in a sharp interval.
 This tests the information in the moment inequalities alone.
 
-\section{One curve under symmetric power GRH}\label{sec:fixed}
+\subsection{A single coupling for products}\label{sec:product}
+For \(k\ge1\) put \(d=3k\), \(G=\SU(2)^k\) with its product of
+unit round metrics on the three-spheres, and use normalized Haar
+measure \(dg\). The coordinate angles are distances to the identity
+in each factor. Their map is 1-Lipschitz for Euclidean angle distance
+and sends Haar measure to \(\mu^k\) by spherical coordinates. Lift
+angle measures by taking uniform conjugacy classes independently
+given the angles, including the singleton classes at the ends.
+For a multi-index \(n\in\mathbb Z_{\ge0}^k\) write
+\[
+ X_n=\prod_i\chi_{n_i},\qquad
+ D_n=\prod_i(n_i+1),\qquad N_n=\sum_i n_i .
+\]
+Borda and Cuenin \cite[Theorem 4]{BordaCuenin} give finite-order
+Fourier smoothing inequalities on compact connected Lie groups.
+Here the issue is to control the distribution of displacement for
+one coupling, even when only positive pieces of a sharp cutoff have
+good Fourier estimates.
+
+\begin{proposition}[Transport from positive layers]\label{prop:flow}
+Let \(0<e<1/2\), \(r_0=e^{2/d}\), \(r_1=e^{1/d}\) and
+\(J_*=\lceil(4/3)\log_2(1/r_0)\rceil\).
+Suppose a probability \(\lambda\) on \(\angdom^k\) admits positive
+measures satisfying, for \(0\le j\le J_*\),
+\begin{equation}\label{eq:productlayers}
+ 0\le\lambda-\sum_{i<j}\sigma_i\le\tau_j,\qquad
+ \tau_j(1)\le A2^{-j}.
+\end{equation}
+For each layer and majorant \(\xi\) used, assume for \(n\ne0\)
+\begin{equation}\label{eq:productmodes}
+ |\xi(X_n)|\le A e D_n
+ \left(1+\frac{\log(2+N_n)}{\log(2/e)}\right).
+\end{equation}
+There is one coupling to \(\mu^k\) whose distance \(Z\) satisfies
+\begin{equation}\label{eq:producttail}
+ \PP(Z>Cr)\le C e^2 r^{-d}\quad(r>0),\qquad Z\le C r_1
+ \quad\text{almost surely},
+\end{equation}
+with \(C\) depending only on \(k,A\). In particular this applies
+under \eqref{eq:productmodes} for \(\lambda\) itself by using just
+\(\sigma_0=\tau_0=\lambda\) and zeros thereafter, increasing \(A\)
+if necessary.
+\end{proposition}
+
+\begin{proof}
+Work with the central lifts. Choose an even smooth probability
+density supported inside the unit ball of the Lie algebra and let
+\(Y\) have this law. Starting from \(g\) of law \(\lambda\), independently
+multiply on the right by \(\exp(tY)\), \(0<t\le1\). Denote the density
+by \(f_t\) and the flux by \(J_t\), in a left invariant orthonormal
+frame. They are convolutions with the density kernel \(K_t\) of
+\(\exp(tY)\) and the vector kernel \(V_t\) obtained by weighting it
+by \(Y\), the velocity in that frame. Thus
+\[
+ \partial_t f_t+\operatorname{div}J_t=0,\quad |J_t|\le f_t,\quad
+ \int K_t\dd g=1,\quad\int V_t\dd g=0.
+\]
+The equation follows by differentiating against smooth functions.
+This random smoothing specifies the marginals. We will couple them
+by their mean velocity.
+
+For \(r_0\le r\le t\le1\) take \(j=\lceil(4/3)\log_2(t/r)\rceil\).
+We claim that there is a nonnegative \(R=R_{t,r}\) with
+\begin{equation}\label{eq:flux}
+ \begin{aligned}
+ |f_t-1|+|J_t|&\ll (r/t)^{4/3}+R,\\
+ \|R\|_{L^q(dg)}&\ll e(1+j)t^{-d(1-1/q)},\qquad q=2,\infty .
+ \end{aligned}
+\end{equation}
+Indeed each kernel component \(P_t\) satisfies
+\(\|\Delta^b P_t\|_1\ll_b t^{-2b}\) for integers \(b\ge0\), by
+rescaling in the exponential chart (the Jacobian is smooth and
+positive there). In representation \(n\) the positive
+Laplacian eigenvalue is \(\sum_i n_i(n_i+2)\), by the spherical
+harmonics on each three-sphere. Hence integration by parts bounds
+the operator norm of the Fourier matrix by
+\(O_b((1+tN_n)^{-2b})\). No centrality of the vector kernel
+is needed. The Fourier matrix of a lifted \(\xi\) is scalar with
+entry \(\xi(X_n)/D_n\) by Schur's lemma. For
+\(t\ge r_0\) the parenthesis in \eqref{eq:productmodes} is
+\(O_k(1+tN_n)\). Since
+\(\sum_{N_n\le U}D_n^2\ll_k(1+U)^d\), Peter--Weyl
+inversion and Plancherel give
+\[
+ \left\|\xi*P_t-\xi(1)\int P_t\dd g\right\|_q
+ \ll e t^{-d(1-1/q)},\qquad q=2,\infty .
+\]
+Indeed the trace in inversion costs at most \(D_n\) times
+the operator norm, and the squared Hilbert--Schmidt norm costs
+at most \(D_n\) times its square. With the additional \(D_n\)
+in both Fourier formulas, the sums over dyadic frequency ranges
+converge for \(2b>d+2\).
+Use these centered errors for the retained layers. For the
+remainder, both its density and the norm of its flux are bounded
+by \(\tau_j*K_t\), and its mass is at most \(\tau_j(1)\).
+Taking \(R\) to be the sum of the absolute centered errors,
+including the density error for \(\tau_j\) with multiplicity two,
+proves \eqref{eq:flux} since \(2^{-j}\le(r/t)^{4/3}\).
+
+Fix \(0<\epsilon<1/2\). Start with
+\((1-\epsilon)\lambda+\epsilon\,dg\), smooth to time \(r_0\)
+by the above random move of length at most \(r_0\), and then
+follow the smooth time-dependent field
+\[
+ b_t=(1-\epsilon)J_t/F_t,\qquad F_t=(1-\epsilon)f_t+\epsilon
+ \quad (r_0\le t\le1).
+\]
+The continuity equation and the change of variables along this
+flow on the compact group give marginal \(F_t\,dg\). In particular
+\(|b_t|\le1\). The construction does not depend on \(r\).
+Writing \(a=(r/t)^{4/3}\), we have for a fixed sufficiently large \(C\)
+\begin{equation}\label{eq:excess}
+ \|(|b_t|-Ca)_+\|_{L^2(F_t\,dg)}\ll\|R\|_2,\qquad
+ \|b_t\|_\infty\ll a+\|R\|_\infty .
+\end{equation}
+On \(F_t\ge1/2\) the excess is bounded by a constant times
+\(R/F_t\). On \(F_t<1/2\), \eqref{eq:flux} forces either \(Ca\ge1\)
+or \(R\gg1\), so both assertions follow there as well.
+
+At time one, \eqref{eq:flux} with \(r=r_0\) gives
+\(\|F_1-1\|_\infty\ll r_0^{4/3}+e\log(2/e)\ll r_0\).
+We can assume \(e\) small depending on \(k,A\), by bounded diameter.
+To finish at Haar with displacement \(O(r_0)\), put \(u=F_1-1\).
+For Haar \(h\) choose a measurable shortest logarithm \(Y_h\)
+of bounded length (use the principal choice off the cut locus).
+The smooth field in the same frame
+\[
+ V(g)=\int_G\int_0^1 u(g\exp(-sY_h))Y_h\dd s\dd h
+\]
+has norm \(O(r_0)\) and divergence \(u\), by differentiating in
+direction \(Y_h\) and integrating in \(s\), since \(\int u=0\).
+Flow for \(0\le s\le1\) with velocity \(V/(1+(1-s)u)\).
+The denominator stays above \(1/2\) and is the interpolated density
+by the continuity equation.
+
+For each \(r_0\le r\le1\), the travel up to \(r\), the final move
+and the integrated allowance \(C\int_r^1(r/t)^{4/3}\dd t\) together
+cost \(O(r)\). By Minkowski and \eqref{eq:excess} the remaining
+length has path-space \(L^2\) norm at most
+\[
+ C e\int_r^1(1+\log(t/r))t^{-d/2}\dd t
+ \ll e r^{1-d/2}
+\]
+since \(d>2\). Chebyshev gives the tail. Using \(r=r_1\) in the
+supremum estimate bounds the whole length by
+\(O(r_1+e r_1^{1-d})=O(r_1)\). The other radii follow trivially,
+enlarging \(C\). Take any weak subsequential limit of these endpoint
+couplings as \(\epsilon\downarrow0\) on the compact square \(G^2\).
+The marginals converge and the upper probability bounds pass to
+the limit for every open strict-distance event by Portmanteau.
+Projection to angles proves \eqref{eq:producttail}.
+\end{proof}
+
+\begin{lemma}[Changing mixture weights]\label{lem:midpoint}
+Let \(T_b\) be finitely many maps copying each of \(k\) angles
+into specified coordinates, with possible reflections
+\(t\mapsto\pi-t\). Write \(\rho_b=(T_b)_*\mu^k\).
+For two probability vectors \(p_b,q_b\) bounded below by \(c>0\),
+put \(\delta=\max_b|p_b-q_b|\). Then
+\begin{equation}\label{eq:shared}
+ W_\infty\left(\sum_b p_b\rho_b,\sum_b q_b\rho_b\right)
+ \ll_{c,T} \delta^{1/k}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+All maps send the midpoint to the same point \(o\). We first couple
+\(\mu^k\) to a mixture retaining fraction \(1-a\) of \(\mu^k\)
+and placing fraction \(a\) at its midpoint, with displacement
+\(O_k(a^{1/k})\), \(0<a<1\). Use polar coordinates about this point
+in the angle cube. For a unit direction \(\omega\) the radius
+runs to \(L=\pi/(2\|\omega\|_\infty)\). Keep the original direction
+distribution, with density proportional to the radial integral
+relative to surface measure (counting the two directions for \(k=1\)).
+The conditional radial density and distribution are
+\[
+ g(s)=c_\omega s^{k-1}\prod_i\cos^2(s\omega_i),\quad
+ F(s)=\int_0^s g(v)\dd v,\qquad 0\le s\le L.
+\]
+Here \(c_\omega\asymp_k1\) by bounded diameter and integration to
+\(1/2\). Send \(r\) to \(s\) with
+\(F(s)=(F(r)-a)_+/(1-a)\). This gives the required atom and
+continuous part on each ray. In both cases
+\begin{equation}\label{eq:radial}
+ \int_s^r g(v)\dd v\le a(1-F(s)).
+\end{equation}
+Up to \(1/2\) the density is comparable to \(v^{k-1}\), so the
+length of the portion of \([s,r]\) there is \(O_k(a^{1/k})\).
+On \([1/2,L]\) the cosine product is nonincreasing. For \(s\ge1/2\)
+and \(s<r\), comparison of the averages of that product on
+\([s,r]\) and \([s,L]\), with \(v^{k-1}\asymp_k1\), gives
+\[
+ \frac{F(r)-F(s)}{1-F(s)}\gg_k\frac{r-s}{L-s}.
+\]
+Thus \(r-s\ll_k a\) even at the singular end of the inverse
+distribution. If \(s<1/2<r\), apply this comparison starting at
+\(1/2\), where the remaining mass is uniformly bounded below
+by integrating to \(3/4\). This handles all rays.
+
+On a surplus component use \(a=(p_b-q_b)/p_b\) and push this
+coupling through \(T_b\), which has bounded Lipschitz constant.
+On a deficit component apply the same construction from the
+target side, interchanging the weights. Both sides now give
+\(\sum_b\min(p_b,q_b)\rho_b\) plus the same missing mass at \(o\).
+Gluing through this common law proves \eqref{eq:shared}. A separated
+discrete label would prevent this identification. Unequal label
+weights then force positive mass to travel at least the label gap.
+\end{proof}
+
+\section{One curve under GRH and conditional joint transport}\label{sec:fixed}
 Fix a non-CM elliptic curve \(E/\Q\) of arbitrary conductor.
 Write \(L=\log x\), \(L_X=\log X\).
 An endpoint error of height \(T\) persists on one side for
@@ -1576,6 +1803,320 @@ of order \(x^{3/4}\) for fixed \(E\) under the inputs specified
 there, centering with \(\pi(x)\). Its difference from \(N_E(x)\)
 is \(O_E(1)\). Our critical measure estimate concerns recurring
 endpoint errors below the uniform exponent.
+
+\subsection{Joint angles over number fields}\label{sec:joint}
+We now change the arithmetic setting. Let \(E_i/K\) be a nonempty
+finite list of non-CM elliptic curves over a number field. Choose
+one member \(E_C\) per geometric isogeny class \(C\), and let \(k\)
+be the number of classes. The Galois action on the rank-one group
+\(\operatorname{Hom}_{\bar K}(E_C,E_i)\), \(i\in C\), gives a sign
+\(\epsilon_i\), trivial for the representative. Fix a finite Galois
+quotient \(\Gamma\) carrying these signs. Omit a fixed finite set
+\(S\) containing the bad places and all ramification of the quotient.
+Write \(q_v=Nv\), \(\gamma_v\) for arithmetic Frobenius in \(\Gamma\)
+up to conjugacy, and define angles by
+\(q_v+1-\#E_i(\FF_{q_v})=2\sqrt{q_v}\cos\theta_{iv}\).
+A geometric isogeny identifies the rational Tate modules up to
+\(\epsilon_i\), so each observed angle is its representative angle
+or its reflection according to this sign.
+
+For a finite-dimensional complex representation \(\tau\) of
+\(\Gamma\) and \(n_i\ge0\)
+integral, put \(M=\sum_i n_i\), \(D=(\dim\tau)\prod_i(n_i+1)\),
+\(l=[K:\Q]\) and
+\begin{equation}\label{eq:jointmean}
+ \begin{aligned}
+ a_v&=\Tr\tau(\gamma_v)\prod_i\chi_{n_i}(\theta_{iv}),\qquad
+ \epsilon=\prod_i\epsilon_i^{n_i},\\
+ m&=\dim\operatorname{Hom}_\Gamma(\epsilon,\tau)
+       \prod_C\int_0^\pi\prod_{i\in C}\chi_{n_i}(t)\dd\mu(t).
+ \end{aligned}
+\end{equation}
+Thus \(m=1\) for degrees \((1,1)\) on \((E,E)\) with trivial
+twist, and on \((E,E^\chi)\) twisted by the quadratic character
+\(\chi\). Independent centering would miss both terms.
+
+\smallskip
+\noindent\textit{Joint analytic hypothesis \(\mathcal J\).}
+For these tensors, including degree zero and all irreducible finite
+twists, assume the standard completed unitary \(L\)-functions with
+the local data described below and good traces \(a_v\). Assume the
+functional equation with the conjugate dual
+\(\Lambda(s)=\zeta\overline{\Lambda(1-\bar s)}\), \(|\zeta|=1\),
+and that \([s(s-1)]^m\Lambda(s)\) is entire of order at most one
+with all zeros on \(\Re s=1/2\). This includes the exact pole orders.
+Direct sums use products. We explain separately how the written
+December results would supply this hypothesis. It goes beyond
+\(\HH\), even in its treatment of the scalar terms.
+
+% Keep the lettering of the original Theorems D and E.
+\setcounter{theorem}{5}
+\begin{theorem}[Transport at sharp prime cutoffs]\label{thm:F}
+Assume \(\mathcal J\). Filter by any fixed nonempty union \(U\)
+of conjugacy classes in \(\Gamma\). Use either \(X<q_v\le X+H\),
+\(1\le H\le X\), or all \(q_v\le X\) with \(H=X\). Put
+\[
+ e=\frac{\sqrt X\log X}{H}=o(1),\qquad d=3k .
+\]
+Give equal weights to the retained places outside \(S\) with
+\(\gamma_v\in U\), forming the empirical law \(\nu\) of the full
+angle vector. The count is positive for large \(X\). For the target
+\(\rho\), draw independently a uniform element of \(U\) and a
+vector of law \(\mu^k\). Copy the angle of each class
+to its members, reflecting exactly for negative signs of that
+element. For Euclidean distance there is a coupling satisfying
+\eqref{eq:producttail} with \(r_1=e^{1/d}\), and
+\begin{equation}\label{eq:jointwp}
+ W_p(\nu,\rho)\ll_{\mathrm{data},p}
+ \begin{cases}
+ e^{2/d},&1\le p<d,\\
+ e^{2/d}\log^{1/d}(2/e),&p=d,\\
+ e^{1/d+1/p},&d<p\le\infty .
+ \end{cases}
+\end{equation}
+Here \(1/\infty=0\) and the fixed data include the filter.
+Alternatively assume \eqref{eq:jointmode} for the representatives
+and finite twists, including the scalar case, uniformly in degrees
+and widths with constants depending on the fixed data.
+\end{theorem}
+\setcounter{theorem}{3}
+
+Chen \cite[Section 13]{Chen} treats simultaneous Frobenius
+conditions and angle boxes over \(\Q\), including pairs. Gao
+\cite{Gao} studies uniform finite twists and disjoint intervals.
+Shunia \cite[Sections 2--4, especially Lemma 3.1]{Shunia} already
+gives conditional uniform smooth joint estimates, positive layers
+and short-interval box bounds. Our contribution is a common coupling
+at sharp cutoffs. We claim no new equidistribution principle,
+optimality of \eqref{eq:jointwp} for primes or general products,
+or improvement of the uniform \(3/4\) discrepancy exponent or
+supersingular prime bounds.
+
+\subsection{Local data and the conditional arithmetic input}
+For curves defined over \(\Q\), Part I
+\cite[Theorem 24.1 and Proposition 24.2]{OpenAIArithmetic}
+gives the incomplete divisor in \(\Re s>0\) and its invariant
+multiplicity over number fields. Proposition 24.3 there concerns
+inertia on the twist when the elliptic markings retain the prime.
+We need full local factors and uniform estimates. For general \(K\)
+we give the following implication conditional on the written
+statements of \cite[Theorem 1.3, Corollary 16.4 and Theorem 18.1]{OpenAILanglands}
+and \cite[Theorems 1.1--1.2 and Section 5.1]{OpenAIGrand}.
+We do not verify the proofs of those preprints.
+
+Take the rational \(\ell\)-adic Tate modules \(V_i\) (arithmetic
+weight one), fixing an identification of algebraically closed
+coefficient fields. With the geometric reciprocity convention of
+Theorem 18.1, take the dual of the transfer of
+\[
+ W=\tau\otimes\bigotimes_i\Sym^{n_i} V_i
+\]
+and center it, thus using \(\tau^\vee\) on the geometric side as
+in Corollary 16.4. Indeed geometric Frobenius inverts arithmetic
+Frobenius, and duality inverts its eigenvalues again. Before
+centering the good eigenvalues are those of arithmetic Frobenius
+on \(W\). Centering the dual by \(|\det|^{M/2}\) multiplies them
+by \(q_v^{-M/2}\), equivalently evaluating the arithmetic Euler
+product at \(s+M/2\). These modules are geometric (Tate modules of
+elliptic curves and finite image modules are de Rham above \(\ell\)
+and unramified almost everywhere). Tensor compatibility and local
+compatibility, including at \(\ell\), are part of the cited inputs.
+
+Here is the constituent calculation. For the representatives the
+Zariski closure, even on the kernel of the finite quotient, is
+the product of general linear groups with common determinant.
+Indeed the open image theorem
+\cite[Theorem 1.1]{LombardoProducts}, or Serre's open image theorem
+for \(k=1\) (see \cite{LombardoBounds}), gives openness, preserved
+under finite index. The common determinant group is connected,
+being a product of \(\mathrm{SL}_2^k\) and a common scalar torus
+up to finite kernel, and open \(\ell\)-adic subsets are Zariski
+dense. Thus the closure with the quotient is its product with
+\(\Gamma\), by translating to each coset. In particular \(W\)
+is semisimple, with each constituent of scalar degree \(M\).
+The derived group is \(\mathrm{SL}_2^k\), which has no nontrivial
+characters. The multiplicity of its invariants in the elliptic
+tensor is the product of integrals in \eqref{eq:jointmean}, by
+restriction to the compact forms and character orthogonality
+(equivalently Clebsch--Gordan). If nonzero, \(M\) is even and
+this space carries the common determinant to power \(M/2\) and
+the sign \(\epsilon\) from the isogenies. The determinant is the
+cyclotomic character. Consequently after duality and centering
+only the finite module \((\epsilon\otimes\tau)^\vee\) remains on
+each copy. All rank-one constituents occur here, so a unitary
+norm power must be trivial (a nonzero imaginary power has infinite
+image on the positive idelic norms). The cuspidal correspondence
+and the pole criterion of VII therefore give precisely \(m\)
+trivial lines and no shifted poles. The pure scalar degree gives
+weight \(M\) before duality, also seen from the absolute values
+at good places. The resulting unitary list has the functional
+equation, order bound and zero line of \(\mathcal J\) by VII.
+
+Explicitly the local data in \(\mathcal J\) use the full centered
+Weil--Deligne tensor, with the sum of induced monodromies \(N\).
+Take \((\ker N)^{I_v}\) only after forming this tensor. For instance
+two length-two blocks give lengths three and one, hence two kernel
+lines before inertia. By VII (5.2), a block of length \(j+1\)
+has reciprocal roots of modulus \(q_v^{-j/2}\) on the surviving
+kernel, since the multiplicity space is unitary. Thus every local
+power sum is bounded by \(D\) in absolute value. Let \(b_v\) be
+the largest positive upper break of the input Weil inertia
+actions, including the twist, or zero if none. For the conductor
+\(Q\) including the discriminant, VII (5.3) gives
+\begin{equation}\label{eq:jointcond}
+ \log Q\le DB,\qquad
+ B=\log|\Delta_K|+\sum_{v\in S}(1+b_v)\log q_v .
+\end{equation}
+Indeed the first codimension is \(D-\dim(\ker N)^{I_v}\) and
+the Swan integral on the full space vanishes above \(b_v\) and
+has integrand at most \(D\). Unramified centering changes neither.
+At infinity the two Tate labels are \(0,1\) and finite labels
+are zero. Thus before centering the sums lie between \(0\) and
+\(M\). At complex places each label \(a\) contributes a complex
+shift \(|a-M/2|\), and at real places each unequal conjugate pair
+gives one such shift. Equal pairs at a real place split into
+one-dimensional signs with real shifts \(0\) or \(1\).
+Splitting complex gamma factors as above gives \(lD\) real shifts
+in \([0,1+M/2]\), with arbitrary repetitions.
+
+\subsection{Uniform smooth sums with complex coefficients}
+\begin{lemma}\label{lem:jointmode}
+Under \(\mathcal J\), for the weights of Lemma~\ref{lem:mode}
+with width \(h\) in place of \(H\), \(1\le h\le X\),
+\begin{equation}\label{eq:jointmode}
+ \left|\sum_{v\notin S}a_v\omega(q_v)
+      -m\int_1^\infty\frac{\omega(u)}{\log u}\dd u\right|
+ \ll_\omega \frac{D\sqrt X}{\log X}
+       \bigl[B+l\log(3+M+X/h)\bigr].
+\end{equation}
+Only the support and derivative bounds enter the implied constant.
+\end{lemma}
+\begin{proof}
+Put \(P(s)=[s(s-1)]^m\Lambda(s)\),
+\(A(t)=B+l\log(3+M+|t|)\). The real part of \(P'/P\) at
+\(2+it\) is the sum of the kernels in \eqref{eq:zeros} with
+\(a=3/2\). Indeed in the genus-one product subtract the value
+at a regular point on the critical line, where the real part
+vanishes by symmetry and every individual zero term is purely
+imaginary. This needs no pairing of opposite ordinates.
+The Euler derivative there costs \(O(lD)\) by summing over
+rational primes with the sum of residue degrees at most \(l\).
+The polynomial costs \(O(m)\), \(m\le D\), and Stirling and
+\eqref{eq:jointcond} bound the rest by \(O(DA(t))\). Hence
+\begin{equation}\label{eq:jointzeros}
+ \#\{\gamma:|\gamma-t|\le1\}\ll DA(t).
+\end{equation}
+On \(\Re s=1/4\) we also have \(|L'/L(s)|\ll DA(\Im s)\).
+Subtract \(P'/P(2+it)\) at the same height. The differences
+of the zero fractions are \(O((1+|t-\gamma|)^{-2})\), summable
+using \eqref{eq:jointzeros} and \(A(t+u)\le A(t)+l\log(1+|u|)\).
+Undo the completion using Stirling on this right half-plane.
+
+Let \(z=h/X\) and
+\(W(s)=\int_1^\infty\omega(u)u^{s-1}\dd u/\log u\).
+On \(1/4\le\sigma\le2\), integration by parts in \(\log u\)
+gives \(|W(\sigma+it)|\ll_b X^\sigma z(1+z|t|)^{-b}/\log X\).
+Integrate \(-W L'/L\) on the line two with measure
+\(ds/(2\pi i)\) and shift to \(1/4\). For each fixed tensor
+choose heights tending to both infinities in successive unit
+intervals at distance \(\gg1/(DA(t))\) from the ordinates,
+using \eqref{eq:jointzeros} on enlarged intervals (take \(D>0\)).
+The same subtraction gives \(O((DA(t))^2)\) on these horizontal
+segments, so the horizontal integrals vanish. Mellin inversion
+therefore gives, with \(b_v(j)\) the local power sums,
+\[
+ \sum_v\sum_{j\ge1} b_v(j)\omega(q_v^j)/j
+ =m W(1)-\sum_\gamma W(1/2+i\gamma)
+    +O_\omega\left(\frac{D X^{1/4}}{\log X}A(1/z)\right).
+\]
+The error follows by integration, and the zero sum is
+\(O_\omega(D\sqrt X A(1/z)/\log X)\), since
+\(z\sum_{n\ge0}(1+zn)^{-3}A(n)\ll A(1/z)\) as in
+Lemma~\ref{lem:mode}. In particular there is no real-part
+projection on the twist. For \(j\ge2\) use
+\(\#\{v:q_v\le Y\}\le l\pi(Y)\) and the square and higher
+power estimate of that lemma, costing \(O(lD\sqrt X/\log X)\).
+Removing first powers in \(S\) costs \(O(D|S|)\ll DB\).
+This proves \eqref{eq:jointmode}.
+\end{proof}
+
+\subsection{From a sharp cutoff to the product coupling}
+\begin{proof}[Proof of Theorem~\ref{thm:F}]
+Partition \(U\) into nonempty sign patterns \(U_b\), and write
+\(c_b=|U_b|/|\Gamma|\). Expand each indicator in irreducible
+characters, with fixed coefficients. For the representatives alone
+\eqref{eq:jointmean} gives zero main term for every nonconstant
+product character, and for the scalar test the expansion gives
+\(c_b\). Write \(L=\log X\), \(P=H/L\), \(J=\lceil\log_2(1/e)\rceil\).
+In a short interval use one block of length \(H\) starting at \(X\).
+For a prefix use the blocks \((Y,2Y]\), \(Y=X/2,X/4,\ldots\)
+down to the last \(Y\ge\sqrt X\). The remaining small norms
+contribute \(O_l(\sqrt X)\) places.
+
+On each block of length \(H'\) starting at \(Y\), use the positive
+partition and majorants preceding \eqref{eq:layer}, with distances
+measured from the two actual endpoints and widths \(2^{-j}H'\).
+For the majorants multiply the sum of the endpoint bumps by a smooth
+cutoff equal to one on the block and supported in \([Y/2,3Y]\)
+on scale \(Y\). This includes a level-zero majorant. Up to \(J\)
+the widths are at least \(eH'/2\), hence at least \(L/2\) in the
+prefix case and \(\sqrt X L/2\) otherwise. Also \(\log Y\asymp L\).
+Sum over the blocks at one level. For either a layer or a majorant,
+\eqref{eq:jointmode} gives, on pattern \(b\), error
+\begin{equation}\label{eq:jointlayer}
+ \ll_{\mathrm{data}}\sqrt X D_n
+       \left(1+\frac{\log(2+N_n)}{L}\right)
+\end{equation}
+by \(\sum_Y\sqrt Y\ll\sqrt X\) and \(Y/(2^{-j}H')\le Y\).
+By support and \(\sum H'\le H\), even the majorants counting
+outside the block have scalar main term \(O(2^{-j}P)\).
+
+Let \(I\) be the integral of \(du/\log u\) on the requested
+interval (from 2 for prefixes), so \(I\asymp P\). Sum the scalar
+estimates through levels \(j<J\). The leftover count is bounded
+by the level \(J\) majorants and the small norms, and the missing
+integral by \(O(2^{-J}P+\sqrt X)\). Thus the actual pattern counts
+satisfy
+\begin{equation}\label{eq:patterns}
+ N_b=c_b I+O_{\mathrm{data}}(P e\log(2/e)),\qquad
+ \frac{N_b}{\sum_a N_a}=\frac{|U_b|}{|U|}+O_{\mathrm{data}}(e\log(2/e)).
+\end{equation}
+Here \(Pe=\sqrt X\), and \(N_b\asymp_{\mathrm{data}} P\)
+eventually. Only the scalar comparison sums all \(J\) errors.
+
+For each pattern normalize the representative sample, its layers
+and majorants by \(N_b\). Include the small prefix norms in layer
+zero and its level-zero majorant, at cost
+\(O_l(\sqrt X D_n)\) before normalization. The majorant
+masses are \(O(2^{-j}+e)=O(2^{-j})\) for \(j\le J\).
+Since \(8/(3d)<1\), \(J_*\le J\), and since
+\(\log(2/e)\ll L\), \eqref{eq:jointlayer} proves
+\eqref{eq:productmodes}. Proposition~\ref{prop:flow} gives
+\eqref{eq:producttail} on each pattern. Push through the copying
+and reflection maps and mix with the empirical proportions.
+Lemma~\ref{lem:midpoint} and \eqref{eq:patterns} correct the
+proportions at additional distance
+\[
+ O_{\mathrm{data}}\big((e\log(2/e))^{1/k}\big)=O_{\mathrm{data}}(r_0),
+ \qquad r_0=e^{2/d}.
+\]
+Indeed \(e^{1/3}\log(2/e)\ll1\) and both sets of pattern weights
+are bounded below. Glue and enlarge the tail constant, using
+the trivial probability bound below \(r_0\).
+
+For finite \(p\), integration up to the cap gives
+\[
+ \EE Z^p\ll_{\mathrm{data},p} r_0^p+
+ e^2\int_{r_0}^{r_1}r^{p-d-1}\dd r .
+\]
+Below \(d\) use \(e^2=r_0^d\), at equality use
+\(\log(r_1/r_0)=d^{-1}\log(1/e)\), and above \(d\) use
+\(r_1^d=e\), giving \(O(e^{1+p/d})\) in the last case.
+The cap itself gives \(p=\infty\). In particular for prefixes
+at \(p=d\) the bound is \(O(X^{-1/d}(\log X)^{3/d})\).
+At \(d=3\) multiplication by the prefix count recovers the
+order-three bound \(O(X^{2/3})\) under these stronger inputs.
+\end{proof}
 
 \section{Sharpness for integer traces}\label{sec:integer}
 A peak confined to a shrinking interval can escape every fixed
@@ -2305,8 +2846,9 @@ Project records identify OpenAI's \texttt{gpt-6.3-astra} and
 Google Gemini (Gemini Neon via Antigravity) as assistants in
 research, drafting and coordination. OpenAI Codex prepared the
 standalone manuscript, revised the transport proof for version
-3.1.0, drafted the critical measure argument for version 3.2.0
-and synchronized the editions. Independent review of the new
+3.1.0, drafted the critical measure argument for version 3.2.0,
+developed the joint transport proof for version 4.0.0 and
+synchronized the editions. Independent review of the joint
 argument is pending. The project reports earlier internal
 adversarial review and independent checks of the multiscale lower
 bound, maximal endpoint estimates and integer-trace constructions.
@@ -2352,6 +2894,10 @@ V. Blomer, \emph{On triple correlations of divisor functions},
 \textbf{49} (2017), 10--22}.
 Numbering from \href{https://arxiv.org/abs/1512.03278v1}{arXiv:1512.03278v1}.
 
+\bibitem{BordaCuenin}
+B. Borda and J.-C. Cuenin, \emph{Smoothing inequalities for transport metrics in compact spaces},
+\href{https://arxiv.org/pdf/2510.21380\#page=5}{arXiv:2510.21380}.
+
 \bibitem{Chen}
 W. Chen, \emph{Joint Frobenius distributions for elliptic curves
 over \(\Q\) and the strong Tate conjecture},
@@ -2370,12 +2916,24 @@ every elliptic curve over \(\Q\)},
 \href{https://doi.org/10.1007/BF01388985}{Invent. Math.
 \textbf{89} (1987), no.~3, 561--567}.
 
+\bibitem{Gao}
+Z. Gao, \emph{Uniform prime sums for finite Frobenius twists of elliptic curves},
+\href{https://hexagonmath.org/2612.09498v1}{Hexagon 2612.09498v1}.
+
 \bibitem{KaplanPetrow}
 N. Kaplan and I. Petrow,
 \emph{Elliptic curves over a finite field and the trace formula},
 \href{https://doi.org/10.1112/plms.12069}{Proc. Lond. Math. Soc. (3)
 \textbf{115} (2017), no.~6, 1317--1372}.
 Numbering from \href{https://arxiv.org/abs/1510.03980v3}{arXiv:1510.03980v3}.
+
+\bibitem{LombardoBounds}
+D. Lombardo, \emph{Bounds for Serre's open image theorem for elliptic curves over number fields},
+\href{https://arxiv.org/abs/1403.3813}{arXiv:1403.3813}.
+
+\bibitem{LombardoProducts}
+D. Lombardo, \emph{An explicit open image theorem for products of elliptic curves},
+\href{https://arxiv.org/abs/1501.04600v2}{arXiv:1501.04600v2}.
 
 \bibitem{MontgomeryVaughan}
 H. L. Montgomery and R. C. Vaughan, \emph{The large sieve},
@@ -2389,9 +2947,21 @@ J. Newton and J. A. Thorne,
 \textbf{134} (2021), 117--152}.
 \href{https://arxiv.org/abs/2009.07180v2}{arXiv:2009.07180v2}.
 
+\bibitem{OpenAIArithmetic}
+OpenAI, \emph{The arithmetic tensor curve and the zeros of Euler products},
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.pdf}{Part I, 30 December 2026}.
+
 \bibitem{OpenAIDedekind}
 OpenAI, \emph{The extended Riemann hypothesis for Dedekind zeta functions},
 \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex\#L104-L107}{OpenAI Math Release preprint, 11 December 2026}.
+
+\bibitem{OpenAIGrand}
+OpenAI, \emph{The grand Riemann hypothesis and the generalized Ramanujan conjecture},
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VII/paper.pdf}{Part VII, 30 December 2026}.
+
+\bibitem{OpenAILanglands}
+OpenAI, \emph{Langlands reciprocity and functoriality for general linear groups over number fields},
+\href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VIII/paper.pdf}{Part VIII, 30 December 2026}.
 
 \bibitem{OpenAISymmetric}
 OpenAI, \emph{The Riemann hypothesis for elliptic curves over
@@ -2418,6 +2988,10 @@ to Lehmer-type questions},
 \href{https://doi.org/10.1090/tran/6793}{Trans. Amer. Math. Soc.
 \textbf{369} (2017), no.~5, 3575--3604}.
 \href{https://arxiv.org/abs/1305.5283v4}{arXiv:1305.5283v4}.
+
+\bibitem{Shunia}
+J. M. Shunia, \emph{Joint Sato--Tate in short intervals},
+\href{https://hexagonmath.org/pdf/2612.12203v1}{Hexagon 2612.12203v1}.
 
 \bibitem{Vaaler}
 J. D. Vaaler, \emph{Some extremal functions in Fourier analysis},
