@@ -9,7 +9,7 @@
 
 **Version 4.0.0, January 1, 2027** | Standalone preprint | OpenAI, Gemini and omoriray
 
-**Independent review of the v4.0.0 additions is pending.** The DOI identifies
+**Independent AI review of the v4.0.0 additions passed.** The DOI identifies
 the [archived v3.2.0 release](https://github.com/OmoriRay/Maximal-Sato-Tate-Wasserstein/releases/tag/v3.2.0).
 Independent AI review of the v3.2.0 additions passed. This edition retains
 the corrected links on main.

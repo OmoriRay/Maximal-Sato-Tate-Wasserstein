@@ -109,7 +109,7 @@ const readme = read('README.md');
 assert.ok(readme.startsWith('# ' + metadata.title + '\n'));
 assert.ok(readme.includes('source-v' + metadata.version + '-'));
 assert.ok(readme.includes('Version ' + metadata.version + ', January 1, 2027'));
-assert.ok(readme.includes('Independent review of the v4.0.0 additions is pending.'));
+assert.ok(readme.includes('Independent AI review of the v4.0.0 additions passed.'));
 assert.ok(readme.includes('Independent AI review of the v3.2.0 additions passed.'));
 const main = checkPaper('paper/main.tex', metadata);
 const submission = checkPaper('paper/tlms-submission.tex', metadata);
